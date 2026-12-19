@@ -1,0 +1,3329 @@
+\documentclass[a4paper, 10pt, DIV = 13]{scrartcl}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm}
+\usepackage{amsfonts}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage{mathtools}
+\mathtoolsset{showonlyrefs}
+\usepackage{bm}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[shortlabels]{enumitem}
+\usepackage{tikz}
+\setlist{nosep}
+\setlist{noitemsep}
+
+\hypersetup{breaklinks=true}
+\definecolor{darkred}{rgb}{0.5,0,0}
+\definecolor{darkgreen}{rgb}{0,0.5,0}
+\definecolor{darkblue}{rgb}{0,0,0.5}
+\hypersetup{colorlinks,
+linkcolor=darkblue,
+filecolor=darkgreen,
+urlcolor=darkred,
+citecolor=darkblue}
+
+\numberwithin{equation}{section}
+
+% The main results of this note are numbered with letters, to distinguish
+% them from the results of the main paper [DDH], which are numbered with digits.
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{rmk}[proposition]{Remark}
+
+% ---------------- Macros of the main paper ----------------
+\newcommand{\eq}[1]{\begin{equation}#1\end{equation}}
+\newcommand{\eqn}[1]{\begin{equation*}#1\end{equation*}}
+\newcommand{\al}[1]{\begin{align}#1\end{align}}
+\newcommand{\aln}[1]{\begin{align*}#1\end{align*}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\g}{\gamma}
+\newcommand{\D}{\Delta}
+\newcommand{\Dc}{{\Delta^c}}
+\newcommand{\e}{\eta}
+\newcommand{\gsr}{g_{\mathrm{sr}}}
+\newcommand{\glr}{g_{\mathrm{lr}}}
+\renewcommand{\epsilon}{\varepsilon}
+\newcommand{\G}{\mathsf{Conf}}
+\newcommand{\ens}[1]{\left\{#1\right\}}
+\newcommand{\pr}[1]{\left( #1 \right)}
+\newcommand{\crch}[1]{\left[ #1 \right]}
+\newcommand*\dif{\mathop{}\!\mathrm{d}}
+\newcommand{\Leb}{\mathsf{Leb}}
+\newcommand{\Poi}{\mathsf{Poi}}
+\renewcommand{\Bar}{\mathsf{Bar}}
+\newcommand{\Binom}{\mathsf{Bin}}
+\newcommand{\trib}{\mathscr{F}}
+\newcommand{\conf}{\mathscr{C}}
+\newcommand{\sfP}{\mathsf{P}}
+\newcommand{\sfS}{\mathsf{S}}
+\newcommand{\sfW}{\mathsf{W}}
+\newcommand{\sfN}{\mathsf{N}}
+\newcommand{\sfZ}{\mathsf{Z}}
+\newcommand{\sfL}{\mathsf{L}}
+\newcommand{\sfM}{\mathsf{M}}
+\newcommand{\sfH}{\mathsf{H}}
+\newcommand{\sfF}{\mathsf{F}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Pinf}{{\sfP_\infty}}
+
+% ---------------- Additional macros of this note ----------------
+\newcommand{\Ap}{\mathfrak{A}_p}            % multi-indices of order 1,...,p
+\newcommand{\mlp}{m_{\leq p}}               % moments of order 1,...,p
+\newcommand{\sfw}{\mathsf{w}}               % exterior energy of a single exterior point
+\newcommand{\sfK}{\mathsf{K}}               % kernels of the moves
+\newcommand{\sfG}{\mathsf{G}}               % Gram matrix of the gradients of the monomials
+\newcommand{\sfV}{\mathsf{V}}               % field terms (barycentric case)
+\newcommand{\Pol}{\mathrm{Pol}_p}           % polynomials of degree at most p vanishing at 0
+\newcommand{\Hd}{\mathcal{H}}               % Hausdorff measure
+\newcommand{\Ki}{\mathbb{I}}                % index set of the local numbers of points
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\sfA}{\mathsf{A}}               % local-to-global moment maps
+\newcommand{\sfT}{\mathsf{T}}
+
+\begin{document}
+
+\author{\large{David Dereudre,  Rafaël Digneaux, Benoît Henry}}
+
+\title{\LARGE{Higher-order DLR equations and number-rigidity:\\ AI-assisted generalisations}}
+
+\subtitle{\large Companion note to \emph{Higher-order DLR equations and (non)-number-rigidity for long-range Gibbs point processes}}
+
+\date{\small{\today}}
+\maketitle
+
+\begin{abstract}
+This note is a companion to \cite{DDH}, whose rigidity and non-rigidity
+criteria are stated for canonical and barycentric DLR equations (orders
+$p=0$ and $p=1$). We extend them to the higher-order DLR equations of any
+order $p\geq0$ introduced in \cite{DDH}. First, under higher-order DLR
+equations of order $p$, every local pattern has positive probability,
+which generalises \cite[Proposition~3.3]{DDH} to every order. Second, a
+stationary point process satisfying higher-order DLR equations of any
+order and a summable form of the local energy bound of \cite{DDH} is not
+number-rigid when the pair potential is bounded at infinity. Third, a
+stationary point process satisfying barycentric DLR equations is
+number-rigid when the potential diverges to $-\infty$ at infinity, under
+mild assumptions which allow a logarithmic singularity at the origin.
+Fourth, a stationary point process satisfying higher-order DLR equations
+of any order is number-rigid when the potential diverges to $-\infty$
+along a line, in a regularly varying way with index $\sigma\in(0,2)$.
+Applied to
+the stationary thermodynamic limits of Riesz gases constructed in
+\cite{DDH}, these results show that, in every dimension $d\geq1$, these
+limits are number-rigid for $s\in(-2,0)$ and not number-rigid for
+$s\in(0,d)$, and that they are number-rigid for the one-dimensional
+log-gas.
+\end{abstract}
+
+\paragraph{Status of this note.} The results and proofs of this note are
+AI-generated generalisations of the ideas developed in \cite{DDH}. They
+are the \emph{raw data} mentioned in \cite[Appendix~B]{DDH}. As stated in \cite[Appendix~B]{DDH},
+these arguments have not been verified by the authors, and no formal
+verification (for instance in Lean) is available yet. None of the results of
+\cite{DDH} relies on this note. Conversely, the results of \cite{DDH} are
+used here without proof.
+
+\tableofcontents
+
+%======================================================================
+\section{Setting, results and overview}
+\label{sec:results}
+%======================================================================
+
+We use the notation of \cite{DDH} without further mention. Let us recall
+the main objects, and fix the few additional notation needed below.
+
+\subsection{Setting and standing assumptions}
+\label{subs:setting}
+
+\paragraph{Configurations.} Configurations $\g,\e\in\G$, their
+restrictions $\g_\D$, the number of points $\sfN_\D$, the translations
+$\theta_x$ and the $\sigma$-algebras $\trib_\D$ generated by the counting
+maps in $\D$ are as in \cite[Section~1.1]{DDH}. For an event $E$ and
+$x\in\R^d$, we write $\theta_xE=\ens{\theta_x\g:~\g\in E}$. If $\sfP$ is
+stationary, then $\sfP(\theta_xE)=\sfP(E)$. Its intensity is denoted by
+$\rho_\sfP$.
+
+\paragraph{Moments.} For a multi-index $\alpha\in\N^d$, we write
+$\abs{\alpha}=\alpha_1+\ldots+\alpha_d$, $x^\alpha=x_1^{\alpha_1}\ldots
+x_d^{\alpha_d}$, and, for a finite configuration $\xi$,
+$m_\alpha(\xi)=\sum_{x\in\xi}x^\alpha$, as in \cite[Section~5.2.4]{DDH}.
+Thus the moment of order $l$ of \cite[(2.1)]{DDH} is
+$m_l(\xi)=(m_\alpha(\xi),~\abs{\alpha}=l)$. Let $p\geq0$ be an integer. We
+denote by
+\eqn{\Ap=\ens{\alpha\in\N^d:~1\leq\abs{\alpha}\leq p},\qquad
+d_p=\abs{\Ap}=\binom{p+d}{d}-1,}
+and we gather the moments of orders $1,\ldots,p$ in a single vector
+\eqn{\mlp(\xi)=\pr{m_\alpha(\xi)}_{\alpha\in\Ap}\in\R^{d_p}.}
+Since the moment of order zero is the number of points, the information
+used in the higher-order DLR equations of order $p$ is
+$\sfF_\D(\g)=(\sfN_\D(\g),\mlp(\g_\D))$, as in \cite[Section~5.2]{DDH}.
+For $p=0$, $d_0=0$ and all statements about $\mlp$ below are void. For
+$p=1$, $d_1=d$ and $m_{\leq1}(\xi)$ is the sum of the points of $\xi$.
+
+As in \cite[Section~2.2]{DDH}, configurations of $N$ points are
+identified with $N$-tuples of points up to permutations, and events
+concerning configurations of $N$ points of a set $V$ with subsets of $V^N$
+which are invariant under permutations of the coordinates. For
+$x=(x_1,\ldots,x_N)\in(\R^d)^N$, we write $\mlp(x)=\mlp(\sum_i\delta_{x_i})$.
+For a bounded open set $\Lambda$, an integer $n'$ and a set
+$U\subseteq\Lambda^{n'}$ invariant under permutations, we write
+$\g_\Lambda\in U$ when $\sfN_\Lambda(\g)=n'$ and the points of $\g_\Lambda$,
+in any order, form an element of $U$.
+
+\paragraph{Higher-order DLR equations.} The pair potential
+$g=\gsr+\glr$ is radial, as in \cite[Section~1.2]{DDH}. For $x,y\in\R^d$, let
+\eq{\label{eq:sfw}
+\sfw^{(p)}_y(x)=g(y-x)-g(y)-\sum_{j=1}^{p}\frac{(-1)^j}{j!}D^j\glr(y)[x,\ldots,x]}
+be the energy of a particle at $x$ with respect to a single exterior
+particle at $y$, so that the order-$p$ exterior energy of
+\cite[(3.1)]{DDH} reads
+\eqn{\sfW^{(p)}_\D(x|\g)=\sum_{y\in\g_\Dc}\sfw^{(p)}_y(x),\qquad x\in\D.}
+For a bounded Borel set $\D$ and configurations $\e,\g$, the local energy
+is
+\eqn{\sfH_\D(\e|\g)=\sfH(\e_\D)+\sfM^{(p)}_\D(\e|\g),\qquad
+\sfH(\e_\D)=\frac12\sum_{x\neq y\in\e_\D}g(x-y),\qquad
+\sfM^{(p)}_\D(\e|\g)=\sum_{x\in\e_\D}\sfW^{(p)}_\D(x|\g).}
+The higher-order DLR equations of order $p$ \cite[(Higher-order DLR)]{DDH}
+read, for every bounded Borel set $\D$,
+\eq{\label{eq:DLRp}
+\sfP\pr{\dif\e_\D~\middle|~\g_\Dc,\sfN_\D(\g),\mlp(\g_\D)}
+=\frac{e^{-\beta\sfH_\D(\e|\g)}}{\sfZ_\D(\g)}~
+\Binom_{\D,\sfN_\D(\g),\mlp(\g_\D)}(\dif\e_\D),}
+where $\Binom_{\D,N,\mu}$ is the law of $N$ independent uniform points in
+$\D$ conditioned on $\mlp=\mu$, that is the disintegration of
+$\Binom_{\D,N}$ with respect to $\mlp$. For $p=0$ and $p=1$, these are the
+canonical and barycentric DLR equations
+\cite[(Canonical DLR), (Barycentric DLR)]{DDH}, and $\Binom_{\D,N,\mu}$ is
+respectively $\Binom_{\D,N}$ and the process $\Binom_{\D,N,b}$ of
+\cite[Section~2.2]{DDH}, with $b=\mu$.
+
+\paragraph{Standing assumptions.} Throughout the note, $p\geq0$ is fixed
+and $\sfP$ is a point process satisfying the following assumptions.
+\begin{enumerate}[label=(S\arabic*)]
+\item\label{hyp:S1} $\sfP$ is stationary, with intensity
+$\rho_\sfP\in(0,+\infty)$, and locally absolutely continuous with respect
+to the Poisson point process: $\sfP_\D\ll\Poi_\D$ for every bounded Borel
+set $\D$.
+\item\label{hyp:S2} $g$ is radial, finite and continuous on
+$\R^d\setminus\ens{0}$, and $\glr\in\mathscr{C}^p(\R^d)$.
+\item\label{hyp:S3} For $\sfP$-almost every $\g$, for every bounded Borel
+set $\D$ and every $x\in\D$, the series defining $\sfW^{(p)}_\D(x|\g)$ is
+absolutely convergent. Moreover, for every bounded Borel set $\D$ with
+$\abs{\D}>0$, for $\sfP$-almost every $\g$, $0<\sfZ_\D(\g)<+\infty$ and
+\eqref{eq:DLRp} holds.
+\end{enumerate}
+
+\begin{rmk}[On the standing assumptions]\label{rmk:standing}
+The conditioned binomial process $\Binom_{\D,N,\mu}$ is only defined for
+almost every $\mu$. Under \ref{hyp:S1}, the law of $\sfF_\D$ under $\sfP$
+is absolutely continuous with respect to its law under the Poisson point
+process, so that \eqref{eq:DLRp} does not depend on the chosen version,
+and any property of $\Binom_{\D,N,\mu}$ which holds for almost every $\mu$
+holds for $\mu=\mlp(\g_\D)$, for $\sfP$-almost every $\g$ such that
+$\sfN_\D(\g)=N$. We always use the explicit versions given by
+Lemma~\ref{lem:Bin} below. This is also why local absolute continuity
+appears in \cite[Section~5.1]{DDH}. By \ref{hyp:S1}, $\sfP$ is almost
+surely simple, and has almost surely no point on a given Lebesgue-null set.
+In particular, the configurations considered below have almost surely no
+point at the countably many points where $g$ is evaluated, so that the
+terms $g(y)$ in \eqref{eq:sfw} are finite. The thermodynamic limits of
+\cite[Theorem~1]{DDH} satisfy \ref{hyp:S1}--\ref{hyp:S3} under the
+assumptions of \cite[Theorem~2]{DDH}, see Lemma~\ref{lem:thermo}.
+\end{rmk}
+
+\paragraph{Local energy bound.} Recall the local energy bound
+\cite[(Local Bound)]{DDH}, that is
+\eqn{\E_\sfP\crch{\sup_{x\in K}\abs{\sfW^{(p)}_\D(x|\g)}}<+\infty.}
+We use it in the
+following summable form: for every bounded Borel set $\D$ and every
+compact set $K$ contained in the interior of $\D$,
+\eq{\label{eq:LBplus}\tag{Local Bound$^+$}
+\E_\sfP\crch{\sfL_{\D,K}(\g)}<+\infty,\qquad\text{where}\qquad
+\sfL_{\D,K}(\g)=\sum_{y\in\g_\Dc}\sup_{x\in K}\abs{\sfw^{(p)}_y(x)}.}
+Since $\abs{y-x}\geq\mathrm{dist}(K,\Dc)>0$ for $x\in K$ and $y\in\Dc$,
+each supremum can be taken over a countable dense subset of $K$, by
+\ref{hyp:S2}, so that $\sfL_{\D,K}$ is measurable. Clearly,
+\eqref{eq:LBplus} implies \cite[(Local Bound)]{DDH}. It has the advantage
+of being monotone: if $V\supseteq\D$, then
+$\sum_{y\in\g_{V^c}}\sup_{x\in K}\abs{\sfw^{(p)}_y(x)}\leq\sfL_{\D,K}(\g)$.
+It is the form in which \cite[(Local Bound)]{DDH} is checked for
+thermodynamic limits, see Lemma~\ref{lem:thermo}. In the proofs of the
+rigidity results, only the almost sure finiteness of $\sfL_{\D,K}$ is
+used.
+
+\paragraph{Number-rigidity and pseudo-rigidity.} For a bounded Borel set
+$\D$, let
+\eqn{J_\D(\g)=\ens{j\in\N:~\sfP(\sfN_\D=j|\trib_\Dc)(\g)>0}}
+be the set of possible counts in $\D$ given the exterior configuration,
+for a fixed version of the conditional probabilities. The process $\sfP$
+is number-rigid if and only if $\abs{J_\D}=1$ almost surely, for every
+bounded Borel set $\D$. With the notation of \cite[Section~9.2]{DDH},
+$\sfP$ is pseudo-rigid with bound $N$ if and only if $\abs{J_\D}\leq N$
+almost surely, for every bounded Borel set $\D$. Recall that a
+pseudo-rigid point process which is invariant under a translation
+$\theta_u$, $u\neq0$, is number-rigid \cite[Theorem~6]{DDH}.
+
+\paragraph{Furstenberg's multiple recurrence theorem.} Let us recall the
+form in which it is used in \cite{DDH} and below
+\cite{Furstenberg1977}, \cite[Theorem~7.4]{einsiedler2010ergodic}. Let $T$ be a
+measure-preserving transformation of a probability space
+$(\Omega,\mathscr{A},\P)$, let $A\in\mathscr{A}$ with $\P(A)>0$, and
+$\ell\geq1$. Then
+\eq{\label{eq:Furstenberg}
+\varliminf_{n\to+\infty}\frac1n\sum_{k=1}^n
+\P\pr{A\cap T^{-k}A\cap T^{-2k}A\cap\cdots\cap T^{-\ell k}A}>0.}
+We apply it with $\Omega=\G$, $\P=\sfP$ and $T\g=\theta_{-u}\g$, which is
+measure-preserving by stationarity, and for which $T^{-k}A=\theta_{ku}A$.
+
+%----------------------------------------------------------------------
+\subsection{Main results}
+\label{subs:mainResults}
+%----------------------------------------------------------------------
+
+The main consequence of this note concerns the Riesz gases
+\cite[(1.3)]{DDH}.
+
+\begin{theorem}[Riesz gases]\label{thm:Riesz}
+Let $d\geq1$, $\beta,\rho>0$ and $s\in(-2,d)$, and let $\Pinf$ be any
+thermodynamic limit of the Riesz gas with parameters $(s,\beta,\rho,d)$
+given by \cite[Corollary~1.4]{DDH}.
+\begin{enumerate}[(i)]
+\item If $s\in(-2,0)$, then $\Pinf$ is number-rigid.
+\item If $s\in(0,d)$, then $\Pinf$ is not number-rigid.
+\item If $d=1$ and $s=0$, then $\Pinf$ is number-rigid.
+\end{enumerate}
+\end{theorem}
+
+In particular, \cite[Conjecture~1]{DDH} holds for the thermodynamic
+limits constructed in \cite{DDH}, except possibly in the logarithmic case
+$s=0$ in dimension $d\geq2$, which is not covered by the present
+results. Theorem~\ref{thm:Riesz} follows from Corollaries
+\ref{cor:nonRigidThermo}, \ref{cor:rigidBarRiesz} and
+\ref{cor:rigidAnyRiesz} below, see Section~\ref{subs:proofRiesz}. It
+relies on the following four general results.
+
+\paragraph{Local patterns.} The first result extends
+\cite[Proposition~3.3]{DDH}, which is stated for canonical and barycentric
+DLR equations, to every order $p$, as expected in \cite[Section~3.1]{DDH}.
+
+\begin{theorem}[Any local pattern has positive probability]
+\label{thm:pattern}
+Assume \ref{hyp:S1}, \ref{hyp:S2} and \ref{hyp:S3} at order $p\geq0$. Let
+$\Lambda$ be a bounded open set, $n'\in\N$, and $U\subseteq\Lambda^{n'}$ a
+non-empty open set invariant under permutations. Then
+\eqn{\sfP(\g_\Lambda\in U)>0.}
+In particular, $\sfP(\sfN_{\D_1}=n_1,\ldots,\sfN_{\D_\ell}=n_\ell)>0$ for
+any pairwise disjoint bounded open sets $\D_1,\ldots,\D_\ell$ and any
+$n_1,\ldots,n_\ell\in\N$.
+\end{theorem}
+
+The last statement follows by taking $\Lambda=\bigcup_i\D_i$ and $U$ the
+set of $n'$-tuples, $n'=\sum_in_i$, with exactly $n_i$ coordinates in
+$\D_i$ for every $i$.
+
+\paragraph{Non-rigidity.} The second result extends
+\cite[Theorems~3 and 4]{DDH} to every order $p$.
+
+\begin{theorem}[Higher-order DLR and non-rigidity]\label{thm:nonRigid}
+Assume \ref{hyp:S1}, \ref{hyp:S2} and \ref{hyp:S3} at order $p\geq0$.
+Assume that $g$ is bounded at infinity, and that \eqref{eq:LBplus} holds
+at order $p$. Then $\sfP$ is not number-rigid. More precisely, for
+$\D=B(0,\frac12)$, $\sfN_\D$ is not almost surely equal to a
+$\trib_\Dc$-measurable random variable.
+\end{theorem}
+
+Combined with \cite[Theorem~2]{DDH}, it gives the following.
+
+\begin{corollary}\label{cor:nonRigidThermo}
+Let $p\geq0$, and let $g=\gsr+\glr$ satisfy \cite[(Integrable),
+(Stability), (Positive)]{DDH} and \cite[(Derivative)]{DDH} at order $p$,
+with $\glr\in\mathscr{C}^{p+1}(\R^d)$. Assume that $g$ is continuous on
+$\R^d\setminus\ens{0}$ and bounded at infinity. Then every thermodynamic
+limit $\Pinf=\Pinf(g,\beta,\rho,d)$ constructed in \cite[Theorem~1]{DDH}
+is not number-rigid. In particular, this holds for the Riesz potential
+$g=g_s$ with $s\in(0,d)$, in every dimension $d\geq1$.
+\end{corollary}
+
+The case $p=2$ is worth singling out, since it covers the Coulomb gas in
+every dimension.
+
+\begin{corollary}[Second order and Coulomb gases]\label{cor:secondOrder}
+For the Riesz potential $g=g_s$ with $\max(0,d-3)<s<d$, the
+thermodynamic limits of \cite[Corollary~1.4]{DDH} satisfy second-order
+DLR equations (that is, of order $p=2$), and are not number-rigid. For
+$d\geq3$, this includes the Coulomb gas $s=d-2$, and the range
+$s\in(\max(0,d-3),d-2]$, which is not covered by
+\cite[Corollary~3.6]{DDH}.
+\end{corollary}
+
+\begin{rmk}[On the assumptions of Theorem~\ref{thm:nonRigid}]
+\label{rmk:nonRigidAssumptions}
+Compared with \cite[Theorems~3 and 4]{DDH}, $g$ is required to be bounded
+at infinity from above as well as from below. Indeed, the moves used
+below change the numbers of points in $p+2$ domains which are far apart,
+and thus change the number of pairs of points at large distance. For the
+Riesz potentials, this means $s>0$. The case $s<0$, where $g\to-\infty$,
+is the subject of Theorems~\ref{thm:rigidBar} and \ref{thm:rigidAny}. For
+$p=0$ and $p=1$, Theorem~\ref{thm:nonRigid} is a variant of
+\cite[Theorems~3 and 4]{DDH}, with a different proof which does not use
+the simplex lemma \cite[Lemma~8.4]{DDH}.
+\end{rmk}
+
+\paragraph{Rigidity for barycentric DLR equations.} The third result
+extends \cite[Theorem~5]{DDH} from canonical to barycentric DLR equations
+($p=1$). Recall the assumption \cite[(3.3)]{DDH}: for every compact set
+$K\subset\R^d$,
+\eq{\label{eq:longRange}
+\sup_{x\in K}\abs{\frac{g(y-x)}{g(y)}-1}\xrightarrow[\abs{y}\to+\infty]{}0.}
+
+\begin{theorem}[Barycentric DLR and number-rigidity]\label{thm:rigidBar}
+Assume \ref{hyp:S1}, \ref{hyp:S2} and \ref{hyp:S3} at order $p=1$, and
+that \eqref{eq:LBplus} holds at order $1$. Assume that $g$ satisfies the
+following.
+\begin{enumerate}[label=(R\arabic*)]
+\item\label{hyp:R1} $g$ is bounded from below on bounded sets, and
+$g^+=\max(g,0)$ is locally integrable on $\R^d$.
+\item\label{hyp:R2} $g(y)\to-\infty$ as $\abs{y}\to+\infty$, and $g$
+satisfies \eqref{eq:longRange}.
+\item\label{hyp:R3} $\displaystyle\varlimsup_{\abs{y}\to+\infty}
+\frac{g(2y)}{g(y)}<+\infty$.
+\end{enumerate}
+Then $\sfP$ is number-rigid.
+\end{theorem}
+
+\begin{corollary}[One-dimensional Riesz gases and log-gas]
+\label{cor:rigidBarRiesz}
+Let $d=1$ and $s\in(-1,0]$, that is $g(x)=-\abs{x}^{-s}$ for $s<0$ and
+$g(x)=-\log\abs{x}$ for $s=0$. Then every thermodynamic limit of
+\cite[Corollary~1.4]{DDH} is number-rigid.
+\end{corollary}
+
+\begin{rmk}[On the assumptions of Theorem~\ref{thm:rigidBar}]
+\label{rmk:rigidBarAssumptions}
+\begin{enumerate}[(1)]
+\item Assumption \ref{hyp:R2} is the assumption of
+\cite[Theorem~5]{DDH}. Assumption \ref{hyp:R3} ensures that the
+interactions at distance $2k$ are of the same order as the interactions
+at distance $k$, since three far apart domains are used. No assumption is
+made on $\nabla\glr$, which enters the barycentric move function: it is
+taken care of by \eqref{eq:LBplus} and by the choice of the moved points.
+Assumptions \ref{hyp:R1}--\ref{hyp:R3} hold for $g(y)=-\abs{y}^{a}$,
+$a>0$, and for $g(y)=-\log\abs{y}$. In dimension one,
+\cite[Theorem~2]{DDH} provides barycentric DLR equations for the Riesz
+gases with $s=-a\in(-1,0)$ and for the log-gas, see
+Corollary~\ref{cor:rigidBarRiesz}.
+\item Assumption \ref{hyp:R1} allows singular potentials such as the
+log-gas, see Remark~\ref{rmk:continuousBar} for continuous potentials. In
+the canonical case, \cite[Theorem~5]{DDH} already covers the
+Sine-$\beta$ process \cite[Corollary~3.8]{DDH}.
+\item In dimension $d\geq2$, the barycentric DLR equations of
+\cite[Theorem~2]{DDH} never apply to potentials diverging to $-\infty$.
+Indeed, if $\glr(y)=G(\abs{y})$ is radial with integrable Hessian at
+infinity, then, since the Hessian of $\glr$ has the eigenvalue $G'(r)/r$,
+$\int^{+\infty}r^{d-2}\abs{G'(r)}\dif r<+\infty$, so that $\glr$ has a
+finite limit at infinity. So does $g$, since
+$\abs{\gsr}\leq\varphi_{\mathrm{sr}}(\abs{\cdot})$ and
+$\varphi_{\mathrm{sr}}(r)\to0$ as $r\to+\infty$ by
+\cite[(Integrable)]{DDH}. Hence the main application of
+Theorem~\ref{thm:rigidBar} is one-dimensional. In higher dimension, it
+requires barycentric DLR equations obtained by other means.
+\end{enumerate}
+\end{rmk}
+
+\paragraph{Rigidity for higher-order DLR equations.} The fourth result
+extends \cite[Theorem~5]{DDH} and Theorem~\ref{thm:rigidBar} to every
+order $p$, under a regular variation assumption on $g$ along a line.
+
+\begin{theorem}[Higher-order DLR and number-rigidity]\label{thm:rigidAny}
+Assume \ref{hyp:S1}, \ref{hyp:S2} and \ref{hyp:S3} at order $p\geq0$, and
+that \eqref{eq:LBplus} holds at order $p$. Assume that $g$ satisfies the
+following.
+\begin{enumerate}[label=(G\arabic*)]
+\item\label{hyp:G1} There exist $u\in\R^d\setminus\ens{0}$ and
+$\sigma\in(0,2)$ such that $g(ku)\to-\infty$ as $k\to+\infty$, $k\in\N$,
+and such that, for every $t\in\Z\setminus\ens{0}$ and every $M\geq0$,
+\eqn{\sup_{\abs{z}\leq M}\abs{g(tku+z)-\abs{t}^\sigma
+g(ku)}=\mathrm{o}\pr{\abs{g(ku)}}\qquad\text{as }k\to+\infty.}
+\item\label{hyp:G2} For every $1\leq j\leq p$, every
+$t\in\Z\setminus\ens{0}$ and every $M\geq0$,
+$\sup_{\abs{z}\leq M}\norm{D^j\glr(tku+z)}=\mathrm{o}\pr{\abs{g(ku)}}$ as
+$k\to+\infty$.
+\end{enumerate}
+Then $\sfP$ is number-rigid.
+\end{theorem}
+
+\begin{corollary}[Riesz gases with $s\in(-2,0)$]\label{cor:rigidAnyRiesz}
+Let $d\geq1$ and $s\in(-2,0)$, that is $g(x)=-\abs{x}^{-s}$. Then every
+thermodynamic limit of \cite[Corollary~1.4]{DDH} is number-rigid.
+\end{corollary}
+
+\begin{rmk}[On the assumptions of Theorem~\ref{thm:rigidAny}]
+\label{rmk:rigidAnyAssumptions}
+\begin{enumerate}[(1)]
+\item Assumption \ref{hyp:G1} means that $k\mapsto g(ku)$ is regularly
+varying with index $\sigma$, uniformly on tubes around the line $\R u$.
+Assumption \ref{hyp:G2} means that the counterterms of
+\eqref{eq:sfw} are negligible on these tubes. They hold for
+$g(x)=-\abs{x}^\sigma$, $\sigma\in(0,2)$, with the decomposition of
+\cite[Section~6.2]{DDH}, see the proof of Corollary~\ref{cor:rigidAnyRiesz}.
+\item The index $\sigma$ has to be positive. The proof reads $\sfN_\D$ in
+the field created by the points of $\D$ at distance of order $k$, which is
+of order $\sfN_\D\abs{g(ku)}$ for the moves used below and has to
+dominate the other terms. For slowly varying potentials, such as
+$g(x)=-\log\abs{x}$, the coefficient $\mathfrak{a}$ of
+Lemma~\ref{lem:positions} is replaced by $\sum_lv_l=0$, and this field
+is bounded. Such potentials require moves involving $\D$ itself, as in
+\cite[Theorem~5]{DDH} and Theorem~\ref{thm:rigidBar}. The bound $\sigma<2$
+is only used in Lemma~\ref{lem:positions}: it excludes the integer
+values $\sigma\in\ens{2,\ldots,p}$, for which $t\mapsto\abs{t}^\sigma$
+coincides with a polynomial of degree at most $p$ on the half-line
+$t>0$, so that the positions $\pi_l$ would have to be chosen
+differently.
+\item No assumption is made on $g$ at the origin, besides \ref{hyp:S2}:
+the moves only create interactions between points at mutual distance
+bounded from below (Lemma~\ref{lem:goodSets}).
+\item For $p=0$, the moves used below exchange one point between the two
+far away domains $\theta_{ku}\D$ and $\theta_{2ku}\D$, and the number of
+points of $\D$ enters their energy through
+$\sfN_\D(\g)\pr{g(ku)-g(2ku)}\simeq(1-2^\sigma)\sfN_\D(\g)g(ku)$. This
+gives a variant of \cite[Theorem~5]{DDH} in which $\D$ is never
+modified, under the regular variation assumption \ref{hyp:G1} instead
+of \eqref{eq:longRange}.
+\end{enumerate}
+\end{rmk}
+
+%----------------------------------------------------------------------
+\subsection{Main differences with \texorpdfstring{\cite{DDH}}{the main paper}, and overall arguments}
+\label{subs:overview}
+%----------------------------------------------------------------------
+
+All the proofs follow the general strategy of \cite{DDH}: using DLR
+equations in a union of distant domains, one moves particles between
+them (``moving points around''), and translates energetic estimates into
+inequalities between probabilities. Let us explain the new ingredients.
+
+\paragraph{Local patterns (Theorem~\ref{thm:pattern}).} In the
+barycentric case, \cite[Proposition~3.3]{DDH} decouples the barycenter
+from the prescribed pattern by adding the symmetric pattern, and corrects
+the barycenter with the remaining points. Symmetrisation does not control
+the moments of order $l\geq2$. Instead, we proceed as follows.
+\begin{itemize}
+\item By the spatial ergodic theorem, with positive probability, a large
+cube $\square_R$ contains many points spread over a fixed region at
+distance of order $R$, and few points in $\Lambda$.
+\item We insert the pattern into $\Lambda$, and store the points in
+excess far away. This modifies all the moments of the configuration in
+$\square_R$ by a bounded number of terms.
+\item We restore all the moments of order at most $p$ by a small
+displacement of the well spread points. This is a quantitative inverse
+function theorem for the moment map of a large group of points
+(Lemma~\ref{lem:correct}), whose differential has a Gram matrix of order
+the number of points.
+\item The modified configuration is a regular point of the fibre of the
+moment map, so that the conditioned binomial process charges a
+neighbourhood of it. The DLR equations in $\square_R$ conclude.
+\end{itemize}
+
+\paragraph{Non-rigidity (Theorem~\ref{thm:nonRigid}).} As in
+\cite[Theorems~3 and 4]{DDH}, one moves particles between $\D$ and far
+translates of $\D$, the main exterior energetic cost appears with opposite
+signs in the two directions, and one moves the particles in the
+favourable direction. The new points are the following.
+\begin{itemize}
+\item \textit{Moves at fixed local moments.} In \cite{DDH}, all the moves
+are translations: one point by $\pm ku$ in the canonical case, two points
+by opposite vectors $\pm ku$ in the barycentric case. For $p\geq2$,
+translations cannot preserve the second moment on an event of positive
+probability (Remark~\ref{rmk:translations}). We use instead $p+2$
+collinear domains $\D_{jk}=\theta_{jku}\D$, $0\leq j\leq p+1$, and change
+their numbers of points by
+\eqn{c_j=(-1)^{j+1}\binom{p+1}{j},\qquad 0\leq j\leq p+1,}
+that is the $(p+1)$-th finite difference, which annihilates polynomials of
+degree at most $p$. Keeping the local moments of order at most $p$ of
+every domain fixed, the global moments are then preserved. The local
+configurations are resampled from their conditioned binomial processes,
+at fixed local moments. Lemma~\ref{lem:boxes} shows that this changes the
+conditioned binomial process of the union by a bounded factor. It
+replaces the isometric changes of variables of
+\cite[Lemmas~8.3 and 8.7]{DDH}.
+\item \textit{No field terms.} The exterior energy of a point at position
+$jku+\xi$ is the sum of a main term, of a local term, and of a polynomial
+of degree at most $p$ in $\xi$, whose coefficients are not controlled
+(Lemma~\ref{lem:decomp}). For $p=1$, this polynomial is the term
+$x\cdot V(ku,\g)$ of \cite[Section~8.2]{DDH}. Summed over a domain, the
+polynomial part only depends on the local moments, which are not
+modified. Hence it cancels exactly, and no analogue of the simplex lemma
+\cite[Lemma~8.4]{DDH} is needed. The main term is
+\eqn{\sfS_k(\g)=\sum_{j=0}^{p+1}c_j\,\sfW^{(p)}_{V_k}(jku|\g),}
+a $(p+1)$-th finite difference of the renormalised exterior potential
+along $\R u$, which plays the role of $\sfW_{V_k}(ku|\g)$ and $\sfS_k(\g)$
+in \cite[Theorems~3 and 4]{DDH}.
+\item \textit{Patterns and recurrence.} All local configurations are taken
+in fixed open sets around reference configurations having common moments,
+which have positive probability by Theorem~\ref{thm:pattern}. As the
+$p+2$ domains form an arithmetic progression, Furstenberg's multiple
+recurrence theorem \eqref{eq:Furstenberg} shows that they occur
+simultaneously with positive frequency in $k$, as in the proof of
+\cite[Theorem~4]{DDH}.
+\end{itemize}
+
+\paragraph{Rigidity for barycentric DLR equations
+(Theorem~\ref{thm:rigidBar}).} As in \cite[Theorem~5]{DDH}, since
+$g\to-\infty$ at infinity, increasing the number of pairs of points at
+large distance is favourable. Moving points between $\D$ and far
+translates of $\D$, configurations with too many or too few points in
+$\D$ are suppressed. This gives pseudo-rigidity, and
+\cite[Theorem~6]{DDH} concludes. The new points are the following.
+\begin{itemize}
+\item \textit{Two points at once.} As in \cite[Theorem~4]{DDH}, we use
+three collinear domains $\D_{-k}$, $\D$, $\D_k$, and move two points at
+once by opposite translations, which preserves the barycenter: either
+one point of $\D$ goes to $\D_k$ and another one to $\D_{-k}$ (out move),
+or one point of $\D_k$ and one point of $\D_{-k}$ come into $\D$ (in
+move). The field terms, linear in the local positions of the moved
+points, are made nonpositive by choosing the moved points in small balls
+placed on the vertices of a simplex, as in \cite[Lemma~8.6]{DDH}.
+\item \textit{Using the value of the main term.} In
+\cite[Theorem~5]{DDH}, only the sign of the main exterior term is used,
+and the numbers of points of the far domain have to be chosen in a window.
+Here, we compare the number of points of $\D$ with the value of the main
+term: all the counts of $\D$ outside a window of length less than $5$ are
+suppressed, the out move being favourable on one side of the window and
+the in move on the other side.
+\item \textit{The barycenter is not free.} Conditionally on
+$(\g_\Dc,\sfN_\D)$, the barycenter of the points of $\D$ is random, and
+cannot be prescribed. The configurations of $\D$ used for the out move
+are built around a point $b$ of the conditional support of the
+barycenter, and the far domains contain configurations of the same type
+around $b\pm ku$, which makes the main terms of the two moves exactly
+opposite. They are provided by Furstenberg's theorem applied to the
+event ``the exterior allows two counts, and $\g_\D$ is a controlled
+configuration around $b$''. No ergodicity assumption is needed.
+\item \textit{Singular potentials.} The two moved points are spread
+symmetrically around their midpoint, and the energy is averaged over
+their relative position. This only requires the local integrability of
+$g^+$, and covers the log-gas.
+\end{itemize}
+
+\paragraph{Rigidity for higher-order DLR equations
+(Theorem~\ref{thm:rigidAny}).} Here the configuration in $\D$ is never
+modified.
+\begin{itemize}
+\item \textit{Far multipoles.} Points are moved between $L=2^{p+1}$ far
+away domains $\theta_{\pi_lku}\D$, whose numbers of points are changed by
+$\iota v_l$, $\iota\in\ens{-1,1}$, where the $v_l$ are the
+Prouhet--Thue--Morse signs, at fixed local moments as in the proof of
+Theorem~\ref{thm:nonRigid}. Since the signs $v_l$ annihilate polynomials
+of degree at most $p$ (Lemma~\ref{lem:PTM}), these moves preserve the
+moments of the union of the far domains.
+\item \textit{The number of points of $\D$ is read from far away.} The
+energetic cost of such a move is, up to $\mathrm{o}(\abs{g(ku)})$,
+$\abs{g(ku)}(\mathfrak{e}-\iota\,\Xi_k(\sfN_\D))$, where $\mathfrak{e}$ is
+a constant, and $\Xi_k(r)$ is affine in $r$, with slope
+$\mathfrak{a}=\sum_lv_l\abs{\pi_l}^\sigma$. Its value at $r$ also involves
+the field created by the rest of the exterior configuration, whose sign
+is unknown. The slope is nonzero (Lemma~\ref{lem:positions}), because
+$\abs{x}^\sigma$ is not a polynomial of degree at most $p$ on $\R u$.
+\item \textit{Window.} If two counts $q,q'$ of $\D$ are far apart, then
+$\abs{\Xi_k(q)}$ or $\abs{\Xi_k(q')}$ is large, whatever the exterior
+configuration is. For the corresponding count, one of the two moves
+lowers the energy by at least $\abs{g(ku)}$, and the configurations of the
+far domains under consideration are suppressed. Furstenberg's theorem,
+applied to a configuration of $\D$ translated far away, together with a
+covering argument, shows that $q$ and $q'$ cannot be both possible given
+$\g_\Dc$. This gives pseudo-rigidity, and \cite[Theorem~6]{DDH} concludes.
+\end{itemize}
+
+\subsection{Plan of the note}
+
+Section~\ref{sec:Bin} contains the tools shared by all the proofs:
+conditioned binomial processes of order $p$, domains with fixed local
+moments, a decomposition of the exterior energy, and the verification of
+the standing assumptions for thermodynamic limits.
+Sections~\ref{sec:pattern}, \ref{sec:nonRigid}, \ref{sec:rigidBar} and
+\ref{sec:rigidAny} contain respectively the proofs of
+Theorems~\ref{thm:pattern}, \ref{thm:nonRigid}, \ref{thm:rigidBar} and
+\ref{thm:rigidAny}, and of their corollaries.
+Section~\ref{subs:proofRiesz} contains the proof of
+Theorem~\ref{thm:Riesz}.
+
+%======================================================================
+\section{Conditioned binomial processes of order \texorpdfstring{$p$}{p}, and other tools}
+\label{sec:Bin}
+%======================================================================
+
+\subsection{The moment map}
+\label{subs:momentMap}
+
+Let $\Pol$ be the space of real polynomials on $\R^d$ of degree at most
+$p$ which vanish at $0$. For $b=(b_\alpha)_{\alpha\in\Ap}\in\R^{d_p}$, let
+$P_b(x)=\sum_{\alpha\in\Ap}b_\alpha x^\alpha$, so that $b\mapsto P_b$ is a
+linear isomorphism from $\R^{d_p}$ onto $\Pol$. For $y\in\R^d$, let
+$\sfG(y)$ be the Gram matrix of the gradients of the monomials at $y$,
+that is
+\eqn{\sfG(y)_{\alpha\beta}=\nabla y^\alpha\cdot\nabla y^\beta,\qquad
+\alpha,\beta\in\Ap.}
+Notice that $b^\top\sfG(y)b=\abs{\nabla P_b(y)}^2$. A tuple
+$x=(x_1,\ldots,x_N)\in(\R^d)^N$ is said to be \emph{regular} if no nonzero
+$P\in\Pol$ satisfies $\nabla P(x_1)=\cdots=\nabla P(x_N)=0$. We denote by
+$D\mlp(x)$ the differential at $x$ of the map
+$\mlp:(\R^d)^N\to\R^{d_p}$, by
+$J_N(x)=\det\pr{D\mlp(x)D\mlp(x)^*}^{1/2}$ its normal Jacobian, by
+$\mlp^{-1}(\mu)=\ens{x\in(\R^d)^N:~\mlp(x)=\mu}$ its fibres, and by
+$\Hd^n$ the $n$-dimensional Hausdorff measure, normalised so that it
+coincides with the Lebesgue measure on $\R^n$.
+
+For a bounded Borel set $V$ with $\abs{V}>0$ and $N\geq1$, let $f_{V,N}$
+be the density of $\mlp$ under $\Binom_{V,N}$ with respect to the Lebesgue
+measure of $\R^{d_p}$, which exists for $N\geq d_p$ by
+Lemma~\ref{lem:Bin} below. For a Borel set $U\subseteq V^N$ invariant
+under permutations, let
+\eq{\label{eq:fU}
+f^U_{V,N}(\mu)=f_{V,N}(\mu)~\Binom_{V,N,\mu}(U),}
+which is the density of $\mlp$ on the event $U$. Lastly, for
+$\xi\in(\R^d)^N$ with pairwise distinct coordinates and $r>0$ smaller
+than half of their minimal distance, let
+\eqn{U_r(\xi)=\ens{x\in(\R^d)^N:~\exists\varsigma\in\mathfrak{S}_N,~
+\abs{x_i-\xi_{\varsigma(i)}}<r~\forall i},}
+which is open, invariant under permutations, and the disjoint union of
+$N!$ products of balls.
+
+\begin{lemma}[Conditioned binomial process of order $p$]\label{lem:Bin}
+Let $V$ be a bounded open set and $N\geq d_p$.
+\begin{enumerate}[(i)]
+\item For $x\in(\R^d)^N$, $D\mlp(x)$ is onto if and only if $x$ is
+regular, and
+\eqn{J_N(x)=\det\Big(\sum_{i=1}^N\sfG(x_i)\Big)^{1/2}.}
+Adding coordinates to a regular tuple gives a regular tuple, and does not
+decrease $J$. Regularity is invariant under translations and dilations.
+Every non-empty open subset of $(\R^d)^N$ contains regular tuples with
+pairwise distinct coordinates, and the set of non-regular tuples is
+Lebesgue-null.
+\item For almost every $\mu\in\R^{d_p}$,
+\eqn{f_{V,N}(\mu)=\frac{1}{\abs{V}^N}\int_{\mlp^{-1}(\mu)\cap V^N}
+\frac{\dif\Hd^{dN-d_p}}{J_N},\qquad
+\Binom_{V,N,\mu}=\frac{J_N^{-1}~\Hd^{dN-d_p}\llcorner\pr{\mlp^{-1}(\mu)\cap
+V^N}}{\abs{V}^Nf_{V,N}(\mu)}.}
+In particular,
+$f^U_{V,N}(\mu)=\abs{V}^{-N}\int_{\mlp^{-1}(\mu)\cap U}J_N^{-1}
+\dif\Hd^{dN-d_p}$. We use these versions for every $\mu$.
+\item Let $\xi\in V^N$ be regular, with pairwise distinct coordinates.
+There exists $r_0>0$ such that, for every $r\in(0,r_0]$,
+$U_r(\xi)\subseteq V^N$, the function $f^{U_r(\xi)}_{V,N}$ is bounded on
+$\R^{d_p}$, and it is bounded from below by a positive constant on a
+neighbourhood of $\mlp(\xi)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textit{(i).} For $h\in(\R^d)^N$ and $b\in\R^{d_p}$,
+\eqn{\big\langle D\mlp(x)h,b\big\rangle=\sum_{\alpha\in\Ap}b_\alpha
+\sum_{i=1}^N\nabla x_i^\alpha\cdot h_i=\sum_{i=1}^N\nabla P_b(x_i)\cdot
+h_i,\qquad\text{so that}\qquad
+D\mlp(x)^*b=\pr{\nabla P_b(x_i)}_{1\leq i\leq N},}
+and $D\mlp(x)D\mlp(x)^*=\sum_i\sfG(x_i)$. Hence $D\mlp(x)$ is onto if and
+only if $D\mlp(x)^*$ is one-to-one, that is if and only if $x$ is
+regular. Adding coordinates adds nonnegative matrices $\sfG(x_i)$, which
+preserves invertibility and does not decrease the determinant. For
+$c\in\R^d$ and $\lambda\neq0$, the maps $P\mapsto P(\cdot+c)-P(c)$ and
+$P\mapsto P(\lambda\,\cdot)$ are bijections of $\Pol$, and
+$\nabla[P(\cdot+c)](x_i-c)=\nabla P(x_i)$,
+$\nabla[P(\lambda\,\cdot)](x_i/\lambda)=\lambda\nabla P(x_i)$, which
+gives the invariance. A non-empty open set contains a product of balls
+$\prod_iB(y_i,r)$. We choose $x_1,x_2,\ldots$ inductively. If
+$\mathscr{K}_i=\ens{P\in\Pol:~\nabla P(x_1)=\cdots=\nabla P(x_i)=0}\neq
+\ens{0}$, take $P\in\mathscr{K}_i\setminus\ens{0}$. Since $P$ is not
+constant, $\nabla P$ does not vanish identically on $B(y_{i+1},r)$, and
+choosing $x_{i+1}\in B(y_{i+1},r)$ with $\nabla P(x_{i+1})\neq0$ gives
+$\dim\mathscr{K}_{i+1}<\dim\mathscr{K}_i$. Otherwise, $x_{i+1}\in
+B(y_{i+1},r)$ is arbitrary. Since $\dim\mathscr{K}_0=d_p\leq N$, this gives
+a regular tuple in $\prod_iB(y_i,r)$, and its coordinates can be made
+pairwise distinct by a small perturbation, since regularity is an open
+condition: it is equivalent to $\det\sum_i\sfG(x_i)>0$. Lastly, the
+non-regular tuples are the zeros of the polynomial
+$x\mapsto\det\sum_i\sfG(x_i)$, which is not identically zero, hence they
+form a Lebesgue-null set.
+
+\textit{(ii).} By (i), the coarea formula
+\cite[Section~3.4]{evans2015measure}, applied to the locally Lipschitz map
+$\mlp$ on the open set of regular tuples, whose complement is
+Lebesgue-null, gives, for every measurable function $h\geq0$ on $V^N$,
+\eqn{\int_{V^N}h(x)\dif x=\int_{\R^{d_p}}\pr{\int_{\mlp^{-1}(\mu)\cap
+V^N}h~J_N^{-1}~\dif\Hd^{dN-d_p}}\dif\mu.}
+This identifies the density of $\mlp$ under the normalised Lebesgue
+measure on $V^N$, and its conditional law given $\mlp=\mu$, for almost
+every $\mu$. The statements pass to unordered configurations by
+symmetrisation.
+
+\textit{(iii).} By (i) and the local submersion theorem, there exist an
+open neighbourhood $W\subseteq V^N$ of $\xi$ made of regular tuples, open
+sets $O'\ni\mlp(\xi)$ and $O_2\subseteq\R^{dN-d_p}$, and a
+diffeomorphism $\chi:W\to O'\times O_2$ such that
+$\mlp=\mathrm{pr}_1\circ\chi$ on $W$. Shrinking $O'$, $O_2$ and $W$, we
+may assume that $O_2$ is bounded, that $\chi^{-1}$ is Lipschitz, with
+constant $L_\chi$, and that $0<\underline{J}\leq J_N\leq\overline{J}<
++\infty$ on $W$. Let $r_0>0$ be smaller than half of the minimal distance
+between the coordinates of $\xi$, and such that
+$\prod_iB(\xi_i,r_0)\subseteq W$. Let $r\in(0,r_0]$. By symmetry of
+$\mlp$ and $J_N$, $f^{U_r(\xi)}_{V,N}$ is $N!$ times the same integral over
+$\prod_iB(\xi_i,r)$. For every $\mu$, $\mlp^{-1}(\mu)\cap\prod_iB(\xi_i,r)$
+is contained in $\chi^{-1}(\ens{\mu}\times O_2)$, whose Hausdorff measure
+is at most $L_\chi^{dN-d_p}\abs{O_2}$. Hence
+$f^{U_r(\xi)}_{V,N}\leq N!\,\abs{V}^{-N}L_\chi^{dN-d_p}\abs{O_2}/
+\underline{J}$. For the lower bound, $\chi\pr{\prod_iB(\xi_i,r)}$ is an
+open neighbourhood of $\chi(\xi)=(\mlp(\xi),v_0)$, so that it contains
+$O''\times B(v_0,r')$ for some neighbourhood $O''$ of $\mlp(\xi)$ with
+compact closure in $O'$ and some $r'>0$ such that
+$\overline{B}(v_0,r')\subseteq O_2$. For $\mu\in O''$, the fibre
+$\mlp^{-1}(\mu)\cap\prod_iB(\xi_i,r)$ contains
+$\chi^{-1}(\ens{\mu}\times B(v_0,r'))$, whose Hausdorff measure is, by the
+area formula \cite[Section~3.3]{evans2015measure}, a continuous and
+positive function of $\mu\in\overline{O''}$. Since $J_N\leq\overline{J}$
+on $W$, this bounds $f^{U_r(\xi)}_{V,N}$ from below on $O''$.
+\end{proof}
+
+For an open set $U\subseteq V^N$ invariant under permutations and every
+$\mu$ such that $0<f^U_{V,N}(\mu)<+\infty$, we denote by
+$\Binom_{V,N,\mu}(\cdot~|~U)$ the probability measure
+\eqn{\Binom_{V,N,\mu}(\cdot~|~U)=\frac{J_N^{-1}~\Hd^{dN-d_p}\llcorner
+\pr{\mlp^{-1}(\mu)\cap U}}{\abs{V}^Nf^U_{V,N}(\mu)}.}
+It is the conditional law of $\Binom_{V,N,\mu}$ given $U$ whenever
+$f_{V,N}(\mu)<+\infty$, and it is defined even if $f_{V,N}(\mu)=+\infty$.
+
+\begin{rmk}[Orders $p\leq2$]\label{rmk:smallOrders}
+The entries $\sum_i\nabla x_i^\alpha\cdot\nabla x_i^\beta$ of
+$\sum_i\sfG(x_i)$ are linear combinations of $N$ and of the moments of
+order at most $2(p-1)$ of $x$. Hence, for $p\leq2$, $J_N$ is constant on
+the fibres of $\mlp$, and $\Binom_{V,N,\mu}$ is the normalised Hausdorff
+measure on $\mlp^{-1}(\mu)\cap V^N$. For $p=1$, this is the description of
+$\Binom_{\D,n,b}$ given in \cite[Section~2.2]{DDH}. For $p=2$, a tuple is
+regular if and only if its points affinely span $\R^d$. For $p\geq3$, the
+density of $\Binom_{V,N,\mu}$ with respect to the Hausdorff measure on the
+fibre is not constant, which is why we work with the explicit versions of
+Lemma~\ref{lem:Bin}~(ii).
+\end{rmk}
+
+\subsection{Domains with fixed local moments}
+\label{subs:boxes}
+
+The second lemma describes the conditioned binomial process on a union of
+disjoint translates of a domain. Given the numbers of points and the local
+moments of every translate, the local configurations are independent
+conditioned binomial processes, and changing the numbers of points at
+fixed local moments only changes the law by a bounded factor.
+
+Let $\D'$ be a bounded open set, $L\geq1$, and
+$z_0,\ldots,z_{L-1}\in\R^d$ such that the translates
+$\D_j=\theta_{z_j}\D'$ are pairwise disjoint, and let $V=\bigcup_j\D_j$.
+The points $z_j$ are the \emph{reference points} of the domains. For a
+configuration $\e$ of $V$, let
+\eq{\label{eq:localNotation}
+n_j(\e)=\sfN_{\D_j}(\e),\qquad\e^{(j)}=\theta_{-z_j}\e_{\D_j},\qquad
+\mu_j(\e)=\mlp\pr{\e^{(j)}}}
+be respectively the number of points in $\D_j$, the local configuration
+(which lies in $\D'$), and its local moments. Expanding
+$(z_j+\xi)^\alpha=\sum_{\beta\leq\alpha}\binom{\alpha}{\beta}
+z_j^{\alpha-\beta}\xi^\beta$ gives, for every $\alpha\in\Ap$,
+\eq{\label{eq:globalLocal}
+m_\alpha(\e)=\sum_j\crch{n_j(\e)\,z_j^\alpha+\sfA_j\pr{\mu_j(\e)}_\alpha},
+\qquad\sfA_j(\mu)_\alpha=\sum_{\beta\leq\alpha,~\beta\neq0}
+\binom{\alpha}{\beta}z_j^{\alpha-\beta}\mu_\beta.}
+Each $\sfA_j$ is a linear bijection of $\R^{d_p}$, triangular with unit
+diagonal when the multi-indices are ordered by increasing length.
+
+\begin{lemma}[Domains with fixed local moments]\label{lem:boxes}
+Let $\bar n=(n_j)_j$ and $\bar n'=(n'_j)_j$ be in $\N^L$, with
+$n_j,n'_j\geq d_p$ for all $j$, $\sum_jn_j=\sum_jn'_j=:N$, and
+\eq{\label{eq:Vandermonde}
+\sum_j(n'_j-n_j)\,z_j^\alpha=0\qquad\text{for every }\alpha\in\Ap.}
+For every $j$, let $U_j\subseteq\D'^{n_j}$ and $U'_j\subseteq\D'^{n'_j}$
+be open sets invariant under permutations, and let
+\eqn{\cE=\ens{\e:~n_j(\e)=n_j,~\e^{(j)}\in U_j~\forall j},\qquad
+\cE'=\ens{\e:~n_j(\e)=n'_j,~\e^{(j)}\in U'_j~\forall j}.}
+Assume that there are constants $0<a\leq b$ such that, for every $j$ and
+$\mu\in\R^{d_p}$,
+\eqn{f^{U'_j}_{\D',n'_j}(\mu)<+\infty,\qquad
+f^{U_j}_{\D',n_j}(\mu)\leq b,\qquad\text{and}\qquad
+f^{U'_j}_{\D',n'_j}(\mu)\geq a\quad\text{whenever}\quad
+f^{U_j}_{\D',n_j}(\mu)>0.}
+For $\e\in\cE$ such that $f^{U_j}_{\D',n_j}(\mu_j(\e))>0$ for all $j$,
+let $\sfK(\e,\cdot)$ be the law of $\sum_j\theta_{z_j}\xi_j$, where the
+$\xi_j$ are independent and
+$\xi_j\sim\Binom_{\D',n'_j,\mu_j(\e)}(\cdot~|~U'_j)$. Then
+$\sfK(\e,\cdot)$ is carried by configurations $\e'\in\cE'$ such that
+$\mu_j(\e')=\mu_j(\e)$ for all $j$, and $\mlp(\e')=\mlp(\e)$. Moreover,
+for almost every $\mu$ such that $0<f_{V,N}(\mu)<+\infty$,
+$\sfK(\e,\cdot)$ is defined for $\Binom_{V,N,\mu}$-almost every
+$\e\in\cE$, and
+\eq{\label{eq:pushforward}
+\int_{\cE}\sfK(\e,\cdot)~\Binom_{V,N,\mu}(\dif\e)\leq
+\pr{\frac{b}{a}}^L\prod_j\frac{n'_j!}{n_j!}~\Binom_{V,N,\mu}(\cdot\cap\cE').}
+\end{lemma}
+
+\begin{proof}
+Under $\Binom_{V,N}$, the numbers of points $(n_j(\e))_j$ follow a
+multinomial law: since all the domains $\D_j$ have the same volume,
+\eqn{\Binom_{V,N}\pr{n_j(\e)=n_j~\forall j}=\frac{N!}{\prod_jn_j!}L^{-N}
+=:\pi(\bar n).}
+Conditionally on these numbers, the local configurations $\e^{(j)}$ are
+independent with laws $\Binom_{\D',n_j}$. Since $n_j\geq d_p$, by
+Lemma~\ref{lem:Bin}~(ii), the local moments $\mu=(\mu_j)_j$ have the
+density $\prod_jf_{\D',n_j}(\mu_j)$ on $(\R^{d_p})^L$, and,
+conditionally on the numbers of points and on $\mu$, the local
+configurations are independent with laws $\Binom_{\D',n_j,\mu_j}$.
+Denote by $\Pi_{\bar n,\mu}$ the law of $\sum_j\theta_{z_j}\xi_j$ when the
+$\xi_j$ are independent with laws $\Binom_{\D',n_j,\mu_j}$, and by
+$\Pi^U_{\bar n,\mu}$ the same law with $\Binom_{\D',n_j,\mu_j}(\cdot~|~U_j)$
+instead, and similarly for $\bar n'$ and the sets $U'_j$.
+
+By \eqref{eq:globalLocal}, on the event $\ens{n_j(\e)=n_j~\forall j}$,
+$\mlp(\e)=\sfA(\mu)+\kappa(\bar n)$, where
+$\sfA(\mu)=\sum_j\sfA_j(\mu_j)$ is a linear map from $(\R^{d_p})^L$ onto
+$\R^{d_p}$, which does not depend on $\bar n$, and
+$\kappa(\bar n)=\pr{\sum_jn_jz_j^\alpha}_{\alpha\in\Ap}$. By the coarea
+formula for the linear map $\sfA$, the Lebesgue measure of
+$(\R^{d_p})^L$ disintegrates as $c_\sfA\int_{\R^{d_p}}\lambda_t\dif t$,
+where $\lambda_t$ is the Hausdorff measure on the affine subspace
+$\sfA^{-1}(t)$, and $c_\sfA>0$. Hence, by uniqueness of the
+disintegration of $\Binom_{V,N}$ with respect to $\mlp$, for almost every
+$\mu^0\in\R^{d_p}$,
+\eqn{f_{V,N}(\mu^0)~\Binom_{V,N,\mu^0}\pr{\cdot\cap\ens{n_j(\e)=n_j~
+\forall j}}=c_\sfA\,\pi(\bar n)\int_{\sfA^{-1}(\mu^0-\kappa(\bar n))}
+\prod_jf_{\D',n_j}(\mu_j)~\Pi_{\bar n,\mu}~\lambda(\dif\mu).}
+In particular, for $\Binom_{V,N,\mu^0}$-almost every $\e\in\cE$, the
+local moments of $\e$ satisfy $f^{U_j}_{\D',n_j}(\mu_j(\e))>0$ for all
+$j$, so that $\sfK(\e,\cdot)$ is defined for these $\e$. Restricting
+to $\cE$, and since
+$f_{\D',n_j}(\mu_j)\Binom_{\D',n_j,\mu_j}(\cdot\cap U_j)=
+f^{U_j}_{\D',n_j}(\mu_j)\Binom_{\D',n_j,\mu_j}(\cdot~|~U_j)$, we obtain
+\aln{f_{V,N}(\mu^0)\int_{\cE}\sfK(\e,\cdot)~\Binom_{V,N,\mu^0}(\dif\e)&=
+c_\sfA\,\pi(\bar n)\int_{\sfA^{-1}(\mu^0-\kappa(\bar n))}
+\prod_jf^{U_j}_{\D',n_j}(\mu_j)~\Pi^{U'}_{\bar n',\mu}~\lambda(\dif\mu),\\
+f_{V,N}(\mu^0)~\Binom_{V,N,\mu^0}(\cdot\cap\cE')&=
+c_\sfA\,\pi(\bar n')\int_{\sfA^{-1}(\mu^0-\kappa(\bar n'))}
+\prod_jf^{U'_j}_{\D',n'_j}(\mu_j)~\Pi^{U'}_{\bar n',\mu}~\lambda(\dif\mu).}
+The first identity uses that $\sfK(\e,\cdot)=\Pi^{U'}_{\bar n',\mu(\e)}$
+only depends on $\e$ through its local moments $\mu(\e)$. By
+\eqref{eq:Vandermonde}, $\kappa(\bar n)=\kappa(\bar n')$, so that both
+integrals run over the same affine subspace, with the same measure. On the
+set where $\prod_jf^{U_j}_{\D',n_j}(\mu_j)>0$, the assumptions give
+$\prod_jf^{U_j}_{\D',n_j}(\mu_j)\leq(b/a)^L\prod_jf^{U'_j}_{\D',n'_j}
+(\mu_j)$, and $\pi(\bar n)/\pi(\bar n')=\prod_jn'_j!/n_j!$. Dividing by
+$f_{V,N}(\mu^0)\in(0,+\infty)$ proves \eqref{eq:pushforward}. The
+properties of the support of $\sfK(\e,\cdot)$ follow from its definition
+and from \eqref{eq:globalLocal}.
+\end{proof}
+
+In the applications, the reference points are collinear. If
+$z_j=\pi_jku+o$, with $\pi_j\in\Z$, $u,o\in\R^d$ and $k>0$, then
+$z_j^\alpha$ is a polynomial of degree at most $\abs{\alpha}$ in $\pi_j$.
+Hence
+\eq{\label{eq:collinear}
+\text{\eqref{eq:Vandermonde} holds as soon as}\quad
+\sum_j(n'_j-n_j)\,\pi_j^l=0\quad\text{for }l=0,1,\ldots,p.}
+
+\subsection{Decomposition of the exterior energy}
+\label{subs:decomp}
+
+The following lemma generalises the identities
+$\sfW_{V_k}(x+v|\g)=\sfW_{V_k}(v|\g)+\sfW_{\theta_{-v}V_k}(x|\theta_{-v}\g)$
+and
+$\sfW_{V_k}(x+v|\g)=\sfW_{V_k}(v|\g)+\sfW_{\theta_{-v}V_k}(x|\theta_{-v}\g)
++x\cdot V(v,\g)$ of \cite[Sections~8.1 and 8.2]{DDH}. For a bounded Borel
+set $V$, a point $z\in\R^d$ and a configuration $\g$, we write
+$\sfW^{(p)}_V(z|\g)=\sum_{y\in\g_{V^c}}\sfw^{(p)}_y(z)$ whenever this
+series converges absolutely, even if $z\notin V$.
+
+\begin{lemma}[Decomposition of the exterior energy]\label{lem:decomp}
+Let $V$ be a bounded Borel set, $\D''$ a non-empty bounded open set, and
+$z\in\R^d$ such that $\theta_z\D''\subseteq V$. Let $\g$ be a
+configuration such that the series defining $\sfW^{(p)}_V(z+\xi|\g)$ and
+$\sfW^{(p)}_{\theta_{-z}V}(\xi|\theta_{-z}\g)$ converge absolutely for
+every $\xi\in\D''$. Then the series defining $\sfW^{(p)}_V(z|\g)$
+converges absolutely, and there exist real numbers
+$a_{V,\alpha}(z|\g)$, $\alpha\in\Ap$, depending only on $\g_{V^c}$, such
+that, for every $\xi\in\D''$,
+\eq{\label{eq:decomp}
+\sfW^{(p)}_V(z+\xi|\g)=\sfW^{(p)}_V(z|\g)+
+\sfW^{(p)}_{\theta_{-z}V}(\xi|\theta_{-z}\g)+\sum_{\alpha\in\Ap}
+a_{V,\alpha}(z|\g)\,\xi^\alpha.}
+For $p=1$, $(a_{V,\alpha}(z|\g))_{\abs{\alpha}=1}=\sum_{y\in\g_{V^c}}
+\crch{\nabla\glr(y)-\nabla\glr(y-z)}$.
+\end{lemma}
+
+By \ref{hyp:S3} and stationarity, for $\sfP$-almost every $\g$, the
+assumption of Lemma~\ref{lem:decomp} holds simultaneously for all the
+(countably many) bounded Borel sets $V$ and points $z$ considered below.
+
+\begin{proof}
+The points of $(\theta_{-z}\g)_{(\theta_{-z}V)^c}$ are the points $y-z$,
+$y\in\g_{V^c}$. For $y\in\g_{V^c}$ and $\xi\in\D''$, the summands
+$\sfw^{(p)}_y(z+\xi)$ and $\sfw^{(p)}_{y-z}(\xi)$ of the two series are
+finite, and their difference is
+\eqn{P_y(\xi):=\sfw^{(p)}_y(z+\xi)-\sfw^{(p)}_{y-z}(\xi)
+=g(y-z)-g(y)-\sum_{j=1}^p\frac{(-1)^j}{j!}\Big(D^j\glr(y)[z+\xi,\ldots,
+z+\xi]-D^j\glr(y-z)[\xi,\ldots,\xi]\Big),}
+since the terms $g(y-z-\xi)$ cancel. This is a polynomial of degree at
+most $p$ in $\xi$, with $P_y(0)=\sfw^{(p)}_y(z)$, and
+$\sum_y\abs{P_y(\xi)}<+\infty$ for every $\xi\in\D''$. Since a polynomial
+vanishing on the open set $\D''$ is zero, the evaluations at the points of
+$\D''$ span the dual of the space of polynomials of degree at most $p$.
+Hence the coefficients of a polynomial of degree at most $p$ are fixed
+linear combinations of its values at finitely many fixed points of $\D''$,
+and the series of each coefficient of $P_y$ converges absolutely. In
+particular, $\sum_y\sfw^{(p)}_y(z)=\sum_yP_y(0)$ converges absolutely, and
+\eqref{eq:decomp} holds with $a_{V,\alpha}(z|\g)$ the sum over
+$y\in\g_{V^c}$ of the coefficients of $\xi^\alpha$ in $P_y$. These only
+depend on $\g_{V^c}$. For $p=1$, the coefficient of $\xi$ in $P_y$ is
+$\nabla\glr(y)-\nabla\glr(y-z)$.
+\end{proof}
+
+\subsection{Possible counts}
+\label{subs:monotone}
+
+\begin{lemma}[Monotonicity of the number of possible counts]
+\label{lem:monotone}
+Let $\sfP$ be a point process, and let $\D\subseteq\D'$ be bounded Borel
+sets. Then $\abs{J_\D}\leq\abs{J_{\D'}}$ almost surely.
+\end{lemma}
+
+\begin{proof}
+Since $\sfN_{\D'\setminus\D}$ is $\trib_\Dc$-measurable and
+$\ens{\sfN_\D=j}=\ens{\sfN_{\D'}=j+\sfN_{\D'\setminus\D}}$, we have,
+almost surely,
+\eqn{J_\D=\ens{m-\sfN_{\D'\setminus\D}:~m\in J'},\qquad\text{where}\qquad
+J'=\ens{m\in\N:~\sfP(\sfN_{\D'}=m|\trib_\Dc)>0}.}
+Moreover,
+$J'\subseteq J_{\D'}$ almost surely. Indeed, since
+$\trib_{\D'^c}\subseteq\trib_\Dc$, the event
+$G_m=\ens{\sfP(\sfN_{\D'}=m|\trib_{\D'^c})=0}$ belongs to $\trib_\Dc$ and
+satisfies $\sfP(\ens{\sfN_{\D'}=m}\cap G_m)=0$, so that
+$\sfP(\sfN_{\D'}=m|\trib_\Dc)=0$ almost surely on $G_m$. Taking the
+intersection over $m\in\N$ concludes.
+\end{proof}
+
+\subsection{Thermodynamic limits}
+\label{subs:thermo}
+
+\begin{lemma}[Standing assumptions for thermodynamic limits]
+\label{lem:thermo}
+Let $p\geq0$, and let $g=\gsr+\glr$ satisfy \cite[(Integrable)]{DDH} and
+\cite[(Derivative)]{DDH} at order $p$, with $g$ continuous on
+$\R^d\setminus\ens{0}$ and $\glr\in\mathscr{C}^{p+1}(\R^d)$. Let $\sfP$ be
+a stationary point process with finite intensity.
+\begin{enumerate}[(i)]
+\item For $\sfP$-almost every $\g$, for every bounded Borel set $V$ and
+every $x\in V$, the series defining $\sfW^{(p)}_V(x|\g)$ is absolutely
+convergent.
+\item \eqref{eq:LBplus} holds at order $p$, for every bounded Borel set
+$\D$ and every compact set $K$ contained in the interior of $\D$.
+\end{enumerate}
+If moreover $g$ is radial and satisfies \cite[(Stability), (Positive)]{DDH},
+then every thermodynamic limit $\Pinf$ of \cite[Theorem~1]{DDH}
+satisfies \ref{hyp:S1}, \ref{hyp:S2} and \ref{hyp:S3} at order $p$, and
+\eqref{eq:LBplus} at order $p$.
+\end{lemma}
+
+\begin{proof}
+Let $R_0\geq1$ be such that the envelopes $\varphi_{\mathrm{sr}}$ and
+$\varphi_{\mathrm{lr},p+1}$ of \cite[(Integrable), (Derivative)]{DDH} are
+non-increasing on $[R_0,+\infty)$. Since $g(y)=\gsr(y)+\glr(y)$, one has
+\eqn{\sfw^{(p)}_y(x)=\crch{\gsr(y-x)-\gsr(y)}+\crch{\glr(y-x)-
+\sum_{j=0}^p\frac{(-1)^j}{j!}D^j\glr(y)[x,\ldots,x]}.}
+Let $r>0$ and $R_r=2\max(r,R_0)$. For $\abs{x}\leq r$, $\abs{y}\geq R_r$
+and $t\in[0,1]$, one has $\abs{y-tx}\geq\abs{y}/2\geq R_0$. Taylor's
+formula with integral remainder, as in \cite[Section~5.2.1]{DDH}, thus
+gives
+\eq{\label{eq:hr}
+\sup_{\abs{x}\leq r}\abs{\sfw^{(p)}_y(x)}\leq h_r(y):=
+2\varphi_{\mathrm{sr}}\pr{\abs{y}/2}+\frac{r^{p+1}}{(p+1)!}\,
+\varphi_{\mathrm{lr},p+1}\pr{\abs{y}/2},\qquad\abs{y}\geq R_r.}
+By \cite[(Integrable), (Derivative)]{DDH}, $h_r$ is integrable on
+$\ens{\abs{y}\geq R_r}$, so that Campbell's formula gives
+\eq{\label{eq:CampbellTail}
+\E_\sfP\crch{\sum_{y\in\g,~\abs{y}\geq R_r}h_r(y)}=\rho_\sfP
+\int_{\abs{y}\geq R_r}h_r(y)\dif y<+\infty.}
+
+\textit{(i).} By \eqref{eq:CampbellTail}, almost surely, for every
+$r\in\N$, $\sum_{y\in\g,~\abs{y}\geq R_r}h_r(y)<+\infty$. Moreover, $\g$
+has almost surely no point at the origin. Let $V\subseteq B(0,r)$ be a
+bounded Borel set and $x\in V$. The terms of the series
+$\sfW^{(p)}_V(x|\g)$ with $\abs{y}\geq R_r$ are bounded by $h_r(y)$. The
+other terms are finitely many, and finite, since $y\neq x$ and $y\neq0$.
+
+\textit{(ii).} Let $\delta_K=\mathrm{dist}(K,\Dc)>0$, and $r>0$ such that
+$K\subseteq B(0,r)$. By \eqref{eq:CampbellTail}, it suffices to bound the
+terms with $\abs{y}<R_r$. For such $y\in\Dc$ and $x\in K$, one has
+$\delta_K\leq\abs{y-x}\leq R_r+r$, so that
+\eqn{\abs{\sfw^{(p)}_y(x)}\leq\sup_{\delta_K\leq\abs{z}\leq R_r+r}
+\abs{g(z)}+\abs{g(y)}+\sum_{j=1}^p\frac{r^j}{j!}\sup_{\abs{z}\leq R_r}
+\norm{D^j\glr(z)}.}
+The first and third terms are finite constants, by continuity of $g$
+outside the origin and of the derivatives of $\glr$. The function $g$ is
+locally integrable, since $\varphi_{\mathrm{sr}}(\abs{\cdot})$ is
+integrable and $\glr$ is continuous. Hence Campbell's formula gives
+\eqn{\E_\sfP\crch{\sum_{y\in\g_\Dc,~\abs{y}<R_r}\sup_{x\in K}
+\abs{\sfw^{(p)}_y(x)}}\leq C\rho_\sfP\abs{B(0,R_r)}+\rho_\sfP
+\int_{B(0,R_r)}\abs{g(y)}\dif y<+\infty,}
+for a constant $C$, which proves (ii).
+
+\textit{Thermodynamic limits.} By \cite[Theorem~1]{DDH}, $\Pinf$ is
+stationary with intensity $\rho>0$. The proof of \cite[Theorem~1]{DDH}
+gives $\mathsf{Ent}(\widetilde{\sfP}_n\Vert\Poi_{\square_n,\rho})\leq
+(\beta C_1+C_2+\rho)\abs{\square_n}$, so that, by the fourth item and the
+lower semi-continuity in \cite[Proposition~1.1]{DDH}, $\Pinf$ has finite
+specific entropy. By the same proposition, the relative entropy of the
+restriction of $\Pinf$ to $\square_n$ with respect to the Poisson point
+process is at most $\abs{\square_n}$ times this specific entropy, hence
+finite, so that this restriction is absolutely continuous with respect to
+the Poisson point process. Since every bounded Borel set is contained in
+some $\square_n$, this proves \ref{hyp:S1}. Assumption \ref{hyp:S2} is
+assumed. By \cite[Theorem~2]{DDH}, $\Pinf$ satisfies the higher-order DLR
+equations \eqref{eq:DLRp} of order $p$, and the absolute convergence in
+\ref{hyp:S3} is given by (i). Lastly, (ii) applies to $\Pinf$.
+\end{proof}
+
+%======================================================================
+\section{Any local pattern has positive probability}
+\label{sec:pattern}
+%======================================================================
+
+In this section, we prove Theorem~\ref{thm:pattern}. The proof follows
+the two steps of the proof of \cite[Proposition~3.3]{DDH}, in the
+barycentric case: a deterministic step, showing that the conditioned
+binomial process charges the event under consideration when the
+configuration in a large cube is well spread, and a probabilistic step,
+showing that this happens with positive probability. The symmetrisation
+argument of \cite[Section~7.2]{DDH} does not control the moments of order
+$l\geq2$, so the deterministic step is replaced by a direct modification
+of the configuration, which relies on the following quantitative inverse
+function argument.
+
+\begin{lemma}[Correcting the moments of a large group of points]
+\label{lem:correct}
+Let $p\geq1$, $r_\star>0$ and $c_1>0$. There exist $\kappa>0$ and
+$C_\star>0$, depending only on $p$, $d$, $r_\star$ and $c_1$, such that the
+following holds. Let $J\geq1$, let $v\in B(0,r_\star)^J$ satisfy
+$\sum_{i=1}^J\sfG(v_i)\succeq c_1J\,\mathrm{I}_{d_p}$, and let
+$y\in\R^{d_p}$ with $\abs{y}\leq\kappa J$. Then there exists
+$h\in(\R^d)^J$ such that
+\eqn{\mlp(v+h)=\mlp(v)+y,\qquad\max_i\abs{h_i}\leq C_\star\frac{\abs{y}}{J}
+\leq1,\qquad\sum_{i=1}^J\sfG(v_i+h_i)\succeq\frac{c_1}{2}J\,
+\mathrm{I}_{d_p}.}
+\end{lemma}
+
+\begin{proof}
+Let $C_2=\sup_{\abs{x}\leq r_\star}\pr{\sum_\alpha\abs{\nabla
+x^\alpha}^2}^{1/2}$, $C_3=\sup_{\abs{x}\leq r_\star+1}\max_\alpha
+\norm{D^2x^\alpha}$, and let $C_4$ be a Lipschitz constant of $\sfG$ on
+$B(0,r_\star+1)$. For $b\in\R^{d_p}$, let
+$h(b)=\pr{\nabla P_b(v_i)}_{i\leq J}$, so that $\abs{h_i(b)}\leq
+C_2\abs{b}$ by the Cauchy--Schwarz inequality, and let
+$A=\sum_i\sfG(v_i)$. By the proof of Lemma~\ref{lem:Bin}~(i),
+$D\mlp(v)h(b)=Ab$, so that
+\eqn{F(b):=\mlp(v+h(b))-\mlp(v)=Ab+\mathrm{Rem}(b),\qquad
+\mathrm{Rem}(b)_\alpha=\sum_i\crch{(v_i+h_i)^\alpha-v_i^\alpha-\nabla
+v_i^\alpha\cdot h_i}.}
+If $C_2\abs{b}\leq1$ and $C_2\abs{b'}\leq1$, writing
+$\mathrm{Rem}(b)_\alpha-\mathrm{Rem}(b')_\alpha$ as the integral of
+$\nabla(v_i+h'_i+t(h_i-h'_i))^\alpha-\nabla v_i^\alpha$ along the segment
+$[h'_i,h_i]$, with $h_i=h_i(b)$ and $h'_i=h_i(b')$, gives
+\eqn{\abs{\mathrm{Rem}(b)-\mathrm{Rem}(b')}\leq C_5J\max(\abs{b},
+\abs{b'})\,\abs{b-b'},\qquad C_5=\sqrt{d_p}\,C_3C_2^2.}
+Let $r=\frac{2\abs{y}}{c_1J}$ and $T(b)=A^{-1}(y-\mathrm{Rem}(b))$. Since
+$\norm{A^{-1}}\leq\frac{1}{c_1J}$ and $\mathrm{Rem}(0)=0$, for
+$\abs{b},\abs{b'}\leq r$,
+\eqn{\abs{T(b)}\leq\frac{r}{2}+\frac{C_5r}{c_1}\,r,\qquad
+\abs{T(b)-T(b')}\leq\frac{C_5r}{c_1}\abs{b-b'}.}
+If $\abs{y}\leq\kappa J$, with $\kappa$ small enough, then
+$C_5r\leq\frac{c_1}{2}$ and $C_2r\leq1$, so that $T$ is a contraction of
+the closed ball $\overline{B}(0,r)$. Its fixed point $b$ satisfies
+$F(b)=y$, and $h=h(b)$ satisfies $\max_i\abs{h_i}\leq C_2r=C_\star
+\frac{\abs{y}}{J}$, with $C_\star=\frac{2C_2}{c_1}$. Lastly,
+$\norm{\sfG(v_i+h_i)-\sfG(v_i)}\leq C_4\abs{h_i}\leq C_4C_\star\kappa$,
+which is at most $\frac{c_1}{2}$ for $\kappa$ small enough.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pattern}]
+Fix $\xi=(\xi_1,\ldots,\xi_{n'})\in U$ with pairwise distinct coordinates,
+which exists since $U$ is open and non-empty, and let $u=(1,0,\ldots,0)$,
+$B'=B(\frac14u,\frac{1}{16})$ and $B''=B(\frac14u,\frac18)$. Assume first
+that $p\geq1$. The matrix $\frac{1}{\abs{B'}}\int_{B'}\sfG(v)\dif v$ is
+positive definite: for $b\neq0$, $b^\top\sfG(v)b=\abs{\nabla P_b(v)}^2$,
+and $\nabla P_b$ cannot vanish on the open set $B'$, since $P_b$ would
+then be constant, hence equal to $P_b(0)=0$. Let $c_1>0$ be a quarter of
+its smallest eigenvalue.
+
+\textit{Step 1: well spread configurations.} Let
+$I=\E_\sfP[\sfN_{[0,1)^d}|\mathscr{I}]$, where $\mathscr{I}$ is the
+$\sigma$-algebra of translation invariant events. As in the proof of
+\cite[Proposition~3.3]{DDH}, $\E_\sfP[I]=\rho_\sfP>0$, so that
+$\sfP(I>0)>0$. Let $C$ be a box with rational vertices, one of them at the
+origin. Then $R\mapsto RC$ is an increasing family of convex sets whose
+inner radius goes to infinity, and the spatial ergodic theorem
+\cite[Theorem~5.23]{kallenberg2017random} gives
+$R^{-d}\sfN_{RC}(\g)\to I\abs{C}$ almost surely, as $R\to+\infty$. A
+general box $C$ with rational vertices is, by inclusion--exclusion, a
+signed combination of boxes with rational vertices having a vertex at
+the origin, and of subsets of hyperplanes of the form
+$\ens{x_i=a}$, $a\in\Q$. When $R$ runs over $\N$, the sets $RC$ involve
+countably many such hyperplanes, which almost surely carry no point.
+Hence, almost surely, $R^{-d}\sfN_{RC}(\g)\to I\abs{C}$ as $R\to+\infty$,
+$R\in\N$, for every box $C$ with rational vertices. By a Riemann sum
+argument, almost surely, the measures $R^{-d}\sum_{x\in\g}\delta_{x/R}$
+then satisfy, as $R\to+\infty$ with $R\in\N$,
+\eqn{R^{-d}\sum_{x\in\g}f(x/R)\longrightarrow I\int_{\R^d}f(v)\dif v,}
+for every bounded function $f$ with compact support whose set of
+discontinuity points is Lebesgue-null. Applying this to $\mathds{1}_{B'}$
+and to the entries of $\sfG\mathds{1}_{B'}$, we obtain that, almost
+surely on $\ens{I>0}$, the number $J_R=\sfN_{RB'}(\g)$ satisfies
+$R^{-d}J_R\to I\abs{B'}$, and
+\eqn{\frac{1}{J_R}\sum_{x\in\g_{RB'}}\sfG(x/R)\longrightarrow
+\frac{1}{\abs{B'}}\int_{B'}\sfG(v)\dif v\succeq4c_1\mathrm{I}_{d_p}.}
+Let $M\in\N$ be such that $\sfP(\sfN_{\overline{\Lambda}}>M)\leq
+\frac12\sfP(I>0)$. For a constant $J_\star\geq d_p+n'$, depending only on
+$p$, $d$, $M$ and $n'$, chosen below, let
+\eqn{\Omega_R=\ens{\sfN_{\overline{\Lambda}}\leq M,~J_R\geq J_\star,~
+\sum_{x\in\g_{RB'}}\sfG(x/R)\succeq2c_1J_R\,\mathrm{I}_{d_p}}.}
+Then $\varliminf_{R\to+\infty}\sfP(\Omega_R)\geq\sfP(I>0)-
+\sfP(\sfN_{\overline{\Lambda}}>M)>0$. Fix $R\in\N$ such that
+$\sfP(\Omega_R)>0$, and large enough so that $\overline{\Lambda}$, $RB''$
+and $B(-\frac{R}{4}u,1)$ are pairwise disjoint and contained in the open
+cube $\square^\circ_R=(-\frac{R}{2},\frac{R}{2})^d$.
+
+\textit{Step 2: modification of the configuration.} Let $\g\in\Omega_R$,
+$N=\sfN_{\square^\circ_R}(\g)$, and $\mu=\mlp(\g_{\square^\circ_R})$. Let
+$\cO$ be the open set of $N$-tuples of points of $\square^\circ_R$ having
+exactly $n'$ coordinates in $\Lambda$, which form an element of $U$, and
+their other coordinates in $\square^\circ_R\setminus\overline{\Lambda}$.
+Notice that $\ens{\g_{\square^\circ_R}\in\cO}\subseteq\ens{\g_\Lambda\in
+U}$. We construct a regular configuration $\e\in\cO$ of $N$ points with
+$\mlp(\e)=\mu$.
+
+Let $x_1,\ldots,x_{n_0}$ be the points of $\g$ in $\overline{\Lambda}$,
+so that $n_0\leq M$, and let $p_1,\ldots,p_M$ be distinct points of
+$B(-\frac{R}{4}u,1)$. Move $x_i$ to $\xi_i$ for $i\leq\min(n_0,n')$. If
+$n_0>n'$, move the remaining points $x_{n'+1},\ldots,x_{n_0}$ to
+$p_1,\ldots,p_{n_0-n'}$. If $n_0<n'$, move $n'-n_0$ points of
+$\g_{RB'}$ to $\xi_{n_0+1},\ldots,\xi_{n'}$. This gives a configuration
+$\e^0$ of $N$ points in $\square^\circ_R$, whose points in
+$\overline{\Lambda}$ are exactly $\xi_1,\ldots,\xi_{n'}$. At most $M+n'$
+points were moved, all inside $\square^\circ_R\subseteq
+B(0,\frac{\sqrt{d}}{2}R)$, hence
+\eqn{\mlp(\e^0)-\mu=:\Delta\mu,\qquad\abs{\Delta\mu_\alpha}\leq
+2(M+n')\pr{\tfrac{\sqrt{d}}{2}R}^{\abs{\alpha}},\qquad\alpha\in\Ap.}
+We correct this error using the points of $\g_{RB'}$ which were not
+moved. Denote them by $w_1,\ldots,w_{J'}$, with $J'\geq J_R-n'$, and let
+$v_i=w_i/R\in B'\subseteq B(0,\frac12)$. With
+$G_\star=\sup_{\abs{v}\leq\frac12}\norm{\sfG(v)}$,
+\eqn{\sum_{i\leq J'}\sfG(v_i)\succeq\pr{2c_1J_R-n'G_\star}\mathrm{I}_{d_p}
+\succeq c_1J'\,\mathrm{I}_{d_p},}
+as soon as $J_\star\geq n'G_\star/c_1$. Let $y_\alpha=-R^{-\abs{\alpha}}
+\Delta\mu_\alpha$, so that $\abs{y}\leq C'(M+n')$ for a constant $C'$
+depending only on $p$ and $d$. Choosing $J_\star$ large enough, $\abs{y}
+\leq\kappa J'$ and $C_\star\abs{y}/J'\leq\frac{1}{16}$, where $\kappa$ and
+$C_\star$ are given by Lemma~\ref{lem:correct} with $r_\star=\frac12$. Let
+$h$ be given by this lemma, and $w'_i=w_i+Rh_i$. Since
+$(Rx)^\alpha=R^{\abs{\alpha}}x^\alpha$, the configuration $\e$ obtained
+from $\e^0$ by replacing the points $w_i$ by the points $w'_i$ satisfies
+$\mlp(\e)=\mlp(\e^0)-\Delta\mu=\mu$. Moreover,
+$\abs{w'_i-w_i}\leq\frac{R}{16}$, so that all the $w'_i$ lie in $RB''$,
+which is disjoint from $\overline{\Lambda}$ and contained in
+$\square^\circ_R$. Hence $\e\in\cO\cap\mlp^{-1}(\mu)$. Lastly,
+$\sum_i\sfG(w'_i/R)=\sum_i\sfG(v_i+h_i)\succ0$, so that $(w'_i/R)_i$ is
+regular, and so are $(w'_i)_i$ and $\e$, by Lemma~\ref{lem:Bin}~(i). By the
+local submersion theorem, $\mlp^{-1}(\mu)$ is a submanifold of dimension
+$dN-d_p$ near $\e$, and $\cO\cap\mlp^{-1}(\mu)$ contains a non-empty
+relatively open subset of it, on which $J_N$ is bounded. By
+Lemma~\ref{lem:Bin}~(ii), $f^{\cO}_{\square^\circ_R,N}(\mu)>0$.
+
+\textit{Step 3: conclusion.} Let us write
+$\Binom_{\square^\circ_R,\g}=\Binom_{\square^\circ_R,
+\sfN_{\square^\circ_R}(\g),\mlp(\g_{\square^\circ_R})}$. Since
+$N\geq J_\star\geq d_p$, by \ref{hyp:S1} and Remark~\ref{rmk:standing},
+for $\sfP$-almost every $\g\in\Omega_R$, one has
+$0<f_{\square^\circ_R,N}(\mu)<+\infty$, and thus, by Step~2,
+$\Binom_{\square^\circ_R,\g}(\cO)=f^{\cO}_{\square^\circ_R,N}(\mu)/
+f_{\square^\circ_R,N}(\mu)>0$. The DLR equations \eqref{eq:DLRp} in
+$\square^\circ_R$ give
+\eqn{\sfP(\g_\Lambda\in U)\geq\sfP(\g_{\square^\circ_R}\in\cO)\geq
+\E_\sfP\crch{\frac{\mathds{1}_{\Omega_R}(\g)}{\sfZ_{\square^\circ_R}(\g)}
+\int_{\cO}e^{-\beta\sfH_{\square^\circ_R}(\e|\g)}~
+\Binom_{\square^\circ_R,\g}(\dif\e)}.}
+By \ref{hyp:S2} and \ref{hyp:S3}, for $\sfP$-almost every $\g$,
+$\sfH_{\square^\circ_R}(\e|\g)<+\infty$ for every configuration $\e$ of
+$\square^\circ_R$ with pairwise distinct points, which is the case for
+$\Binom_{\square^\circ_R,\g}$-almost every $\e$. The integrand is therefore
+positive almost surely on $\Omega_R$, which has positive probability.
+This concludes the proof for $p\geq1$.
+
+For $p=0$, there are no moments to correct: Steps~1 and 2 apply with
+$\Omega_R=\ens{\sfN_{\overline{\Lambda}}\leq M,~J_R\geq n'}$, the
+configuration $\e=\e^0$, and $\Binom_{\square^\circ_R,\g}=
+\Binom_{\square^\circ_R,N}$, which charges the non-empty open set $\cO$.
+\end{proof}
+
+%======================================================================
+\section{Non-rigidity for higher-order DLR equations}
+\label{sec:nonRigid}
+%======================================================================
+
+In this section, we prove Theorem~\ref{thm:nonRigid} and
+Corollaries~\ref{cor:nonRigidThermo} and \ref{cor:secondOrder}. Until the
+end of the section, $\sfP$ satisfies the assumptions of
+Theorem~\ref{thm:nonRigid}.
+
+\subsection{Idea of the proof, and notation}
+\label{subs:nonRigidIdea}
+
+The proof follows the proofs of \cite[Theorems~3 and 4]{DDH}. Let us
+explain the new points, while fixing the notation.
+
+\begin{itemize}
+\item \textit{$p+2$ domains.} Let $u=(1,0,\ldots,0)$, $\D=B(0,\frac12)$,
+$K=\overline{B}(0,\frac38)$, and, for $k\geq2$,
+\eqn{\D_{jk}=\theta_{jku}\D,\quad0\leq j\leq p+1,\qquad
+V_k=\bigcup_{j=0}^{p+1}\D_{jk},}
+which is a disjoint union. We use the notation \eqref{eq:localNotation}
+with $\D'=\D$ and the reference points $z_j=jku$: for a configuration
+$\e$ of $V_k$, $n_j(\e)$ is the number of points in $\D_{jk}$,
+$\e^{(j)}=\theta_{-jku}\e_{\D_{jk}}$ is the local configuration, and
+$\mu_j(\e)$ are its local moments. Let
+\eqn{c_j=(-1)^{j+1}\binom{p+1}{j},\quad0\leq j\leq p+1,\qquad\text{so
+that}\qquad\sum_{j=0}^{p+1}c_j\,j^l=0\quad\text{for }l=0,\ldots,p,}
+since $c$ is, up to sign, the $(p+1)$-th finite difference, which
+annihilates polynomials of degree at most $p$. By \eqref{eq:collinear} and
+\eqref{eq:globalLocal}, if the numbers of points of the domains change by
+$c$ (or by $-c$) while all the local moments are kept fixed, then
+$\sfN_{V_k}$ and $\mlp(\e_{V_k})$ do not change. For $p=0,1,2$, $c$ is
+respectively $(-1,1)$, $(-1,2,-1)$ and $(-1,3,-3,1)$. With $c$, the number
+of points in $\D$ decreases by one, since $c_0=-1$, and with $-c$, it
+increases by one. At least $p+2$ domains are needed: with $p+1$ collinear
+domains, the only such vector is $0$, by invertibility of the Vandermonde
+matrix.
+
+\item \textit{No field terms.} By Lemma~\ref{lem:decomp}, the energy, with
+respect to the exterior configuration $\g_{V_k^c}$, of a point at
+position $jku+\xi$ is
+\eqn{\sfW^{(p)}_{V_k}(jku+\xi|\g)=\sfW^{(p)}_{V_k}(jku|\g)+\ell_j(\xi)+
+\sum_{\alpha\in\Ap}a_{j,\alpha}\,\xi^\alpha,}
+where $\sfW^{(p)}_{V_k}(jku|\g)$ and the coefficients $a_{j,\alpha}$ only
+depend on $\g_{V_k^c}$, and $\ell_j$ is the local energy in $\D_{jk}$,
+bounded with high probability by stationarity. The coefficients
+$a_{j,\alpha}$ (the field created in $\D_{jk}$ by the exterior
+configuration, and its derivatives, relative to $\D$) are not controlled,
+and the polynomial part has no sign in general. However, summed over the
+points of $\D_{jk}$, it gives $\sum_\alpha a_{j,\alpha}\,m_\alpha(\e^{(j)})$,
+which does not change under moves at fixed local moments. The cost of the
+moves therefore reduces to the main term
+\eqn{\sfS_k(\g)=\sum_{j=0}^{p+1}c_j\,\sfW^{(p)}_{V_k}(jku|\g),}
+with sign $+$ for $c$ and $-$ for $-c$, up to local terms and finitely
+many pair interactions inside $V_k$. As in \cite[Theorems~3 and 4]{DDH},
+one moves in the direction $c$ if $\sfS_k\leq0$, and in the direction $-c$
+otherwise.
+
+\item \textit{Resampling instead of translating.} Instead of moving a few
+points by a fixed map, the moves resample the local configuration of each
+domain from its conditioned binomial process, given its new number of
+points and its old local moments. By Lemma~\ref{lem:boxes}, this changes
+the conditioned binomial process of $V_k$ by a bounded factor on the
+events below. One could also use an explicit change of variables:
+transfer points between the domains, keeping their local positions, and
+readjust the remaining points of each domain in order to restore its local
+moments, as in Step~2 of the proof of Theorem~\ref{thm:pattern}. Its
+Jacobian is bounded, but not equal to one, and the resampling avoids
+computing it.
+
+\item \textit{Patterns and recurrence.} All the local configurations are
+taken in fixed open sets around reference configurations with common
+moments, which have positive probability by Theorem~\ref{thm:pattern}. As
+the $p+2$ domains form an arithmetic progression, Furstenberg's multiple
+recurrence theorem \eqref{eq:Furstenberg} gives a positive lower bound on
+the Ces\`aro means of $\sfP(\cB_k)$, as in the proof of
+\cite[Theorem~4]{DDH}. The end of the proof is the same as for
+\cite[Theorems~3 and 4]{DDH}, with $\sfN_\D$ changing by $\pm1$.
+\end{itemize}
+
+\begin{rmk}[Translations do not preserve the second moment]
+\label{rmk:translations}
+Let $p\geq2$. Suppose that points $p_1,\ldots,p_r$ of a configuration of
+$\bigcup_{j}\theta_{jku}\D$ are translated by vectors $t_iku$, $t_i\in\Z$,
+the other points being fixed. Writing $p_i=j_iku+\xi_i$ with $\xi_i\in\D$,
+the second moment $\sum_xx\otimes x$ changes by
+\eqn{k^2\Big(\sum_{i=1}^r(t_i^2+2t_ij_i)\Big)\,u\otimes u+k\pr{u\otimes
+w+w\otimes u},\qquad w=\sum_{i=1}^rt_i\xi_i.}
+It vanishes only if $w=-\frac{k}{2}\sum_i(t_i^2+2t_ij_i)\,u$. As soon as
+some $t_i\neq0$, this is a non-trivial affine constraint on the local
+positions of the moved points, which fails on an open dense set of local
+positions. This is why the moves of \cite[Theorem~4]{DDH}, which
+translate two points by $\pm ku$, cannot be used for $p\geq2$, and why we
+resample the local configurations instead.
+\end{rmk}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=0.92]
+\draw[thick] (0,0) circle (1.0);
+\draw[dashed,gray,rotate around={-151.4:(0,0)}] (0,0) ellipse (0.487 and 0.324);
+\fill (0.080,0.121) circle (0.055);
+\fill (-0.212,-0.235) circle (0.055);
+\fill (-0.404,-0.228) circle (0.055);
+\fill (0.143,0.475) circle (0.055);
+\fill (-0.444,-0.089) circle (0.055);
+\fill (0.598,0.027) circle (0.055);
+\fill (0.191,-0.338) circle (0.055);
+\fill (0.048,0.268) circle (0.055);
+\node[font=\scriptsize] at (0,-1.22) {$8$};
+\draw[thick] (3.0,0) circle (1.0);
+\draw[dashed,gray,rotate around={80.2:(3.0,0)}] (3.0,0) ellipse (0.506 and 0.337);
+\fill (2.717,-0.525) circle (0.055);
+\fill (3.267,-0.077) circle (0.055);
+\fill (2.972,0.602) circle (0.055);
+\fill (2.824,-0.060) circle (0.055);
+\fill (3.011,0.188) circle (0.055);
+\fill (2.651,-0.098) circle (0.055);
+\fill (3.347,-0.413) circle (0.055);
+\fill (3.212,0.382) circle (0.055);
+\node[font=\scriptsize] at (3.0,-1.22) {$8$};
+\draw[thick] (6.0,0) circle (1.0);
+\draw[dashed,gray,rotate around={131.8:(6.0,0)}] (6.0,0) ellipse (0.525 and 0.349);
+\fill (5.639,0.559) circle (0.055);
+\fill (5.477,-0.032) circle (0.055);
+\fill (6.040,-0.339) circle (0.055);
+\fill (6.230,0.469) circle (0.055);
+\fill (5.825,0.012) circle (0.055);
+\fill (6.247,-0.130) circle (0.055);
+\fill (6.092,-0.173) circle (0.055);
+\fill (6.449,-0.366) circle (0.055);
+\node[font=\scriptsize] at (6.0,-1.22) {$8$};
+\draw[thick] (9.0,0) circle (1.0);
+\draw[dashed,gray,rotate around={-176.7:(9.0,0)}] (9.0,0) ellipse (0.543 and 0.361);
+\fill (8.762,0.113) circle (0.055);
+\fill (9.827,-0.055) circle (0.055);
+\fill (9.128,-0.103) circle (0.055);
+\fill (8.457,0.109) circle (0.055);
+\fill (9.208,0.260) circle (0.055);
+\fill (8.893,0.244) circle (0.055);
+\fill (8.985,0.031) circle (0.055);
+\fill (8.739,-0.597) circle (0.055);
+\node[font=\scriptsize] at (9.0,-1.22) {$8$};
+\draw[thick] (0,-2.55) circle (1.0);
+\draw[dashed,gray,rotate around={-151.4:(0,-2.55)}] (0,-2.55) ellipse (0.487 and 0.324);
+\fill (0.501,-2.750) circle (0.055);
+\fill (-0.097,-2.462) circle (0.055);
+\fill (-0.516,-2.797) circle (0.055);
+\fill (0.097,-2.631) circle (0.055);
+\fill (-0.350,-2.436) circle (0.055);
+\fill (0.410,-1.963) circle (0.055);
+\fill (-0.045,-2.812) circle (0.055);
+\node[font=\scriptsize] at (0,-3.7699999999999996) {$7$};
+\draw[thick] (3.0,-2.55) circle (1.0);
+\draw[dashed,gray,rotate around={80.2:(3.0,-2.55)}] (3.0,-2.55) ellipse (0.506 and 0.337);
+\fill (2.848,-2.614) circle (0.055);
+\fill (2.798,-3.054) circle (0.055);
+\fill (3.040,-2.036) circle (0.055);
+\fill (2.675,-2.543) circle (0.055);
+\fill (2.891,-2.887) circle (0.055);
+\fill (3.262,-2.558) circle (0.055);
+\fill (3.421,-2.614) circle (0.055);
+\fill (3.147,-2.474) circle (0.055);
+\fill (2.866,-2.224) circle (0.055);
+\fill (3.013,-2.165) circle (0.055);
+\fill (3.040,-2.881) circle (0.055);
+\node[font=\scriptsize] at (3.0,-3.7699999999999996) {$11$};
+\draw[thick] (6.0,-2.55) circle (1.0);
+\draw[dashed,gray,rotate around={131.8:(6.0,-2.55)}] (6.0,-2.55) ellipse (0.525 and 0.349);
+\fill (5.986,-2.025) circle (0.055);
+\fill (6.417,-2.581) circle (0.055);
+\fill (6.011,-3.197) circle (0.055);
+\fill (6.292,-2.720) circle (0.055);
+\fill (5.293,-2.227) circle (0.055);
+\node[font=\scriptsize] at (6.0,-3.7699999999999996) {$5$};
+\draw[thick] (9.0,-2.55) circle (1.0);
+\draw[dashed,gray,rotate around={-176.7:(9.0,-2.55)}] (9.0,-2.55) ellipse (0.543 and 0.361);
+\fill (8.865,-2.976) circle (0.055);
+\fill (9.088,-2.772) circle (0.055);
+\fill (8.377,-2.550) circle (0.055);
+\fill (9.468,-2.560) circle (0.055);
+\fill (9.043,-2.091) circle (0.055);
+\fill (9.605,-2.512) circle (0.055);
+\fill (8.825,-2.708) circle (0.055);
+\fill (8.633,-2.343) circle (0.055);
+\fill (9.096,-2.437) circle (0.055);
+\node[font=\scriptsize] at (9.0,-3.7699999999999996) {$9$};
+\draw[thick] (0,-5.1) circle (1.0);
+\draw[dashed,gray,rotate around={-151.4:(0,-5.1)}] (0,-5.1) ellipse (0.487 and 0.324);
+\fill (0.401,-5.187) circle (0.055);
+\fill (0.045,-4.825) circle (0.055);
+\fill (0.262,-4.639) circle (0.055);
+\fill (0.199,-5.108) circle (0.055);
+\fill (0.187,-5.337) circle (0.055);
+\fill (-0.491,-5.062) circle (0.055);
+\fill (0.046,-4.962) circle (0.055);
+\fill (-0.510,-5.375) circle (0.055);
+\fill (-0.139,-5.406) circle (0.055);
+\node[font=\scriptsize] at (0,-6.319999999999999) {$9$};
+\draw[thick] (3.0,-5.1) circle (1.0);
+\draw[dashed,gray,rotate around={80.2:(3.0,-5.1)}] (3.0,-5.1) ellipse (0.506 and 0.337);
+\fill (2.464,-5.361) circle (0.055);
+\fill (3.313,-4.613) circle (0.055);
+\fill (2.910,-4.990) circle (0.055);
+\fill (3.275,-5.832) circle (0.055);
+\fill (3.038,-4.705) circle (0.055);
+\node[font=\scriptsize] at (3.0,-6.319999999999999) {$5$};
+\draw[thick] (6.0,-5.1) circle (1.0);
+\draw[dashed,gray,rotate around={131.8:(6.0,-5.1)}] (6.0,-5.1) ellipse (0.525 and 0.349);
+\fill (6.021,-5.580) circle (0.055);
+\fill (6.271,-4.870) circle (0.055);
+\fill (5.972,-5.225) circle (0.055);
+\fill (5.620,-4.700) circle (0.055);
+\fill (6.542,-5.340) circle (0.055);
+\fill (6.235,-5.189) circle (0.055);
+\fill (5.755,-4.665) circle (0.055);
+\fill (5.702,-5.049) circle (0.055);
+\fill (6.025,-4.961) circle (0.055);
+\fill (6.054,-5.115) circle (0.055);
+\fill (5.803,-5.406) circle (0.055);
+\node[font=\scriptsize] at (6.0,-6.319999999999999) {$11$};
+\draw[thick] (9.0,-5.1) circle (1.0);
+\draw[dashed,gray,rotate around={-176.7:(9.0,-5.1)}] (9.0,-5.1) ellipse (0.543 and 0.361);
+\fill (9.005,-5.052) circle (0.055);
+\fill (8.338,-4.781) circle (0.055);
+\fill (8.476,-5.566) circle (0.055);
+\fill (9.579,-5.054) circle (0.055);
+\fill (9.265,-5.367) circle (0.055);
+\fill (9.155,-4.744) circle (0.055);
+\fill (9.183,-5.135) circle (0.055);
+\node[font=\scriptsize] at (9.0,-6.319999999999999) {$7$};
+\node[anchor=east] at (-1.35,0) {$\eta\in\mathcal{B}_k$};
+\node[anchor=east] at (-1.35,-2.55) {$\eta^-$};
+\node[anchor=east] at (-1.35,-5.1) {$\eta^+$};
+\node at (0,1.3) {$\Delta$};
+\node at (3.0,1.3) {$\Delta_{k}$};
+\node at (6.0,1.3) {$\Delta_{2k}$};
+\node at (9.0,1.3) {$\Delta_{3k}$};
+\end{tikzpicture}
+\caption{(Visual strategy for proving Theorem~\ref{thm:nonRigid}, drawn
+for $p=2$, $d=2$ and $q=8$.) Top: a configuration $\e\in\cB_k$, with $q$
+points in each of the four domains $\D,\D_k,\D_{2k},\D_{3k}$. Middle and
+bottom: the moves $\e^-$ and $\e^+$ change the numbers of points by
+$c=(-1,3,-3,1)$ and $-c$, and resample the local configurations. In each
+column, the local sum and the local second moment are the same in the
+three rows (here, the local sums vanish, and the dashed ellipse, which
+represents the local second moment, is the same in each column): more
+points must be closer to the center. The numbers of points are indicated
+below the domains.}
+\label{fig:nonRigid}
+\end{figure}
+
+\subsection{Reference configurations, good sets, events and moves}
+\label{subs:nonRigidObjects}
+
+Let
+\eqn{\bar c=\max_j\abs{c_j}=\binom{p+1}{\lfloor(p+1)/2\rfloor},\qquad
+\Ki=\ens{0}\cup\ens{\pm c_j:~0\leq j\leq p+1},}
+and fix an integer $q\geq d_p+\bar c$, which is the number of points per
+domain.
+
+\begin{lemma}[Reference configurations]\label{lem:reference}
+There exist $\mu^*\in\R^{d_p}$ and, for every $\iota\in\Ki$, a regular
+tuple $\xi^{*,\iota}\in B(0,\frac14)^{q+\iota}$ with pairwise distinct
+coordinates and $\mlp(\xi^{*,\iota})=\mu^*$.
+\end{lemma}
+
+\begin{proof}
+Let $q_1=q-\bar c\geq d_p$ and $A_0=B(0,\frac{3}{16})\setminus
+\overline{B}(0,\frac18)$. By Lemma~\ref{lem:Bin}~(i), there is a regular
+tuple $x^*\in A_0^{q_1}$ with pairwise distinct coordinates. Let
+$\mu^*=\mlp(x^*)$, and let $r_0\in(0,\frac{1}{32})$ be smaller than half
+of the minimal distance between the coordinates of $x^*$, and such that
+every tuple in $\prod_iB(x^*_i,r_0)$ is regular. Since $\mlp$ is a
+submersion at $x^*$, $\mlp\pr{\prod_iB(x^*_i,r_0)}$ contains a ball
+$B(\mu^*,r)$, $r>0$. Let $\delta\in(0,\frac{1}{32})$ be such that
+$\abs{\mlp(z)}<r$ for every $n''\leq2\bar c$ and every
+$z\in B(0,\delta)^{n''}$. For $\iota\in\Ki$, let $n''=q+\iota-q_1=\bar
+c+\iota\in[0,2\bar c]$, take $n''$ distinct points $z_1,\ldots,z_{n''}$ in
+$B(0,\delta)$, and $x\in\prod_iB(x^*_i,r_0)$ with
+$\mlp(x)=\mu^*-\mlp(z)$. Then $\xi^{*,\iota}=(x,z)$ has $q+\iota$ pairwise
+distinct coordinates in $B(0,\frac14)$, since $\abs{x_i}\geq\frac18-
+\frac{1}{32}>\delta$. It is regular since $x$ is, and
+$\mlp(\xi^{*,\iota})=\mu^*$.
+\end{proof}
+
+Let $\delta_0\in(0,\frac12]$ be smaller than all the distances between
+distinct coordinates of the configurations $\xi^{*,\iota}$, $\iota\in\Ki$.
+
+\paragraph{Good sets.} By Lemma~\ref{lem:Bin}~(iii), applied in $V=\D$
+to the finitely many tuples $\xi^{*,\iota}$, which have
+$q+\iota\geq q-\bar c\geq d_p$ coordinates, there is
+$r\in(0,\frac{\delta_0}{4}]$ such that, for every $\iota\in\Ki$,
+$U^\iota_0=U_r(\xi^{*,\iota})\subseteq\D^{q+\iota}$, the function
+$f^{U^\iota_0}_{\D,q+\iota}$ is bounded, and it is bounded from below by a
+positive constant on a neighbourhood $O^\iota$ of $\mu^*$. Let $O_*$ be an
+open ball centered at $\mu^*$ whose closure is contained in
+$\bigcap_\iota O^\iota$, and let
+\eqn{U^\iota=U^\iota_0\cap\mlp^{-1}(O_*),\qquad\iota\in\Ki.}
+Since $\Binom_{\D,q+\iota,\mu}$ is carried by $\mlp^{-1}(\mu)$,
+$f^{U^\iota}_{\D,q+\iota}=\mathds{1}_{O_*}f^{U^\iota_0}_{\D,q+\iota}$.
+Hence these functions are bounded, and
+\eq{\label{eq:ab}
+a:=\min_{\iota\in\Ki}\inf_{\mu\in O_*}f^{U^\iota}_{\D,q+\iota}(\mu)>0,
+\qquad b:=\sup_\mu f^{U^0}_{\D,q}(\mu)<+\infty.}
+The points of a configuration in $U^\iota$ lie in $B(0,\frac14+r)
+\subseteq B(0,\frac38)$, at mutual distance larger than
+$\delta_0-2r\geq\frac{\delta_0}{2}$.
+
+\paragraph{Events.} For $\iota\in\Ki$, let $\cG^\iota=\ens{\g:~\g_\D\in
+U^\iota}\in\trib_\D$, on which $\sfN_\D=q+\iota$. Let
+\eqn{\cB_k=\bigcap_{j=0}^{p+1}\theta_{jku}\cG^0,\qquad
+\cB_k^-=\bigcap_{j=0}^{p+1}\theta_{jku}\cG^{c_j},\qquad
+\cB_k^+=\bigcap_{j=0}^{p+1}\theta_{jku}\cG^{-c_j},}
+which belong to $\trib_{V_k}$. Notice that $\theta_{jku}\cG^\iota=
+\ens{\g:~\g^{(j)}\in U^\iota}$, where $\g^{(j)}=\theta_{-jku}\g_{\D_{jk}}$.
+On these three events, $\sfN_\D$ is respectively equal to $q$, $q-1$ and
+$q+1$, and the local moments of all the domains belong to $O_*$. Lastly,
+as in \cite[Section~8.1]{DDH}, let
+\eqn{\cA=\Big\{\g\in\G:~\sfP(\sfN_\D=q|\trib_\Dc)(\g)>0,~
+\sfP(\sfN_\D\in\ens{q-1,q+1}|\trib_\Dc)(\g)=0\Big\}\in\trib_\Dc.}
+
+\paragraph{Moves.} For $\e\in\cB_k$, let $\sfK_k^-(\e,\cdot)$ be the law
+of $\sum_j\theta_{jku}\xi_j$, where the $\xi_j$ are independent with laws
+$\Binom_{\D,q+c_j,\mu_j(\e)}(\cdot~|~U^{c_j})$, and define
+$\sfK_k^+(\e,\cdot)$ in the same way, with $-c_j$ instead of $c_j$. These
+kernels are well defined by \eqref{eq:ab}, since $\mu_j(\e)\in O_*$. We
+apply Lemma~\ref{lem:boxes} with $\D'=\D$, $z_j=jku$, $\bar
+n=(q,\ldots,q)$, $\bar n'=\bar n\pm c$, $U_j=U^0$ and $U'_j=U^{\pm c_j}$.
+Condition \eqref{eq:Vandermonde} holds by \eqref{eq:collinear}, the
+numbers of points are at least $q-\bar c\geq d_p$, and the assumptions on
+the densities follow from \eqref{eq:ab}, since
+$f^{U^0}_{\D,q}(\mu)>0$ implies $\mu\in O_*$. Hence the kernels
+$\sfK^\pm_k(\e,\cdot)$ are carried by $\cB^\pm_k$, they change neither
+$\sfN_{V_k}$, nor $\mlp(\e_{V_k})$, nor the local moments $\mu_j$, and, by
+\ref{hyp:S1} and Remark~\ref{rmk:standing}, $\sfP$-almost surely, for both
+signs,
+\eq{\label{eq:kernelBound}
+\int_{\cB_k}\sfK_k^\pm(\e,\cdot)~\Binom_{V_k,\g}(\dif\e)\leq
+C_\sfK~\Binom_{V_k,\g}(\cdot\cap\cB_k^\pm),\qquad
+C_\sfK=\pr{\frac{b}{a}}^{p+2}\max_\pm\prod_{j=0}^{p+1}\frac{(q\pm c_j)!}{q!},}
+where $\Binom_{V_k,\g}=\Binom_{V_k,\sfN_{V_k}(\g),\mlp(\g_{V_k})}$. We
+write $\e^-$ and $\e^+$ for configurations drawn from
+$\sfK_k^-(\e,\cdot)$ and $\sfK_k^+(\e,\cdot)$.
+
+\subsection{Energy cost of the moves}
+\label{subs:nonRigidEnergy}
+
+We apply Lemma~\ref{lem:decomp} with $V=V_k$, $\D''=\D$ and $z=jku$, and
+write
+\eqn{\sfW_j=\sfW^{(p)}_{V_k}(jku|\g),\qquad a_{j,\alpha}=
+a_{V_k,\alpha}(jku|\g),\qquad\ell_j(\xi)=\sfW^{(p)}_{\theta_{-jku}V_k}
+(\xi|\theta_{-jku}\g).}
+For $j=0$, one has $\sfW_0=0$ and $a_{0,\alpha}=0$, since
+$\sfw^{(p)}_y(0)=0$. Summing \eqref{eq:decomp} over the points of each
+domain, we obtain, for $\sfP$-almost every $\g$ and every configuration
+$\e$ of $V_k$,
+\eq{\label{eq:energyBoxes}
+\sum_{x\in\e}\sfW^{(p)}_{V_k}(x|\g)=\sum_{j=0}^{p+1}\crch{n_j(\e)\,\sfW_j+
+\sum_{\alpha\in\Ap}a_{j,\alpha}\,m_\alpha(\e^{(j)})+\sum_{\xi\in\e^{(j)}}
+\ell_j(\xi)}.}
+The main term of the moves is
+\eq{\label{eq:mainTerm}
+\sfS_k(\g)=\sum_{j=0}^{p+1}c_j\,\sfW_j=\sum_{j=1}^{p+1}(-1)^{j+1}
+\binom{p+1}{j}\sfW^{(p)}_{V_k}(jku|\g).}
+It only depends on $\g_{V_k^c}$. For $p=0$, it is the term
+$\sfW_{V_k}(ku|\g)$ of \cite[Section~8.1]{DDH}.
+
+\begin{lemma}[Energy cost of the moves]\label{lem:cost}
+For all $\epsilon>0$, there exist a constant $C_\epsilon>0$ and events
+$\cC_k=\cC_{k,\epsilon}\in\trib_{V_k^c}$, $k\geq2$, such that
+$\sfP(\cC_k)>1-\epsilon$, and such that, for $\sfP$-almost every
+$\g\in\cC_k$ and every $\e\in\cB_k$,
+\aln{\sfH_{V_k}(\e^-|\g)&\leq\sfH_{V_k}(\e|\g)+\sfS_k(\g)+C_\epsilon\qquad
+\text{for }\sfK_k^-(\e,\cdot)\text{-almost every }\e^-,\\
+\sfH_{V_k}(\e^+|\g)&\leq\sfH_{V_k}(\e|\g)-\sfS_k(\g)+C_\epsilon\qquad
+\text{for }\sfK_k^+(\e,\cdot)\text{-almost every }\e^+.}
+\end{lemma}
+
+\begin{proof}
+\textit{Local terms.} Let $L_\star=\E_\sfP[\sfL_{\D,K}]$, which is finite
+by \eqref{eq:LBplus}, and, for $0\leq j\leq p+1$,
+\eqn{\sfL_j(\g)=\sum_{y\in(\theta_{-jku}\g)_{(\theta_{-jku}V_k)^c}}
+\sup_{\xi\in K}\abs{\sfw^{(p)}_y(\xi)}.}
+It only depends on $\g_{V_k^c}$, and $\abs{\ell_j(\xi)}\leq\sfL_j(\g)$ for
+$\xi\in K$. Since $\D\subseteq\theta_{-jku}V_k$, one has
+$\sfL_j(\g)\leq\sfL_{\D,K}(\theta_{-jku}\g)$, so that, by stationarity,
+$\E_\sfP[\sfL_j]\leq L_\star$, independently of $k$ and $j$. Let
+$M_\epsilon=2(p+2)L_\star/\epsilon$ and
+\eqn{\cC_k=\ens{\g\in\G:~\max_{0\leq j\leq p+1}\sfL_j(\g)\leq
+M_\epsilon}\in\trib_{V_k^c}.}
+By Markov's inequality, $\sfP(\cC_k^c)\leq(p+2)L_\star/M_\epsilon<
+\epsilon$, and, on $\cC_k$, $\sup_{\xi\in K}\abs{\ell_j(\xi)}\leq
+M_\epsilon$ for every $j$.
+
+\textit{Interactions inside $V_k$.} Let $\e\in\cB_k$, and let $\e'$ be a
+configuration drawn from $\sfK_k^\pm(\e,\cdot)$, so that $\e'\in
+\cB_k^\pm$. Both $\e$ and $\e'$ have $N_k:=(p+2)q$ points in $V_k$, since
+$\sum_jc_j=0$. All their local configurations belong to some $U^\iota$,
+so that two points in the same domain are at distance larger than
+$\frac{\delta_0}{2}$, and two points in different domains are at distance
+at least $k-\frac34\geq1$. Let
+$g_\star=\sup_{\abs{z}>\delta_0/2}\abs{g(z)}$, which is finite since $g$
+is continuous on $\R^d\setminus\ens{0}$ and bounded at infinity. Then
+\eqn{\abs{\sfH(\e')-\sfH(\e)}\leq\abs{\sfH(\e')}+\abs{\sfH(\e)}\leq
+N_k^2\,g_\star.}
+
+\textit{Exterior energy.} By construction, $n_j(\e')=q\pm c_j$ and
+$\mu_j(\e')=\mu_j(\e)$ for all $j$. By \eqref{eq:energyBoxes}, the terms
+$\sum_\alpha a_{j,\alpha}m_\alpha(\e^{(j)})$ cancel in the difference of
+the exterior energies, and
+\eqn{\sum_{x\in\e'}\sfW^{(p)}_{V_k}(x|\g)-\sum_{x\in\e}
+\sfW^{(p)}_{V_k}(x|\g)=\pm\sfS_k(\g)+\sum_{j=0}^{p+1}\crch{\sum_{\xi\in
+\e'^{(j)}}\ell_j(\xi)-\sum_{\xi\in\e^{(j)}}\ell_j(\xi)}.}
+All the local configurations lie in $B(0,\frac38)\subseteq K$, and $\e$,
+$\e'$ have $2N_k$ points in total, so that, on $\cC_k$, the last sum is
+at most $2N_kM_\epsilon$ in absolute value. The lemma follows with
+$C_\epsilon=N_k^2g_\star+2N_kM_\epsilon$.
+\end{proof}
+
+\subsection{Main inequality}
+\label{subs:nonRigidMain}
+
+\begin{lemma}[Main inequality]\label{lem:mainIneq}
+For all $\epsilon>0$, there exists a constant $c=c_\epsilon>0$ such that,
+for all $k\geq2$ and all random variables $X=X_k\in[0,1]$ which are
+$\trib_{V_k^c}$-measurable,
+\eq{\label{eq:mainIneq}
+\E_\sfP\crch{X\mathds{1}_{\cB_k}}\leq c~\E_\sfP\crch{X\mathds{1}_{\cB_k^-}}
++c~\E_\sfP\crch{X\mathds{1}_{\cB_k^+}}+\epsilon.}
+\end{lemma}
+
+\begin{proof}
+The strategy is the same as in the proof of \cite[Lemma~8.7]{DDH}. Let
+$\cC_k$ and $C_\epsilon$ be given by Lemma~\ref{lem:cost}, and let
+$\cA_k^-=\ens{\sfS_k\leq0}$ and $\cA_k^+=\ens{\sfS_k>0}$, which belong to
+$\trib_{V_k^c}$. First,
+\eqn{\E_\sfP\crch{X\mathds{1}_{\cB_k\cap\cC_k^c}}\leq\sfP(\cC_k^c)\leq
+\epsilon.}
+Using the DLR equations \eqref{eq:DLRp} in $V_k$, since
+$X\mathds{1}_{\cC_k\cap\cA_k^-}$ is $\trib_{V_k^c}$-measurable,
+\eq{\label{eq:DLRmainIneq}
+\E_\sfP\crch{X\mathds{1}_{\cB_k\cap\cC_k\cap\cA_k^-}}=\int_{\cC_k\cap
+\cA_k^-}\frac{X(\g)~\sfP(\dif\g)}{\sfZ_{V_k}(\g)}\int_{\cB_k}
+e^{-\beta\sfH_{V_k}(\e|\g)}~\Binom_{V_k,\g}(\dif\e).}
+Let $\g\in\cC_k\cap\cA_k^-$ be such that the conclusions of
+Lemma~\ref{lem:cost} and \eqref{eq:kernelBound} hold. For $\e\in\cB_k$,
+Lemma~\ref{lem:cost} and $\sfS_k(\g)\leq0$ give
+$e^{-\beta\sfH_{V_k}(\e|\g)}\leq e^{\beta C_\epsilon}e^{-\beta
+\sfH_{V_k}(\e^-|\g)}$ for $\sfK^-_k(\e,\cdot)$-almost every $\e^-$, and
+thus, integrating with respect to $\sfK^-_k(\e,\dif\e^-)$,
+\eqn{e^{-\beta\sfH_{V_k}(\e|\g)}\leq e^{\beta C_\epsilon}\int
+e^{-\beta\sfH_{V_k}(\e^-|\g)}~\sfK^-_k(\e,\dif\e^-).}
+Integrating over $\e\in\cB_k$ and using \eqref{eq:kernelBound},
+\eqn{\int_{\cB_k}e^{-\beta\sfH_{V_k}(\e|\g)}~\Binom_{V_k,\g}(\dif\e)\leq
+e^{\beta C_\epsilon}C_\sfK\int_{\cB_k^-}e^{-\beta\sfH_{V_k}(\e|\g)}~
+\Binom_{V_k,\g}(\dif\e).}
+Putting this inequality inside \eqref{eq:DLRmainIneq}, and using the DLR
+equations once more,
+\eqn{\E_\sfP\crch{X\mathds{1}_{\cB_k\cap\cC_k\cap\cA_k^-}}\leq
+e^{\beta C_\epsilon}C_\sfK~\E_\sfP\crch{X\mathds{1}_{\cC_k\cap\cA_k^-}
+\mathds{1}_{\cB_k^-}}\leq e^{\beta C_\epsilon}C_\sfK~\E_\sfP\crch{X
+\mathds{1}_{\cB_k^-}}.}
+In the same way, on $\cA_k^+$, the second inequality of
+Lemma~\ref{lem:cost} and $-\sfS_k(\g)<0$ give
+\eqn{\E_\sfP\crch{X\mathds{1}_{\cB_k\cap\cC_k\cap\cA_k^+}}\leq e^{\beta
+C_\epsilon}C_\sfK~\E_\sfP\crch{X\mathds{1}_{\cB_k^+}}.}
+Summing the three contributions gives \eqref{eq:mainIneq}, with
+$c_\epsilon=e^{\beta C_\epsilon}C_\sfK$.
+\end{proof}
+
+\subsection{Recurrence and conclusion}
+\label{subs:nonRigidConclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonRigid}]
+As in \cite[Section~8.1.3]{DDH}, let
+\eqn{X_R=\E_\sfP[\mathds{1}_\cA|\trib_{\square_R\setminus\D}],\qquad
+\square_R=[-\tfrac{R}{2},\tfrac{R}{2}]^d,}
+which is a closed martingale with respect to the filtration
+$(\trib_{\square_R\setminus\D})_{R>0}$. It converges almost surely and in
+$L^1$ to $\E_\sfP[\mathds{1}_\cA|\trib_\Dc]=\mathds{1}_\cA$. Hence, for
+$\cE_k$
+any of the events $\cB_k,\cB_k^-,\cB_k^+$,
+\eqn{\lim_{R\to+\infty}\sup_{k\geq2}\abs{\E_\sfP\crch{X_R\mathds{1}_{\cE_k}}
+-\sfP(\cA,~\cE_k)}\leq\lim_{R\to+\infty}\E_\sfP\abs{X_R-\mathds{1}_\cA}=0.}
+For $k\geq R+1$, the domains $\D_{jk}$, $j\geq1$, do not meet $\square_R$,
+so that $X_R$ is $\trib_{V_k^c}$-measurable. Applying \eqref{eq:mainIneq}
+to $X_R$ for $k\geq R+1$, and the trivial bound for the other values of
+$k$,
+\eqn{\frac1n\sum_{k=2}^n\E_\sfP\crch{X_R\mathds{1}_{\cB_k}}\leq
+\frac{R+1}{n}+\frac{c}{n}\sum_{k=2}^n\pr{\E_\sfP\crch{X_R\mathds{1}_{\cB_k^-}}
++\E_\sfP\crch{X_R\mathds{1}_{\cB_k^+}}}+\epsilon.}
+Taking the limit superior as $n\to+\infty$, then the limit as
+$R\to+\infty$ with the uniform convergence above,
+\eqn{\varlimsup_{n\to+\infty}\frac1n\sum_{k=2}^n\sfP(\cA,~\cB_k)\leq
+c\,\varlimsup_{n\to+\infty}\frac1n\sum_{k=2}^n\pr{\sfP(\cA,~\cB_k^-)+
+\sfP(\cA,~\cB_k^+)}+\epsilon.}
+By definition of $\cA\in\trib_\Dc$, and since $\sfN_\D=q\mp1$ on
+$\cB_k^\mp$,
+\eqn{\sfP(\cA,~\cB_k^\mp)\leq\E_\sfP\crch{\mathds{1}_\cA\,
+\sfP(\sfN_\D=q\mp1|\trib_\Dc)}=0.}
+Since $\epsilon>0$ is arbitrary,
+\eq{\label{eq:nonRigidCesaroZero}
+\varlimsup_{n\to+\infty}\frac1n\sum_{k=2}^n\sfP(\cA,~\cB_k)=0.}
+On the other hand, $\sfP(\cG^0)>0$ by Theorem~\ref{thm:pattern}, applied
+with $\Lambda=\D$ and $U=U^0$. Since $\cB_k=\bigcap_{j=0}^{p+1}
+\theta_{jku}\cG^0$ is exactly the event appearing in Furstenberg's
+multiple recurrence theorem \eqref{eq:Furstenberg} for progressions of
+length $p+2$, with $A=\cG^0$, $T\g=\theta_{-u}\g$ and $\ell=p+1$,
+\eqn{\varliminf_{n\to+\infty}\frac1n\sum_{k=2}^n\sfP(\cB_k)>0.}
+Together with \eqref{eq:nonRigidCesaroZero}, this gives
+\eqn{\varliminf_{n\to+\infty}\frac1n\sum_{k=2}^n\sfP(\cA^c,~\cB_k)>0.}
+In particular, for some deterministic $k$,
+\eqn{0<\sfP(\cA^c,~\cB_k)\leq\sfP\Big(\sfN_\D(\g)=q,~\sfP(\sfN_\D=q|
+\trib_\Dc)=0\text{ or }\sfP(\sfN_\D\in\ens{q-1,q+1}|\trib_\Dc)>0\Big).}
+The event $\ens{\sfN_\D=q,~\sfP(\sfN_\D=q|\trib_\Dc)=0}$ is null, so that,
+with positive probability, $\sfN_\D=q$ while
+$\sfP(\sfN_\D\in\ens{q-1,q+1}|\trib_\Dc)>0$. Hence $\sfN_\D$ is not almost
+surely equal to a $\trib_\Dc$-measurable random variable: $\sfP$ is not
+number-rigid.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:nonRigidThermo}]
+By Lemma~\ref{lem:thermo}, every thermodynamic limit $\Pinf$ satisfies
+\ref{hyp:S1}, \ref{hyp:S2} and \ref{hyp:S3} at order $p$, and
+\eqref{eq:LBplus} at order $p$. Since $g$ is bounded at infinity,
+Theorem~\ref{thm:nonRigid} applies to $\Pinf$. For the Riesz potential
+$g_s$ with $s\in(0,d)$, let $p=d-1$, so that $s+p+1>d$. By
+\cite[Section~6.1]{DDH}, the decomposition $g_s=\gsr+\glr$ given there
+satisfies \cite[(Integrable), (Stability), (Positive)]{DDH} and
+\cite[(Derivative)]{DDH} at order $p$, with $\glr\in\mathscr{C}^\infty
+(\R^d)$. Moreover, $g_s(z)=\abs{z}^{-s}$ is continuous outside the origin,
+and bounded at infinity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:secondOrder}]
+For $s\in(\max(0,d-3),d)$, one has $s+2+1>d$, so that the proof of
+Corollary~\ref{cor:nonRigidThermo} applies with $p=2$. For $d\geq3$, the
+Coulomb case $s=d-2$ belongs to this range, and
+\cite[Corollary~3.6]{DDH} covers the range $\max(0,d-2)<s<d$.
+\end{proof}
+
+\begin{rmk}[Order two]\label{rmk:orderTwo}
+For $p=2$, the proof simplifies slightly. By Remark~\ref{rmk:smallOrders},
+the conditioned binomial processes are normalised Hausdorff measures on the
+fibres, as in the barycentric case. In the proof of
+Theorem~\ref{thm:pattern}, the correction of Lemma~\ref{lem:correct} can be
+replaced by an explicit affine map: with $\bar w$ and $\Sigma$ the mean and
+the covariance matrix of the points $w_i$, the points
+$w'_i=\bar w'+\Sigma'^{1/2}\Sigma^{-1/2}(w_i-\bar w)$ have mean $\bar w'$
+and covariance matrix $\Sigma'$, which can be chosen so as to restore the
+first and second moments. Lastly, the reference configurations of
+Lemma~\ref{lem:reference} can be chosen explicitly, with vanishing sum
+and second moment $\lambda\mathrm{I}_d$, by applying the same affine
+normalisation to any $q+\iota\geq d+1$ points affinely spanning $\R^d$.
+\end{rmk}
+
+%======================================================================
+\section{Rigidity for barycentric DLR equations}
+\label{sec:rigidBar}
+%======================================================================
+
+In this section, we prove Theorem~\ref{thm:rigidBar} and
+Corollary~\ref{cor:rigidBarRiesz}. Throughout the section, $p=1$, so
+that the local energy is built from
+\eqn{\sfw^{(1)}_y(x)=g(y-x)-g(y)+x\cdot\nabla\glr(y),\qquad
+\sfW^{(1)}_V(x|\g)=\sum_{y\in\g_{V^c}}\sfw^{(1)}_y(x),}
+as in \cite[Section~3.2]{DDH}, and $\sfP$ satisfies the assumptions of
+Theorem~\ref{thm:rigidBar}. For $N\geq1$ and $b\in\R^d$, the conditioned
+binomial process $\Binom_{V,N,b}$ is the law of $N$ independent uniform
+points of $V$ conditioned on their sum being equal to $b$. By
+Remark~\ref{rmk:smallOrders} and \cite[Section~2.2]{DDH}, it is the image,
+under $(y_1,\ldots,y_N)\mapsto\sum_l\delta_{y_l}$, of the normalised
+$d(N-1)$-dimensional Hausdorff measure on the fibre
+$\ens{y\in V^N:~\sum_ly_l=b}$.
+
+\subsection{Idea of the proof}
+\label{subs:rigidBarIdea}
+
+Let us explain the idea of the proof, and the differences with the proof
+of \cite[Theorem~5]{DDH}.
+
+\begin{itemize}
+\item \textit{Moves preserving the barycenter.} As in the canonical case,
+we compare configurations with different numbers of points in $\D$ by
+moving points between $\D$ and far away translates of $\D$, using the DLR
+equations in their union. With barycentric DLR equations, the moves must
+preserve the barycenter of this union, so that a single point cannot be
+moved. As in \cite[Theorem~4]{DDH}, we use three collinear balls
+$\D_{-k}=\theta_{-ku}\D$, $\D$, $\D_k=\theta_{ku}\D$, with union $V_k$,
+and we move two points at once, by opposite translations $\pm ku$: either
+one point of $\D$ goes to $\D_k$ and another one to $\D_{-k}$ (\emph{out
+move}, $\sfN_\D$ decreases by $2$), or one point of $\D_k$ and one point
+of $\D_{-k}$ come into $\D$ (\emph{in move}, $\sfN_\D$ increases by $2$).
+Only the sum of the local positions of the two moved points has to be
+preserved. We average over the remaining degree of freedom, which takes
+care of a possible singularity of $g$ at the origin.
+\item \textit{Leading order of the energy.} If there are $n_{-1},n_0,n_1$
+points in $\D_{-k},\D,\D_k$, the interaction between the three balls
+equals $g(ku)\pr{n_0(n_{-1}+n_1)+\lambda_kn_{-1}n_1}$ up to
+$\mathrm{o}(\abs{g(ku)})$, where $\lambda_k=g(2ku)/g(ku)$. When
+$n_{-1}=n_1=q$, the out move changes it by
+$-\abs{g(ku)}\pr{2n_0-2(2-\lambda_k)q-4+\lambda_k}$, and the in move by
+$-\abs{g(ku)}\pr{2(2-\lambda_k)q-2n_0-4+\lambda_k}$, up to
+$\mathrm{o}(\abs{g(ku)})$: the out move is favourable when $n_0$ is
+large, and the in move when $n_0$ is small.
+\item \textit{Exterior energy.} The cost of the moves with respect to
+$\g_{V_k^c}$ is the sum of a main term $\pm\Xi_k(\g)$, with sign $+$ for
+the out move and $-$ for the in move, of local terms which are
+$\mathrm{o}(\abs{g(ku)})$ with high probability, and of field terms
+$x\cdot\sfV^\pm_k(\g)$, linear in the local positions $x$ of the moved
+points. The field terms have no reason to be small. As in the proof of
+\cite[Lemma~8.6]{DDH}, we make them nonpositive by choosing, according to
+$\g_{V_k^c}$, in which of $d+1$ small balls placed on the vertices of a
+simplex \cite[Lemma~8.4]{DDH} the moved points are taken.
+\item \textit{Using the value of $\Xi_k$.} In the proof of
+\cite[Theorem~5]{DDH}, only the sign of the main exterior term is used,
+and this forces the number of points in the far away domain to lie in a
+window. Here, we use its value: whatever $\Xi_k$ is, all the numbers of
+points of $\D$ outside a window of length less than $5$, which depends
+on $\Xi_k$ and on the numbers of points in $\D_{\pm k}$, are suppressed,
+the out move being favourable on one side of the window and the in move
+on the other side. Hence two counts $q\geq q'+5$ cannot both be possible
+given $\g_\Dc$.
+\item \textit{The barycenter is not free.} Conditionally on
+$(\g_\Dc,\sfN_\D)$, the barycenter of the configuration in $\D$ is random
+and cannot be prescribed, so that the points of $\D$ cannot be put at
+given places as in the canonical case. The configurations of $\D$ used for
+the out move are built around a point $b$ of the conditional support of
+the barycenter, and the configurations of $\D_{\pm k}$ are chosen with the
+same structure around $\pm ku+b$. With this choice, the main exterior
+terms of the out move (starting from $\D$) and of the in move (starting
+from $\D_{\pm k}$) are exactly opposite, which is needed in the previous
+item. No structure is required for the configuration with the smaller
+count, which is only involved in in moves.
+\item \textit{Recurrence.} The controlled configurations of $\D_k$ and
+$\D_{-k}$ go to infinity in opposite directions, so that the ergodic
+theorem cannot be used as in the canonical case. Instead, we apply
+Furstenberg's multiple recurrence theorem \eqref{eq:Furstenberg} to the
+event ``$\g_\Dc$ allows the counts $q$ and $q'$ in $\D$, and $\g_\D$ is a
+controlled configuration with $q$ points'': its translates by $\pm ku$
+provide precisely the controlled configurations of $\D_{\pm k}$. No
+ergodicity is needed at this stage.
+\item \textit{Conclusion.} This shows that $\sfP$ is pseudo-rigid, with at
+most $\max(5,2d+2)$ possible counts, and \cite[Theorem~6]{DDH} concludes.
+\end{itemize}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=0.92]
+\draw[thick] (-4.2,0) circle (1.6);
+\draw[gray] (-4.130,0.100) -- (-3.970,0.100); \draw[gray] (-4.050,0.020) -- (-4.050,0.180);
+\draw[thin] (-4.050,0.720) circle (0.17);
+\fill (-4.001,0.749) circle (0.045);
+\fill (-4.024,0.643) circle (0.045);
+\draw[thin] (-4.587,-0.210) circle (0.17);
+\fill (-4.529,-0.171) circle (0.045);
+\fill (-4.638,-0.203) circle (0.045);
+\draw[thin] (-3.513,-0.210) circle (0.17);
+\fill (-3.518,-0.258) circle (0.045);
+\fill (-3.572,-0.162) circle (0.045);
+\fill (-5.301,0.513) circle (0.045);
+\fill (-4.305,-1.376) circle (0.045);
+\fill (-4.465,1.213) circle (0.045);
+\draw[thick] (0.0,0) circle (1.6);
+\draw[gray] (0.070,0.100) -- (0.230,0.100); \draw[gray] (0.150,0.020) -- (0.150,0.180);
+\draw[thin] (0.150,0.720) circle (0.17);
+\fill (0.130,0.663) circle (0.045);
+\fill (0.258,0.721) circle (0.045);
+\draw[thin] (-0.387,-0.210) circle (0.17);
+\fill (-0.405,-0.151) circle (0.045);
+\fill (-0.324,-0.261) circle (0.045);
+\draw[thin] (0.687,-0.210) circle (0.17);
+\fill (0.594,-0.193) circle (0.045);
+\fill (0.775,-0.193) circle (0.045);
+\fill (-0.697,0.704) circle (0.045);
+\fill (-0.730,-1.158) circle (0.045);
+\fill (0.328,1.189) circle (0.045);
+\draw[thick] (4.2,0) circle (1.6);
+\draw[gray] (4.270,0.100) -- (4.430,0.100); \draw[gray] (4.350,0.020) -- (4.350,0.180);
+\draw[thin] (4.350,0.720) circle (0.17);
+\fill (4.323,0.808) circle (0.045);
+\fill (4.340,0.666) circle (0.045);
+\draw[thin] (3.813,-0.210) circle (0.17);
+\fill (3.854,-0.285) circle (0.045);
+\fill (3.773,-0.299) circle (0.045);
+\draw[thin] (4.887,-0.210) circle (0.17);
+\fill (4.803,-0.170) circle (0.045);
+\fill (4.921,-0.243) circle (0.045);
+\fill (4.861,-0.913) circle (0.045);
+\fill (3.192,0.129) circle (0.045);
+\fill (3.856,-1.025) circle (0.045);
+\node at (-4.2,1.95) {$\Delta_{-k}$};
+\node at (0.0,1.95) {$\Delta$};
+\node at (4.2,1.95) {$\Delta_{k}$};
+\node[font=\scriptsize,gray] at (0.400,-0.080) {$b$};
+\draw[->,red!70!black,thick] (0.150,0.900) to[bend left=25] (4.100,1.070);
+\draw[->,red!70!black,thick] (0.150,0.900) to[bend right=25] (-3.800,1.070);
+\draw[->,blue!70!black,thick] (3.813,-0.410) to[bend left=20] (0.500,-0.450);
+\draw[->,blue!70!black,thick] (-3.513,-0.410) to[bend right=20] (-0.200,-0.450);
+\end{tikzpicture}
+\caption{(Moves of the proof of Theorem~\ref{thm:rigidBar}, drawn for
+$d=2$.) The three balls $\D_{-k}$, $\D$ and $\D_k$ contain controlled
+configurations around $b$, $b-ku$ and $b+ku$ (gray crosses): two points
+in each of the $d+1=3$ small balls placed on the vertices of a simplex
+centered at $b$, the other points being arbitrary. Out move (red): the two
+points of a small ball of $\D$ are replaced by two points of $\D_k$ and
+$\D_{-k}$, keeping their sum fixed. In move (blue): one point of a small
+ball of $\D_k$ and one point of a small ball of $\D_{-k}$ are replaced by
+two points of $\D$ around their midpoint. The small balls are chosen
+according to the exterior configuration, so that the field terms are
+nonpositive.}
+\label{fig:rigidBar}
+\end{figure}
+
+\subsection{Setting and notation}
+\label{subs:rigidBarSetting}
+
+Fix $\varrho>0$, the open ball $\D=B(0,\varrho)$ and $u=(1,0,\ldots,0)$.
+For $k\in\N$ with $k>2\varrho$, let
+\eqn{\D_k=\theta_{ku}\D,\qquad\D_{-k}=\theta_{-ku}\D,\qquad
+V_k=\D_{-k}\cup\D\cup\D_k,}
+which is a disjoint union. By \ref{hyp:S3} and stationarity, we only
+consider configurations $\g$ such that, for every $k$, every
+$\iota\in\ens{-1,0,1}$ and every bounded Borel set $V$, the series
+$\sfW^{(1)}_V(x|\theta_{\iota ku}\g)$, $x\in V$, converge absolutely, and
+such that the conclusion of Lemma~\ref{lem:decomp} holds with $V=V_k$,
+$\D''=\D$ and $z=\pm ku$.
+
+\paragraph{Constants related to $g$.} Let
+\eqn{G_k=g(ku),\qquad\lambda_k=\frac{g(2ku)}{g(ku)},\qquad
+\omega_k=\max_{t\in\ens{\pm1,\pm2}}~\sup_{\abs{z}\leq2\varrho}
+\abs{g(tku+z)-g(tku)}.}
+By \ref{hyp:R2} and \ref{hyp:R3}, there exist $k_0>2\varrho$ and
+$\Lambda>0$ such that, for $k\geq k_0$, $G_k<0$, $g(2ku)<0$ and
+$0<\lambda_k\leq\Lambda$. Moreover, $\omega_k=\mathrm{o}(\abs{G_k})$.
+Indeed, by \eqref{eq:longRange},
+$\sup_{\abs{z}\leq2\varrho}\abs{g(tku+z)-g(tku)}=\mathrm{o}
+(\abs{g(tku)})$, and $\abs{g(\pm2ku)}=\abs{g(2ku)}\leq\Lambda\abs{G_k}$,
+since $g$ is radial. In particular, for $t\in\ens{1,2}$,
+\eq{\label{eq:cross}
+\abs{g(x-y)-g(tku)}\leq\omega_k\qquad\text{whenever}\quad x-y\in
+\theta_{tku}B(0,2\varrho)\cup\theta_{-tku}B(0,2\varrho).}
+Finally, let $\kappa_-=\sup_{0<\abs{z}\leq2\varrho}g^-(z)$, which is
+finite by \ref{hyp:R1}.
+
+\paragraph{Controlled configurations.} Fix $b\in\D$, and let
+$\varrho_b=\varrho-\abs{b}>0$, $r_1=\varrho_b/4$ and $r_2=r_1/(2d)$. Let
+$u_1,\ldots,u_{d+1}$ be unit vectors which are the vertices of a regular
+simplex centered at the origin, and
+\eqn{B_j=B(b+r_1u_j,r_2),\quad j=1,\ldots,d+1,\qquad K=\overline{B}(b,
+3r_1)\subset\D.}
+The balls $B_j$ are pairwise disjoint, at distance $r_1-r_2$ from $b$, and
+included in $K$. Since $r_2/r_1\leq1/d$, the simplex lemma
+\cite[Lemma~8.4]{DDH}, after scaling by $r_1$, gives
+\eq{\label{eq:simplex}
+\forall v\in\R^d,\quad\exists j\in\ens{1,\ldots,d+1},\qquad v\cdot\zeta
+\geq0\quad\text{for all}\quad\zeta\in B(r_1u_j,r_2).}
+When several indices $j$ are possible, we choose the smallest one. Fix
+integers $q\geq2d+2$ and $0\leq q'\leq q-5$, and define the events
+\aln{\cS^b&=\ens{\g\in\G:~\sfN_\D(\g)=q,~\sfN_{B_j}(\g)=2\text{ for }
+j=1,\ldots,d+1}\in\trib_\D,\\
+\cT^b_k&=\theta_{ku}\cS^b\cap\theta_{-ku}\cS^b\in\trib_{\D_k\cup\D_{-k}}.}
+In words, on $\cT^b_k$, each of the balls $\D_k$ and $\D_{-k}$ contains
+$q$ points, exactly two of them in each of the translated small balls
+$\theta_{\pm ku}B_j$. Notice that $\cT^b_k$ belongs both to
+$\trib_{V_k}$ and to $\trib_\Dc$. We also let
+$\kappa_+=\abs{B(0,r_2)}^{-1}\int_{B(0,3\varrho)}g^+(z)\dif z$, which is
+finite by \ref{hyp:R1}.
+
+\paragraph{Exterior quantities.} For $\iota\in\ens{-1,0,1}$ and $x\in\D$,
+let
+\eqn{\ell^\iota_k(x|\g)=\sfW^{(1)}_{\theta_{-\iota ku}V_k}(x|\theta_{-\iota
+ku}\g)}
+be the exterior energy of a point at position $\iota ku+x$, seen from the
+center of $\D_{\iota k}$. In particular,
+$\ell^0_k(x|\g)=\sfW^{(1)}_{V_k}(x|\g)$. Let also
+\aln{\sfV^\pm_k(\g)&=\sum_{y\in\g_{V_k^c}}\crch{\nabla\glr(y)-\nabla\glr(y
+\mp ku)},\qquad\sfS_k(\g)=\sfW^{(1)}_{V_k}(ku|\g)+\sfW^{(1)}_{V_k}(-ku|\g),\\
+\Xi_k(\g)&=\sfS_k(\g)+b\cdot\pr{\sfV^+_k(\g)+\sfV^-_k(\g)}.}
+The vectors $\sfV^\pm_k(\g)$ are the vectors $V(\pm ku,\g)$ of
+\cite[Section~8.2]{DDH}, and $\sfS_k$ is the main term of
+\cite[Lemma~8.6]{DDH}. All these quantities only depend on $\g_{V_k^c}$.
+By Lemma~\ref{lem:decomp}, the series defining $\sfV^\pm_k(\g)$ and
+$\sfS_k(\g)$ converge absolutely, and, for $x\in\D$,
+\eq{\label{eq:decompBar}
+\sfW^{(1)}_{V_k}(\pm ku+x|\g)=\sfW^{(1)}_{V_k}(\pm ku|\g)+\ell^{\pm1}_k(x|
+\g)+x\cdot\sfV^\pm_k(\g).}
+
+\paragraph{The window.} For $n\in\N$ and $k\geq k_0$, let
+\eqn{X_k(n)=2n-2(2-\lambda_k)q-\frac{\Xi_k}{\abs{G_k}},}
+and define the $\trib_{V_k^c}$-measurable events
+\eqn{\cA^{\mathrm{out}}_k=\ens{X_k(q)\geq5-\lambda_k},\qquad
+\cA^{\mathrm{in}}_k=\ens{X_k(q')\leq\lambda_k-5}.}
+Since $X_k(q)-X_k(q')=2(q-q')\geq10$ and $\lambda_k>0$, if
+$X_k(q)<5-\lambda_k$, then $X_k(q')<-5-\lambda_k<\lambda_k-5$. Hence
+\eq{\label{eq:cover}
+\cA^{\mathrm{out}}_k\cup\cA^{\mathrm{in}}_k=\G,\qquad k\geq k_0.}
+
+\subsection{Control of the exterior}
+\label{subs:rigidBarExterior}
+
+\begin{lemma}[Local exterior terms]\label{lem:barExterior}
+For $k\geq k_0$ and $\iota\in\ens{-1,0,1}$, let
+\eqn{\sfL^\iota_k(\g)=\sum_{y\in(\theta_{-\iota ku}\g)_{(\theta_{-\iota
+ku}V_k)^c}}\sup_{x\in K}\abs{\sfw^{(1)}_y(x)}.}
+Then $\sup_{x\in K}\abs{\ell^\iota_k(x|\g)}\leq\sfL^\iota_k(\g)$, and the
+event
+\eqn{\cC_k=\ens{\g\in\G:~\max_{\iota\in\ens{-1,0,1}}\sfL^\iota_k(\g)\leq
+\frac{\abs{G_k}}{16}}}
+belongs to $\trib_{V_k^c}$ and satisfies $\sfP(\cC_k)\to1$ as
+$k\to+\infty$.
+\end{lemma}
+
+\begin{proof}
+The first claim follows from the triangle inequality, and
+$\sfL^\iota_k$ only depends on $\g_{V_k^c}$. Since
+$\D\subseteq\theta_{-\iota ku}V_k$, one has $\sfL^\iota_k(\g)\leq
+\sfL_{\D,K}(\theta_{-\iota ku}\g)$. By stationarity,
+\eqn{\sfP(\cC_k^c)\leq3\,\sfP\pr{\sfL_{\D,K}>\frac{\abs{G_k}}{16}},}
+which tends to $0$, since $\sfL_{\D,K}$ is almost surely finite by
+\eqref{eq:LBplus}, and $\abs{G_k}\to+\infty$.
+\end{proof}
+
+\subsection{Energy cost of the moves}
+\label{subs:rigidBarEnergy}
+
+\begin{lemma}[Energy of the moves]\label{lem:barMoves}
+There exists $k_1\geq k_0$ such that the following holds for every
+$k\geq k_1$, every $\g\in\cC_k$, and every finite configuration $\e$ of
+$V_k$ such that $\e\in\cT^b_k$ and $\sfH_{V_k}(\e|\g)<+\infty$.
+\begin{enumerate}[(i)]
+\item \textit{(Out move.)} Assume that $\e_\D\in\cS^b$ and
+$\g\in\cA^{\mathrm{out}}_k$. There exist $a,a'\in\ens{1,\ldots,d+1}$,
+depending only on $\g_{V_k^c}$, with the following property. Let
+$x_1,x_2$ be the two points of $\e$ in $B_a$,
+$\bar x=\frac{x_1+x_2}{2}$, $T=B(r_1u_{a'},r_2)$ and, for $\tau\in T$,
+\eqn{\e^{\mathrm{out}}_\tau=\e-\delta_{x_1}-\delta_{x_2}+\delta_{ku+\bar
+x+\tau}+\delta_{-ku+\bar x-\tau}.}
+Then $\e^{\mathrm{out}}_\tau$ is a configuration of $V_k$ with the same
+number of points and the same sum of the points as $\e$, with $q-2$
+points in $\D$, and
+\eq{\label{eq:barOut}
+\frac{1}{\abs{T}}\int_T\sfH_{V_k}(\e^{\mathrm{out}}_\tau|\g)\dif\tau\leq
+\sfH_{V_k}(\e|\g)-\frac{\abs{G_k}}{2}.}
+\item \textit{(In move.)} Assume that $\sfN_\D(\e)=q'$ and
+$\g\in\cA^{\mathrm{in}}_k$. There exist $a_1,a_2\in\ens{1,\ldots,d+1}$,
+depending only on $\g_{V_k^c}$, with the following property. Let $z$
+(resp. $w$) be the smallest point, for the lexicographic order, of $\e$ in
+$\theta_{ku}B_{a_1}$ (resp. $\theta_{-ku}B_{a_2}$), let
+$c=\frac{z+w}{2}$, $T_0=B(0,r_2)$ and, for $\tau\in T_0$,
+\eqn{\e^{\mathrm{in}}_\tau=\e-\delta_z-\delta_w+\delta_{c+\tau}+
+\delta_{c-\tau}.}
+Then $\e^{\mathrm{in}}_\tau$ is a configuration of $V_k$ with the same
+number of points and the same sum of the points as $\e$, with $q'+2$
+points in $\D$, and
+\eq{\label{eq:barIn}
+\frac{1}{\abs{T_0}}\int_{T_0}\sfH_{V_k}(\e^{\mathrm{in}}_\tau|\g)\dif\tau
+\leq\sfH_{V_k}(\e|\g)-\frac{\abs{G_k}}{2}.}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a finite configuration $\xi$ of $V_k$, we write
+$\xi^\iota=\xi_{\D_{\iota k}}$ for $\iota\in\ens{-1,0,1}$, and
+\eqn{\sfH(\xi)=\sum_{\iota}\sfH(\xi^\iota)+\sfH^\times(\xi),\qquad
+\sfH^\times(\xi)=\sum_{\iota<\iota'}~\sum_{x\in\xi^\iota,~y\in
+\xi^{\iota'}}g(x-y).}
+If $x\in\D_{\iota k}$ and $y\in\D_{\iota'k}$ with $\iota\neq\iota'$, then
+$x-y\in\theta_{(\iota-\iota')ku}B(0,2\varrho)$. Hence, by \eqref{eq:cross},
+if $\xi$ has $(n_{-1},n_0,n_1)$ points in $(\D_{-k},\D,\D_k)$ and $N$
+points in total,
+\eq{\label{eq:crossApprox}
+\abs{\sfH^\times(\xi)-G_k\pr{n_0(n_{-1}+n_1)+\lambda_kn_{-1}n_1}}\leq
+\frac{N^2}{2}\,\omega_k.}
+For two finite configurations $\xi,\xi'$ of $V_k$, we decompose
+$\sfH_{V_k}(\xi'|\g)-\sfH_{V_k}(\xi|\g)=\Delta^\times+\Delta^{\mathrm{loc}}
++\Delta^{\mathrm{ext}}$, where
+\aln{\Delta^\times&=\sfH^\times(\xi')-\sfH^\times(\xi),\qquad
+\Delta^{\mathrm{loc}}=\sum_\iota\crch{\sfH(\xi'^\iota)-\sfH(\xi^\iota)},\\
+\Delta^{\mathrm{ext}}&=\sum_{x\in\xi'}\sfW^{(1)}_{V_k}(x|\g)-\sum_{x\in
+\xi}\sfW^{(1)}_{V_k}(x|\g).}
+Let $N=3q$, an upper bound for the number of points of all the
+configurations considered below, and let $k_1\geq k_0$ be such that
+\eq{\label{eq:choicek1}
+N^2\omega_k+3N(\kappa_-+\kappa_+)\leq\frac{\abs{G_k}}{4},\qquad k\geq k_1,}
+which is possible since $\omega_k=\mathrm{o}(\abs{G_k})$ and
+$\abs{G_k}\to+\infty$.
+
+\textit{(i) Out move.} Applying \eqref{eq:simplex} to
+$v=-(\sfV^+_k+\sfV^-_k)$ and to $v=-(\sfV^+_k-\sfV^-_k)$, we obtain $a,a'$
+such that
+\eq{\label{eq:choiceOut}
+\zeta\cdot\pr{\sfV^+_k+\sfV^-_k}\leq0\quad\forall\zeta\in B(r_1u_a,r_2),
+\qquad\tau\cdot\pr{\sfV^+_k-\sfV^-_k}\leq0\quad\forall\tau\in T.}
+Since $x_1,x_2\in B_a$, also $\bar x\in B_a$, so that $\bar x-b\in
+B(r_1u_a,r_2)$ and, for $\tau\in T$, $\abs{\bar x\pm\tau-b}\leq2(r_1+r_2)
+\leq3r_1$. Thus the points $x_1,x_2,\bar x+\tau,\bar x-\tau$ belong to $K$,
+$ku+\bar x+\tau\in\D_k$ and $-ku+\bar x-\tau\in\D_{-k}$. Moreover,
+$(ku+\bar x+\tau)+(-ku+\bar x-\tau)=x_1+x_2$, so that the number of points
+and their sum in $V_k$ are preserved. Fix $\tau\in T$ and let
+$\e'=\e^{\mathrm{out}}_\tau$.
+
+The numbers of points of $\e$ and $\e'$ in $(\D_{-k},\D,\D_k)$ are
+$(q,q,q)$ and $(q+1,q-2,q+1)$. By \eqref{eq:crossApprox}, and since
+$G_k=-\abs{G_k}$,
+\aln{\Delta^\times&\leq G_k\crch{(q-2)(2q+2)+\lambda_k(q+1)^2-2q^2-
+\lambda_kq^2}+N^2\omega_k\\
+&=-\abs{G_k}\pr{2(\lambda_k-1)q-4+\lambda_k}+N^2\omega_k=-\abs{G_k}
+\pr{X_k(q)-4+\lambda_k}-\Xi_k+N^2\omega_k.}
+In $\D$, the pairs containing $x_1$ or $x_2$ disappear, while in
+$\D_{\pm k}$ the new point interacts with the $q$ points of $\e^{\pm1}$.
+Hence
+\eqn{\Delta^{\mathrm{loc}}\leq(2q-3)\kappa_-+\sum_{y\in\e^{1}}g(ku+\bar
+x+\tau-y)+\sum_{y\in\e^{-1}}g(-ku+\bar x-\tau-y).}
+By \eqref{eq:decompBar},
+\aln{\Delta^{\mathrm{ext}}&=\sfW^{(1)}_{V_k}(ku+\bar x+\tau|\g)+
+\sfW^{(1)}_{V_k}(-ku+\bar x-\tau|\g)-\sfW^{(1)}_{V_k}(x_1|\g)-
+\sfW^{(1)}_{V_k}(x_2|\g)\\
+&=\sfS_k+\ell^1_k(\bar x+\tau|\g)+\ell^{-1}_k(\bar x-\tau|\g)-
+\ell^0_k(x_1|\g)-\ell^0_k(x_2|\g)+(\bar x+\tau)\cdot\sfV^+_k+(\bar
+x-\tau)\cdot\sfV^-_k.}
+The four local terms are bounded by $\abs{G_k}/16$, since $\g\in\cC_k$ and
+the corresponding points belong to $K$. Moreover, by \eqref{eq:choiceOut},
+\aln{(\bar x+\tau)\cdot\sfV^+_k+(\bar x-\tau)\cdot\sfV^-_k&=b\cdot
+\pr{\sfV^+_k+\sfV^-_k}+(\bar x-b)\cdot\pr{\sfV^+_k+\sfV^-_k}+\tau\cdot
+\pr{\sfV^+_k-\sfV^-_k}\\
+&\leq b\cdot\pr{\sfV^+_k+\sfV^-_k}.}
+Therefore $\Delta^{\mathrm{ext}}\leq\Xi_k+\abs{G_k}/4$.
+
+We now average over $\tau\in T$. In the above bounds, only the
+interactions created in $\D_{\pm k}$ depend on $\tau$. For
+$y=ku+\hat y\in\e^1$, one has $\abs{\bar x-\hat y}<2\varrho$ and
+$\abs{\tau}<r_1+r_2<\varrho$, so that
+\eqn{\frac{1}{\abs{T}}\int_Tg(ku+\bar x+\tau-y)\dif\tau=\frac{1}{\abs{T}}
+\int_Tg(\bar x-\hat y+\tau)\dif\tau\leq\frac{1}{\abs{B(0,r_2)}}
+\int_{B(0,3\varrho)}g^+=\kappa_+,}
+and similarly for $y\in\e^{-1}$. Gathering the estimates, the main terms
+$\pm\Xi_k$ cancel, and
+\aln{\frac{1}{\abs{T}}\int_T\sfH_{V_k}(\e^{\mathrm{out}}_\tau|\g)\dif\tau-
+\sfH_{V_k}(\e|\g)&\leq-\abs{G_k}\pr{X_k(q)-4+\lambda_k}+\frac{\abs{G_k}}{4}
++N^2\omega_k+(2q-3)\kappa_-+2q\kappa_+\\
+&\leq-\abs{G_k}+\frac{\abs{G_k}}{4}+\frac{\abs{G_k}}{4},}
+where we used $X_k(q)-4+\lambda_k\geq1$ on $\cA^{\mathrm{out}}_k$, and
+\eqref{eq:choicek1}. This is \eqref{eq:barOut}.
+
+\textit{(ii) In move.} Applying \eqref{eq:simplex} to $v=\sfV^+_k$ and to
+$v=\sfV^-_k$, we obtain $a_1,a_2$ such that
+\eq{\label{eq:choiceIn}
+\zeta\cdot\sfV^+_k\geq0\quad\forall\zeta\in B(r_1u_{a_1},r_2),\qquad
+\zeta\cdot\sfV^-_k\geq0\quad\forall\zeta\in B(r_1u_{a_2},r_2).}
+Since $\e\in\cT^b_k$, the points $z$ and $w$ are well defined. Write
+$z=ku+\hat z$ and $w=-ku+\hat w$, with $\hat z\in B_{a_1}$ and $\hat w\in
+B_{a_2}$. Then $c=\frac{\hat z+\hat w}{2}$ satisfies
+$\abs{c-b}\leq r_1+r_2$, so that $c\pm\tau\in K\subset\D$ for $\tau\in
+T_0$, and the number of points and their sum in $V_k$ are preserved,
+since $(c+\tau)+(c-\tau)=z+w$. Fix $\tau\in T_0$ and let
+$\e'=\e^{\mathrm{in}}_\tau$. The numbers of points in $(\D_{-k},\D,\D_k)$
+are $(q,q',q)$ for $\e$ and $(q-1,q'+2,q-1)$ for $\e'$, so that, by
+\eqref{eq:crossApprox},
+\aln{\Delta^\times&\leq G_k\crch{(q'+2)(2q-2)+\lambda_k(q-1)^2-2qq'-
+\lambda_kq^2}+N^2\omega_k\\
+&=-\abs{G_k}\pr{2(2-\lambda_k)q-2q'-4+\lambda_k}+N^2\omega_k=
+-\abs{G_k}\pr{-X_k(q')-4+\lambda_k}+\Xi_k+N^2\omega_k.}
+In $\D_{\pm k}$, the pairs containing $z$ or $w$ disappear, while in $\D$
+the two new points interact with the $q'$ points of $\e^0$ and with each
+other:
+\eqn{\Delta^{\mathrm{loc}}\leq2(q-1)\kappa_-+\sum_{y\in\e^0}\crch{g(c+\tau
+-y)+g(c-\tau-y)}+g(2\tau).}
+By \eqref{eq:decompBar},
+\aln{\Delta^{\mathrm{ext}}&=\sfW^{(1)}_{V_k}(c+\tau|\g)+\sfW^{(1)}_{V_k}
+(c-\tau|\g)-\sfW^{(1)}_{V_k}(ku+\hat z|\g)-\sfW^{(1)}_{V_k}(-ku+\hat w|\g)\\
+&=\ell^0_k(c+\tau|\g)+\ell^0_k(c-\tau|\g)-\sfS_k-\ell^1_k(\hat z|\g)-
+\ell^{-1}_k(\hat w|\g)-\hat z\cdot\sfV^+_k-\hat w\cdot\sfV^-_k,}
+and, by \eqref{eq:choiceIn},
+\eqn{-\hat z\cdot\sfV^+_k-\hat w\cdot\sfV^-_k=-b\cdot\pr{\sfV^+_k+
+\sfV^-_k}-(\hat z-b)\cdot\sfV^+_k-(\hat w-b)\cdot\sfV^-_k\leq-b\cdot
+\pr{\sfV^+_k+\sfV^-_k}.}
+Since $\hat z,\hat w,c\pm\tau\in K$ and $\g\in\cC_k$, we get
+$\Delta^{\mathrm{ext}}\leq-\Xi_k+\abs{G_k}/4$. We average over
+$\tau\in T_0$ as before: for $y\in\e^0$, $\abs{c-y}<2\varrho$, and
+\eqn{\frac{1}{\abs{T_0}}\int_{T_0}g(2\tau)\dif\tau\leq\frac{2^{-d}}
+{\abs{B(0,r_2)}}\int_{B(0,2r_2)}g^+\leq\kappa_+.}
+This yields
+\aln{\frac{1}{\abs{T_0}}\int_{T_0}\sfH_{V_k}(\e^{\mathrm{in}}_\tau|\g)
+\dif\tau-\sfH_{V_k}(\e|\g)&\leq-\abs{G_k}\pr{-X_k(q')-4+\lambda_k}+
+\frac{\abs{G_k}}{4}\\
+&\qquad+N^2\omega_k+2(q-1)\kappa_-+(2q'+1)\kappa_+,}
+which is at most $-\abs{G_k}/2$, since $-X_k(q')-4+\lambda_k\geq1$ on
+$\cA^{\mathrm{in}}_k$, and by \eqref{eq:choicek1}. This is
+\eqref{eq:barIn}.
+\end{proof}
+
+\subsection{A change of variables for the conditioned binomial process}
+\label{subs:rigidBarChange}
+
+The following lemma replaces the isometric changes of variables of
+\cite[Section~9.1.3 and Lemma~8.7]{DDH}. Recall that $\Binom_{V,N,b}$ is
+the image of the normalised $d(N-1)$-dimensional Hausdorff measure $\mu$
+on the fibre $\cY=\ens{y\in V^N:~\sum_ly_l=b}$.
+
+\begin{lemma}[Resampling a pair of points]\label{lem:barChange}
+Let $V$ be a bounded Borel set, $N\geq2$, $b\in\R^d$ such that
+$\Binom_{V,N,b}$ is well defined, and let $E$ be a measurable set of
+configurations of $N$ points of $V$. Let $h\in\R^d$, let $T\subset\R^d$
+be a ball, and let $\Gamma\subset\R^d\times\R^d$ be a Borel set such that
+\eq{\label{eq:Gamma}
+\abs{\ens{\delta\in\R^d:~(c+\delta,c-\delta)\in\Gamma}}\leq\abs{T}\qquad
+\text{for all }c\in\R^d.}
+Assume that to every $\e\in E$ is associated, in a measurable way, a pair
+$(x_1(\e),x_2(\e))\in\Gamma$ of distinct points of $\e$ such that, writing
+$c(\e)=\frac{x_1(\e)+x_2(\e)}{2}$, the configuration
+\eqn{\Theta_\tau(\e)=\e-\delta_{x_1(\e)}-\delta_{x_2(\e)}+
+\delta_{c(\e)+h+\tau}+\delta_{c(\e)-h-\tau}}
+is a configuration of $V$ for every $\tau\in T$. Then, for every
+measurable function $f\geq0$,
+\eqn{\int_E\pr{\frac{1}{\abs{T}}\int_Tf\pr{\Theta_\tau(\e)}\dif\tau}
+\Binom_{V,N,b}(\dif\e)\leq N^2\int f\dif\Binom_{V,N,b}.}
+\end{lemma}
+
+\begin{proof}
+For $i\neq j$, let $P_{ij}$ be the set of $y\in\cY$ such that
+$\e:=\sum_l\delta_{y_l}\in E$ and $(y_i,y_j)=(x_1(\e),x_2(\e))$. These sets
+cover the preimage of $E$, and, for $y\in P_{ij}$,
+$\Theta_\tau(\sum_l\delta_{y_l})=\sum_l\delta_{y^{ij}_l(h+\tau)}$, where
+$y^{ij}(\delta')$ denotes the point $y$ in which $(y_i,y_j)$ is replaced
+by $(c+\delta',c-\delta')$, with $c=\frac{y_i+y_j}{2}$. Fix $i\neq j$, and
+use the linear coordinates $c=\frac{y_i+y_j}{2}$, $\delta=\frac{y_i-y_j}{2}$
+and $y'=(y_l)_{l\neq i,j}$. The constraint defining $\cY$ reads
+$2c+\sum_{l\neq i,j}y_l=b$, and does not involve $\delta$. Hence, in
+these coordinates, $\mu$ is, up to a multiplicative constant $\kappa$,
+the restriction to $V^N$ of the product of the Hausdorff measure $\nu$ on
+the affine space $\cY'=\ens{(c,y'):~2c+\sum_{l\neq i,j}y_l=b}$ and of the
+Lebesgue measure in $\delta$. Apart from $\mathds{1}_{P_{ij}}$, the
+integrand below does not depend on $\delta$, and, by \eqref{eq:Gamma},
+the $\delta$-sections of $P_{ij}$ have Lebesgue measure at most $\abs{T}$.
+Let $\pi(P_{ij})$ be the projection of $P_{ij}$ on the coordinates
+$(c,y')$. By Fubini's theorem and the change of variables
+$\delta'=h+\tau$,
+\aln{\int_{P_{ij}}\frac{1}{\abs{T}}\int_Tf\Big(\sum_l\delta_{y^{ij}_l(h+
+\tau)}\Big)\dif\tau~\mu(\dif y)&\leq\kappa\int_{\pi(P_{ij})}\int_{h+T}
+f\Big(\sum_l\delta_{y^{ij}_l(\delta')}\Big)\dif\delta'~\nu(\dif c,\dif y')\\
+&\leq\int_{\cY}f\Big(\sum_l\delta_{y_l}\Big)\mu(\dif y)=\int f\dif
+\Binom_{V,N,b}.}
+In the last inequality, we used that $y^{ij}(\delta')\in\cY$ for
+$(c,y')\in\pi(P_{ij})$ and $\delta'\in h+T$, by assumption. Summing over
+the $N(N-1)$ ordered pairs $(i,j)$ concludes.
+\end{proof}
+
+\subsection{Suppression of unbalanced configurations}
+\label{subs:rigidBarSuppression}
+
+\begin{lemma}[Suppression]\label{lem:barSuppression}
+For every $k\geq k_1$,
+\aln{\sfP\pr{\ens{\g_\D\in\cS^b}\cap\cT^b_k\cap\cC_k\cap
+\cA^{\mathrm{out}}_k}&\leq9q^2e^{-\beta\abs{G_k}/2},\\
+\sfP\pr{\ens{\sfN_\D=q'}\cap\cT^b_k\cap\cC_k\cap\cA^{\mathrm{in}}_k}&\leq
+9q^2e^{-\beta\abs{G_k}/2}.}
+\end{lemma}
+
+\begin{proof}
+We prove the first inequality. Let $E$ be the set of finite
+configurations $\e$ of $V_k$ such that $\e_\D\in\cS^b$ and $\e\in\cT^b_k$.
+All of them have $3q$ points. Since $\cC_k\cap\cA^{\mathrm{out}}_k\in
+\trib_{V_k^c}$, the DLR equations \eqref{eq:DLRp} in $V_k$ give
+\eq{\label{eq:barDLRsupp}
+\sfP\pr{\ens{\g_\D\in\cS^b}\cap\cT^b_k\cap\cC_k\cap\cA^{\mathrm{out}}_k}
+=\E_\sfP\crch{\frac{\mathds{1}_{\cC_k\cap\cA^{\mathrm{out}}_k}(\g)}
+{\sfZ_{V_k}(\g)}\int_Ee^{-\beta\sfH_{V_k}(\e|\g)}~\Binom_{V_k,
+\sfN_{V_k}(\g),m_{\leq1}(\g_{V_k})}(\dif\e)}.}
+Fix $\g$ such that the integrand is not zero, so that $\sfN_{V_k}(\g)=3q$,
+and let $b'=m_{\leq1}(\g_{V_k})$. For $\e\in E$ with
+$\sfH_{V_k}(\e|\g)<+\infty$, Lemma~\ref{lem:barMoves}~(i) and Jensen's
+inequality give
+\eqn{e^{-\beta\sfH_{V_k}(\e|\g)}\leq e^{-\beta\frac{\abs{G_k}}{2}}\exp
+\pr{-\frac{\beta}{\abs{T}}\int_T\sfH_{V_k}(\e^{\mathrm{out}}_\tau|\g)\dif
+\tau}\leq e^{-\beta\frac{\abs{G_k}}{2}}\frac{1}{\abs{T}}\int_T
+e^{-\beta\sfH_{V_k}(\e^{\mathrm{out}}_\tau|\g)}\dif\tau,}
+and this inequality is trivial when $\sfH_{V_k}(\e|\g)=+\infty$. We apply
+Lemma~\ref{lem:barChange} with $V=V_k$, $N=3q$, $b=b'$, $h=ku$, the ball
+$T$ of Lemma~\ref{lem:barMoves}~(i), $\Gamma=B_a\times B_a$, and
+$(x_1(\e),x_2(\e))$ the two points of $\e$ in $B_a$, in the lexicographic
+order. Condition \eqref{eq:Gamma} holds since $\ens{\delta:~c+\delta\in
+B_a}$ is a ball of radius $r_2$, and $\Theta_\tau(\e)=
+\e^{\mathrm{out}}_\tau$. We obtain
+\eqn{\int_Ee^{-\beta\sfH_{V_k}(\e|\g)}~\Binom_{V_k,3q,b'}(\dif\e)\leq
+9q^2e^{-\beta\frac{\abs{G_k}}{2}}\int e^{-\beta\sfH_{V_k}(\e|\g)}~
+\Binom_{V_k,3q,b'}(\dif\e)=9q^2e^{-\beta\frac{\abs{G_k}}{2}}
+\sfZ_{V_k}(\g).}
+Plugging this bound into \eqref{eq:barDLRsupp} gives the first
+inequality. The second one is proved in the same way, using
+Lemma~\ref{lem:barMoves}~(ii), and Lemma~\ref{lem:barChange} with
+$N=2q+q'\leq3q$, $h=0$, $T=T_0$, $\Gamma=\theta_{ku}B_{a_1}\times
+\theta_{-ku}B_{a_2}$ and $(x_1(\e),x_2(\e))=(z,w)$.
+\end{proof}
+
+\subsection{Pseudo-rigidity}
+\label{subs:rigidBarPseudo}
+
+\begin{proposition}[Pseudo-rigidity]\label{prop:barPseudo}
+Let $\D=B(0,\varrho)$, $\varrho>0$, and let $q\geq2d+2$ and
+$0\leq q'\leq q-5$ be integers. Then
+\eq{\label{eq:barPseudo}
+\min\Big(\sfP(\sfN_\D=q|\trib_\Dc),~\sfP(\sfN_\D=q'|\trib_\Dc)\Big)=0,
+\qquad\sfP\text{-almost surely.}}
+Consequently, $\abs{J_\D}\leq\max(5,2d+2)$ almost surely.
+\end{proposition}
+
+\begin{proof}
+\textit{Step 1: controlled configurations.} Fix $b\in\D$, and let
+$\psi=\sfP(\g_\D\in\cS^b|\trib_\Dc)$ and
+$\psi'=\sfP(\sfN_\D=q'|\trib_\Dc)$. We first prove that
+$\min(\psi,\psi')=0$ almost surely.
+
+The events $\cT^b_k$, $\cC_k$, $\cA^{\mathrm{out}}_k$ and
+$\cA^{\mathrm{in}}_k$ belong to $\trib_\Dc$. Hence, using
+\eqref{eq:cover} and Lemma~\ref{lem:barSuppression}, for $k\geq k_1$,
+\aln{\E_\sfP\crch{\min(\psi,\psi')\mathds{1}_{\cT^b_k}}&\leq
+\sfP(\cC_k^c)+\E_\sfP\crch{\psi\,\mathds{1}_{\cT^b_k\cap\cC_k\cap
+\cA^{\mathrm{out}}_k}}+\E_\sfP\crch{\psi'\,\mathds{1}_{\cT^b_k\cap\cC_k\cap
+\cA^{\mathrm{in}}_k}}\\
+&=\sfP(\cC_k^c)+\sfP\pr{\ens{\g_\D\in\cS^b}\cap\cT^b_k\cap\cC_k\cap
+\cA^{\mathrm{out}}_k}+\sfP\pr{\ens{\sfN_\D=q'}\cap\cT^b_k\cap\cC_k\cap
+\cA^{\mathrm{in}}_k}\\
+&\leq\sfP(\cC_k^c)+18q^2e^{-\beta\abs{G_k}/2},}
+which tends to $0$ as $k\to+\infty$, by Lemma~\ref{lem:barExterior}.
+Assume, by contradiction, that $\sfP(\min(\psi,\psi')>0)>0$, and take
+$\epsilon>0$ such that the event $\Psi=\ens{\psi>\epsilon,~\psi'>\epsilon}
+\in\trib_\Dc$ has positive probability. The event
+$A=\Psi\cap\ens{\g_\D\in\cS^b}$ satisfies
+$\sfP(A)=\E_\sfP[\psi\,\mathds{1}_\Psi]\geq\epsilon\,\sfP(\Psi)>0$.
+Furstenberg's multiple recurrence theorem \eqref{eq:Furstenberg}, with
+$T\g=\theta_{-u}\g$ and $\ell=2$, gives
+\eqn{\varliminf_{n\to+\infty}\frac1n\sum_{k=1}^n\sfP\pr{A\cap\theta_{ku}A
+\cap\theta_{2ku}A}>0.}
+By stationarity, $\sfP(A\cap\theta_{ku}A\cap\theta_{2ku}A)=
+\sfP(\theta_{-ku}A\cap A\cap\theta_{ku}A)$, and since $\theta_{\pm ku}A
+\subseteq\theta_{\pm ku}\ens{\g_\D\in\cS^b}$,
+\eqn{\theta_{-ku}A\cap A\cap\theta_{ku}A\subseteq\Psi\cap\cT^b_k.}
+Hence $\E_\sfP[\min(\psi,\psi')\mathds{1}_{\cT^b_k}]\geq\epsilon\,
+\sfP(\theta_{-ku}A\cap A\cap\theta_{ku}A)$, whose Ces\`aro means have a
+positive lower limit. This contradicts the previous display, so that
+$\min(\psi,\psi')=0$ almost surely.
+
+\textit{Step 2: removing the control.} For $b\in\D$, let
+$\epsilon_b=\frac{r_2}{2q}=\frac{\varrho-\abs{b}}{16dq}$ (recall that
+$r_1$, $r_2$, the balls $B_j$ and the event $\cS^b$ depend on $b$). We
+claim that
+\begin{enumerate}[(a)]
+\item $\D=\bigcup_{b\in\D\cap\Q^d}B(b,\epsilon_b)$;
+\item for every $b\in\D$ and every $\mathfrak{b}\in B(b,\epsilon_b)$,
+$\Binom_{\D,q,q\mathfrak{b}}(\cS^b)>0$.
+\end{enumerate}
+For (a), let $\mathfrak{b}\in\D$, $\varrho'=\varrho-\abs{\mathfrak{b}}$,
+and $b\in\D\cap\Q^d$ with $\abs{b-\mathfrak{b}}<\frac{\varrho'}{32dq}$.
+Then $\varrho-\abs{b}\geq\varrho'/2$, so that $\epsilon_b\geq
+\frac{\varrho'}{32dq}>\abs{b-\mathfrak{b}}$. For (b), let $m=2d+2$. If
+$q=m$, consider the point $y\in\D^q$ with two coordinates equal to
+$\mathfrak{b}+r_1u_j$ for each $j$. If $q>m$, consider the point $y$ with
+two coordinates equal to $b+r_1u_j$ for each $j$, and $q-m$ coordinates
+equal to $b''=b+\frac{q}{q-m}(\mathfrak{b}-b)$. Since $\sum_ju_j=0$, in
+both cases $\sum_ly_l=q\mathfrak{b}$. Moreover, $\abs{\mathfrak{b}-b}<
+\epsilon_b<r_2$ and $\abs{b''-b}\leq q\epsilon_b=\frac{r_2}{2}<r_1-r_2$,
+so that $y$ belongs to the open set $O$ of points of $\D^q$ having two
+coordinates in each $B_j$, and their other coordinates (if any) in
+$\D\setminus\bigcup_j\overline{B_j}$. The intersection of $O$ with the
+fibre $\ens{\sum_ly_l=q\mathfrak{b}}$ is a non-empty relatively open
+subset of an affine space of dimension $d(q-1)$, and thus has positive
+Hausdorff measure. Since $O$ is contained in the preimage of $\cS^b$, this
+proves (b).
+
+Now, on the event $\ens{\sfN_\D=q}$, $\Bar_\D\in\D$, since $\D$ is convex
+and open. By (a), almost surely,
+\eqn{\sfP(\sfN_\D=q|\trib_\Dc)\leq\sum_{b\in\D\cap\Q^d}\sfP(E_b|\trib_\Dc),
+\qquad E_b=\ens{\sfN_\D=q,~\Bar_\D\in B(b,\epsilon_b)}.}
+By the DLR equations \eqref{eq:DLRp} in $\D$,
+$\sfP(\g_\D\in\cS^b|\trib_\Dc)=\E_\sfP[\pi_b|\trib_\Dc]$, where
+\eqn{\pi_b(\g)=\frac{\mathds{1}_{\sfN_\D(\g)=q}}{\sfZ_\D(\g)}\int_{\cS^b}
+e^{-\beta\sfH_\D(\e|\g)}~\Binom_{\D,q,m_{\leq1}(\g_\D)}(\dif\e).}
+For $\Binom_{\D,q,m_{\leq1}(\g_\D)}$-almost every $\e$, the points of $\e$
+are pairwise distinct, so that $\sfH_\D(\e|\g)<+\infty$, by \ref{hyp:S2}
+and \ref{hyp:S3}. Together with (b), this shows that $\pi_b>0$ on $E_b$.
+Consequently, almost surely on $\ens{\sfP(E_b|\trib_\Dc)>0}$,
+\eqn{\sfP(\g_\D\in\cS^b|\trib_\Dc)\geq\E_\sfP[\pi_b\mathds{1}_{E_b}|
+\trib_\Dc]>0.}
+Indeed, if $Y>0$ on an event $E$ and $\mathscr{G}$ is a $\sigma$-algebra,
+then $\E[Y\mathds{1}_E|\mathscr{G}]>0$ almost surely on
+$\ens{\P(E|\mathscr{G})>0}$: on $G=\ens{\E[Y\mathds{1}_E|\mathscr{G}]=0}
+\in\mathscr{G}$, one has $\E[Y\mathds{1}_{E\cap G}]=0$, hence
+$\P(E\cap G)=0$, that is $\P(E|\mathscr{G})=0$ almost surely on $G$.
+Combining with Step~1 for all $b\in\D\cap\Q^d$, we obtain that, almost
+surely, $\sfP(\sfN_\D=q|\trib_\Dc)>0$ implies
+$\sfP(\sfN_\D=q'|\trib_\Dc)=0$, which is \eqref{eq:barPseudo}.
+
+\textit{Step 3: counting.} Let $\Omega_0$ be the almost sure event on
+which \eqref{eq:barPseudo} holds for all the (countably many) pairs
+$(q,q')$ with $q\geq2d+2$ and $0\leq q'\leq q-5$, and let $\g\in\Omega_0$.
+If $J_\D(\g)\subseteq\ens{0,\ldots,2d+1}$, then $\abs{J_\D(\g)}\leq2d+2$.
+Otherwise, let $q_0\in J_\D(\g)$ with $q_0\geq2d+2$. No $j\in J_\D(\g)$
+satisfies $j\leq q_0-5$ (consider the pair $(q_0,j)$), nor $j\geq q_0+5$
+(consider the pair $(j,q_0)$). Thus $J_\D(\g)$ is finite, its maximum
+$q^*$ satisfies $q^*\geq q_0\geq2d+2$, and the same argument applied to
+$q^*$ gives $J_\D(\g)\subseteq\ens{q^*-4,\ldots,q^*}$, so that
+$\abs{J_\D(\g)}\leq5$.
+\end{proof}
+
+\subsection{Proofs of Theorem~\ref{thm:rigidBar} and Corollary~\ref{cor:rigidBarRiesz}}
+\label{subs:rigidBarProofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidBar}]
+Every bounded Borel set is contained in a ball $B(0,\varrho)$. Hence, by
+Proposition~\ref{prop:barPseudo} and Lemma~\ref{lem:monotone},
+$\abs{J_{\D'}}\leq\max(5,2d+2)$ almost surely, for every bounded Borel
+set $\D'$: the process $\sfP$ is pseudo-rigid, with $N=\max(5,2d+2)$.
+Since $\sfP$ is stationary, it is invariant under $\theta_u$, and
+\cite[Theorem~6]{DDH} shows that $\sfP$ is number-rigid.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rigidBarRiesz}]
+Let $\Pinf$ be a thermodynamic limit, and consider the decomposition
+$g=\gsr+\glr$ of \cite[Sections~6.2 and 6.3]{DDH}. Since $s+1+1>1=d$,
+\cite[(Integrable), (Stability), (Positive)]{DDH} and
+\cite[(Derivative)]{DDH} at order $p=1$ hold, and $\glr$ is smooth. By
+Lemma~\ref{lem:thermo}, $\Pinf$ satisfies \ref{hyp:S1}, \ref{hyp:S2},
+\ref{hyp:S3} and \eqref{eq:LBplus} at order $1$.
+
+\textit{Case $s\in(-1,0)$.} Let $a=-s\in(0,1)$, so that
+$g(x)=-\abs{x}^a$. Then $g$ is continuous and nonpositive, so that
+\ref{hyp:R1} holds. It goes to $-\infty$, and
+$\abs{g(y-x)/g(y)-1}\leq\abs{x}^a/\abs{y}^a$ since $a\leq1$, so that
+\ref{hyp:R2} holds. Lastly, $g(2y)/g(y)=2^a$.
+
+\textit{Case $s=0$.} Then $g(x)=-\log\abs{x}$ is bounded from below on
+bounded sets, and $g^+=\log^+(1/\abs{\cdot})$ is locally integrable, so
+that \ref{hyp:R1} holds. It goes to $-\infty$, and
+$\abs{g(y-x)/g(y)-1}=\abs{\log(\abs{y-x}/\abs{y})}/\log\abs{y}\to0$
+uniformly in $x$ in a compact set, so that \ref{hyp:R2} holds. Lastly,
+$g(2y)/g(y)\to1$.
+
+In both cases, Theorem~\ref{thm:rigidBar} applies to $\Pinf$.
+\end{proof}
+
+\begin{rmk}[Continuous potentials]\label{rmk:continuousBar}
+If $g$ is continuous at the origin, as for $s\in(-1,0)$, the averaging
+over the relative position of the two moved points is not needed. One can
+instead translate two points by $\pm ku$, exactly as in the proof of
+\cite[Theorem~4]{DDH}: the out move translates one point of $B_a$ by $ku$
+and one point of $B_{a'}$ by $-ku$, and the in move translates one point
+of $\theta_{ku}B_{a_1}$ by $-ku$ and one point of $\theta_{-ku}B_{a_2}$ by
+$ku$. The local interactions are then bounded by
+$\sup_{\abs{z}\leq2\varrho}\abs{g(z)}$, and Lemma~\ref{lem:barChange} is
+replaced by the invariance of the Hausdorff measure on the fibre under
+the translations of $(\R^d)^N$ adding $v$ to one coordinate and $-v$ to
+another one.
+\end{rmk}
+
+\begin{rmk}[Back to the canonical case]\label{rmk:canonicalBack}
+The two ingredients of the proof which differ from \cite[Section~9.1]{DDH},
+namely comparing the moves with the \emph{value} of the main exterior term,
+and putting in the far away domain a configuration of the same type as the
+one in $\D$, can also be used in the setting of \cite[Theorem~5]{DDH}.
+With a single translate $\D_k=\theta_{ku}\D$, the recurrence step then
+only requires the mean ergodic theorem, which gives
+$\lim_n\frac1n\sum_{k=1}^n\sfP(A\cap\theta_{ku}A)=\E_\sfP\crch{
+\E_\sfP[\mathds{1}_A|\mathscr{I}]^2}\geq\sfP(A)^2$ for every event $A$,
+where $\mathscr{I}$ is the $\theta_u$-invariant $\sigma$-algebra. This
+provides pseudo-rigidity in the canonical setting for any stationary
+process, without using ergodicity at this step.
+\end{rmk}
+
+%======================================================================
+\section{Rigidity for higher-order DLR equations}
+\label{sec:rigidAny}
+%======================================================================
+
+In this section, we prove Theorem~\ref{thm:rigidAny} and
+Corollary~\ref{cor:rigidAnyRiesz}. Until the end of the section, $\sfP$,
+$g$, $u$ and $\sigma$ satisfy the assumptions of
+Theorem~\ref{thm:rigidAny}, and $L=2^{p+1}$. The moves differ from those
+of \cite[Theorem~5]{DDH} and Theorem~\ref{thm:rigidBar}: the configuration
+in $\D$ is never modified. Points are moved between $L$ far away domains,
+which form a multipole whose moments of order at most $p$ vanish, and the
+number of points of $\D$ is read in the energy of these moves, through the
+field that the points of $\D$ create far away.
+
+\subsection{Far multipoles}
+\label{subs:multipoles}
+
+\begin{lemma}[Prouhet--Thue--Morse signs]\label{lem:PTM}
+For $0\leq l<L$, let $v_l=(-1)^{s_2(l)}$, where $s_2(l)$ is the number of
+digits equal to $1$ in the binary expansion of $l$. Let $t_0\in\R$ and
+$h\in\mathscr{C}^{p+1}([t_0,t_0+L-1])$. Then
+\eq{\label{eq:iterated}
+\sum_{l=0}^{L-1}v_l\,h(t_0+l)=(-1)^{p+1}\,2^{\frac{p(p+1)}{2}}
+\int_{[0,1]^{p+1}}h^{(p+1)}\Big(t_0+\sum_{i=0}^p2^it_i\Big)\dif t.}
+In particular, $\sum_lv_l\,P(l)=0$ for every polynomial $P$ of degree at
+most $p$.
+\end{lemma}
+
+The signs $(v_l)$ form the beginning of the Prouhet--Thue--Morse sequence
+\cite{AlloucheShallit1999}, and the last statement is the classical
+Prouhet property.
+
+\begin{proof}
+For $a>0$, let $\mathsf{d}_ah(x)=h(x+a)-h(x)$. Writing
+$l=\sum_{i=0}^pb_i2^i$ with $b_i\in\ens{0,1}$, one has
+$v_l=\prod_i(-1)^{b_i}$. Expanding the product of the operators,
+\eqn{\sum_{l=0}^{L-1}v_l\,h(t_0+l)=\sum_{b\in\ens{0,1}^{p+1}}~
+\prod_{i=0}^p(-1)^{b_i}~h\Big(t_0+\sum_{i=0}^pb_i2^i\Big)=(-1)^{p+1}
+\pr{\mathsf{d}_{2^0}\mathsf{d}_{2^1}\cdots\mathsf{d}_{2^p}h}(t_0).}
+Since $\mathsf{d}_ah(x)=a\int_0^1h'(x+at)\dif t$, an induction on the
+number of operators gives
+\eqn{\pr{\mathsf{d}_{a_0}\cdots\mathsf{d}_{a_p}h}(x)=a_0\cdots a_p
+\int_{[0,1]^{p+1}}h^{(p+1)}\Big(x+\sum_{i=0}^pa_it_i\Big)\dif t,}
+and, for $x=t_0$ and $a_i=2^i$, all the arguments of $h$ and of its
+derivatives lie in $[t_0,t_0+L-1]$. This gives \eqref{eq:iterated}, since
+$2^0\cdots2^p=2^{p(p+1)/2}$. Lastly, $P^{(p+1)}=0$ for a polynomial $P$ of
+degree at most $p$.
+\end{proof}
+
+\begin{lemma}[Choice of the positions]\label{lem:positions}
+Let $\pi_l=1+l$ for $0\leq l<L$ if $\sigma\neq1$ or $p=0$, and
+$\pi_l=2l-1$ for $0\leq l<L$ if $\sigma=1$ and $p\geq1$. Then the integers
+$\pi_0<\cdots<\pi_{L-1}$ are nonzero, and
+\eq{\label{eq:annihilation}
+\sum_{l=0}^{L-1}v_l\,\pi_l^m=0\quad\text{for }m=0,\ldots,p,\qquad
+\text{and}\qquad\mathfrak{a}:=\sum_{l=0}^{L-1}v_l\abs{\pi_l}^\sigma\neq0.}
+\end{lemma}
+
+\begin{proof}
+Since $\pi_l^m$ is a polynomial of degree $m$ in $l$, the first part of
+\eqref{eq:annihilation} follows from Lemma~\ref{lem:PTM}. If $\sigma\neq1$
+or $p=0$, we apply \eqref{eq:iterated} with $t_0=1$ and $h(x)=x^\sigma$
+on $[1,L]$, for which $h^{(p+1)}(x)=\sigma(\sigma-1)\cdots(\sigma-p)\,
+x^{\sigma-p-1}$. Since $\sigma\in(0,2)$, $\sigma\notin\ens{0,\ldots,p}$
+in both cases, so that $h^{(p+1)}$ does not vanish and has a constant sign
+on $[1,L]$. Hence $\mathfrak{a}\neq0$. If $\sigma=1$ and $p\geq1$, then
+$\abs{\pi_l}=\pi_l$ for $l\geq1$, and $\abs{\pi_0}=1=\pi_0+2$, so that
+$\mathfrak{a}=\sum_lv_l\pi_l+2v_0=2$, by the first part of
+\eqref{eq:annihilation} with $m=1$.
+\end{proof}
+
+From now on, $v_l$ and $\pi_l$ are given by Lemmas~\ref{lem:PTM} and
+\ref{lem:positions}. Let also
+\eq{\label{eq:constants}
+\mathfrak{e}=-\frac12\sum_{l,l'=0}^{L-1}v_lv_{l'}\abs{\pi_l-\pi_{l'}}^\sigma,
+\qquad\mathfrak{r}=\sum_{l=0}^{L-1}v_l\sum_{l'=0}^{L-1}\abs{\pi_l-
+\pi_{l'}}^\sigma,\qquad N_\star=\left\lceil\frac{2(\abs{\mathfrak{e}}+2)}
+{\abs{\mathfrak{a}}}\right\rceil.}
+These constants only depend on $p$ and $\sigma$. For instance, for $p=0$,
+$(v_0,v_1)=(1,-1)$, $(\pi_0,\pi_1)=(1,2)$, $\mathfrak{a}=1-2^\sigma$,
+$\mathfrak{e}=1$ and $\mathfrak{r}=0$.
+
+\subsection{Idea of the proof}
+\label{subs:rigidAnyIdea}
+
+\begin{itemize}
+\item \textit{Far multipoles.} Let $\D$ be a ball centered at the origin.
+For $k$ large, consider the $L$ far away domains
+$\D^k_l=\theta_{\pi_lku}\D$, whose union $V_k$ does not meet $\D$. The
+moves change the numbers of points of the domains $\D^k_l$ by $\iota
+v_l$, $\iota\in\ens{-1,1}$, and resample their local configurations at
+fixed local moments, relative to the reference points $z_l=\pi_lku+o$,
+for some fixed $o\in\D$. By \eqref{eq:annihilation}, these moves preserve
+$\sfN_{V_k}$ and the moments of order at most $p$ of the configuration
+in $V_k$, so that the DLR equations \eqref{eq:DLRp} in $V_k$ can be used,
+through Lemma~\ref{lem:boxes}. The configuration in $\D$ is never
+modified: it belongs to the exterior of $V_k$.
+\item \textit{The number of points of $\D$ is seen from far away.}
+Suppose that each far domain contains $q$ points, and that $\D$ contains
+$r$ points. Up to $\mathrm{o}(\abs{g(ku)})$, the energetic cost of the
+move $\iota$ is
+\eqn{\abs{g(ku)}\pr{\mathfrak{e}-\iota\,\Xi_k(r)},\qquad\Xi_k(r)=
+q\,\mathfrak{r}+r\,\mathfrak{a}-\frac{\sfS_k(\g)}{\abs{g(ku)}}.}
+Here $\mathfrak{e}\abs{g(ku)}$ is the interaction of the moved multipole
+with itself, $-\iota q\,\mathfrak{r}\abs{g(ku)}$ its interaction with the
+other points of the far domains, $-\iota r\,\mathfrak{a}\abs{g(ku)}$ its
+interaction with the $r$ points of $\D$, and $\iota\sfS_k(\g)$ its
+interaction with the rest of the exterior configuration, whose sign is
+unknown, and which does not depend on $r$. As in
+Section~\ref{sec:nonRigid}, all the field terms, which are polynomials of
+degree at most $p$ in the local positions, cancel exactly. The
+coefficient $\mathfrak{a}$ is nonzero by Lemma~\ref{lem:positions}:
+$\abs{x}^\sigma$ is not a polynomial of degree at most $p$ on the line
+$\R u$.
+\item \textit{Window.} If $\abs{q-q'}\geq N_\star$, then
+$\Xi_k(q)-\Xi_k(q')=(q-q')\mathfrak{a}$ forces
+$\abs{\Xi_k(r)}\geq\abs{\mathfrak{e}}+2$ for $r=q$ or $r=q'$, whatever the
+exterior configuration is. For this value of $r$, one of the two moves
+lowers the energy by at least $\abs{g(ku)}$, and the DLR equations in
+$V_k$ show that the far domains are unlikely to contain the
+configurations under consideration. This replaces the events
+$\cA^\pm_k$ of the proof of \cite[Theorem~5]{DDH}.
+\item \textit{Recurrence.} If both counts $q$ and $q'$ are possible given
+$\g_\Dc$, configurations of $\D$ with $q$ points, translated far away,
+occur with positive frequency jointly with such an exterior, by
+Furstenberg's multiple recurrence theorem \eqref{eq:Furstenberg},
+applied along the positions $\ens{0}\cup\ens{\pi_l}$. These configurations
+are taken in small neighbourhoods of a configuration of $\D$ with one
+point at $o$, so that one point can be removed or added at fixed local
+moments (Lemma~\ref{lem:goodSets}), and these neighbourhoods cover almost
+all the configurations of $\D$ with $q$ points (Step~2 of the proof of
+Proposition~\ref{prop:anyPseudo}).
+\item This shows that $\sfP$ is pseudo-rigid, with at most
+$\max(d_p+1,N_\star)$ possible counts, and \cite[Theorem~6]{DDH}
+concludes.
+\end{itemize}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=0.92]
+\draw[thick,fill=gray!12] (0,0) circle (0.95);
+\fill (-0.314,0.489) circle (0.055);
+\fill (0.400,-0.035) circle (0.055);
+\fill (-0.513,-0.261) circle (0.055);
+\fill (0.007,0.040) circle (0.055);
+\fill (0.114,-0.601) circle (0.055);
+\fill (0.605,0.168) circle (0.055);
+\draw[thick] (2.4,0) circle (0.95);
+\draw[gray] (2.31,0) -- (2.4899999999999998,0); \draw[gray] (2.4,-0.09) -- (2.4,0.09);
+\fill (2.332,-0.418) circle (0.055);
+\fill (2.886,0.333) circle (0.055);
+\fill (1.873,0.216) circle (0.055);
+\fill (2.509,-0.131) circle (0.055);
+\node[font=\scriptsize] at (2.4,-1.17) {$4$};
+\draw[thick] (4.8,0) circle (0.95);
+\draw[gray] (4.71,0) -- (4.89,0); \draw[gray] (4.8,-0.09) -- (4.8,0.09);
+\fill (4.380,-0.466) circle (0.055);
+\fill (5.130,0.085) circle (0.055);
+\fill (4.615,0.498) circle (0.055);
+\fill (5.074,-0.116) circle (0.055);
+\node[font=\scriptsize] at (4.8,-1.17) {$4$};
+\draw[thick] (7.2,0) circle (0.95);
+\draw[gray] (7.11,0) -- (7.29,0); \draw[gray] (7.2,-0.09) -- (7.2,0.09);
+\fill (7.261,0.516) circle (0.055);
+\fill (6.796,-0.287) circle (0.055);
+\fill (7.139,0.179) circle (0.055);
+\fill (7.604,-0.408) circle (0.055);
+\node[font=\scriptsize] at (7.2,-1.17) {$4$};
+\draw[thick] (9.6,0) circle (0.95);
+\draw[gray] (9.51,0) -- (9.69,0); \draw[gray] (9.6,-0.09) -- (9.6,0.09);
+\fill (9.446,-0.250) circle (0.055);
+\fill (9.142,0.395) circle (0.055);
+\fill (9.784,-0.389) circle (0.055);
+\fill (10.027,0.245) circle (0.055);
+\node[font=\scriptsize] at (9.6,-1.17) {$4$};
+\node[font=\scriptsize] at (0,-1.17) {$6$};
+\draw[thick,fill=gray!12] (0,-2.35) circle (0.95);
+\fill (-0.314,-1.861) circle (0.055);
+\fill (0.400,-2.385) circle (0.055);
+\fill (-0.513,-2.611) circle (0.055);
+\fill (0.007,-2.310) circle (0.055);
+\fill (0.114,-2.951) circle (0.055);
+\fill (0.605,-2.182) circle (0.055);
+\draw[thick] (2.4,-2.35) circle (0.95);
+\draw[gray] (2.31,-2.35) -- (2.4899999999999998,-2.35); \draw[gray] (2.4,-2.44) -- (2.4,-2.2600000000000002);
+\fill (1.837,-2.158) circle (0.055);
+\fill (2.352,-2.728) circle (0.055);
+\fill (2.520,-2.328) circle (0.055);
+\fill (2.450,-2.548) circle (0.055);
+\fill (2.841,-1.989) circle (0.055);
+\node[font=\scriptsize] at (2.4,-3.52) {$5$};
+\draw[thick] (4.8,-2.35) circle (0.95);
+\draw[gray] (4.71,-2.35) -- (4.89,-2.35); \draw[gray] (4.8,-2.44) -- (4.8,-2.2600000000000002);
+\fill (4.796,-2.905) circle (0.055);
+\fill (5.246,-1.964) circle (0.055);
+\fill (4.358,-2.181) circle (0.055);
+\node[font=\scriptsize] at (4.8,-3.52) {$3$};
+\draw[thick] (7.2,-2.35) circle (0.95);
+\draw[gray] (7.11,-2.35) -- (7.29,-2.35); \draw[gray] (7.2,-2.44) -- (7.2,-2.2600000000000002);
+\fill (7.667,-2.472) circle (0.055);
+\fill (7.022,-1.777) circle (0.055);
+\fill (6.911,-2.801) circle (0.055);
+\node[font=\scriptsize] at (7.2,-3.52) {$3$};
+\draw[thick] (9.6,-2.35) circle (0.95);
+\draw[gray] (9.51,-2.35) -- (9.69,-2.35); \draw[gray] (9.6,-2.44) -- (9.6,-2.2600000000000002);
+\fill (9.833,-2.533) circle (0.055);
+\fill (9.343,-2.690) circle (0.055);
+\fill (9.510,-1.859) circle (0.055);
+\fill (10.054,-2.475) circle (0.055);
+\fill (9.260,-2.194) circle (0.055);
+\node[font=\scriptsize] at (9.6,-3.52) {$5$};
+\node[font=\scriptsize] at (0,-3.52) {$6$};
+\draw[thick,fill=gray!12] (0,-4.7) circle (0.95);
+\fill (-0.314,-4.211) circle (0.055);
+\fill (0.400,-4.735) circle (0.055);
+\fill (-0.513,-4.961) circle (0.055);
+\fill (0.007,-4.660) circle (0.055);
+\fill (0.114,-5.301) circle (0.055);
+\fill (0.605,-4.532) circle (0.055);
+\draw[thick] (2.4,-4.7) circle (0.95);
+\draw[gray] (2.31,-4.7) -- (2.4899999999999998,-4.7); \draw[gray] (2.4,-4.79) -- (2.4,-4.61);
+\fill (2.966,-4.487) circle (0.055);
+\fill (1.959,-4.431) circle (0.055);
+\fill (2.275,-5.181) circle (0.055);
+\node[font=\scriptsize] at (2.4,-5.87) {$3$};
+\draw[thick] (4.8,-4.7) circle (0.95);
+\draw[gray] (4.71,-4.7) -- (4.89,-4.7); \draw[gray] (4.8,-4.79) -- (4.8,-4.61);
+\fill (4.958,-4.702) circle (0.055);
+\fill (5.149,-4.946) circle (0.055);
+\fill (4.513,-5.004) circle (0.055);
+\fill (4.955,-4.123) circle (0.055);
+\fill (4.424,-4.725) circle (0.055);
+\node[font=\scriptsize] at (4.8,-5.87) {$5$};
+\draw[thick] (7.2,-4.7) circle (0.95);
+\draw[gray] (7.11,-4.7) -- (7.29,-4.7); \draw[gray] (7.2,-4.79) -- (7.2,-4.61);
+\fill (7.613,-5.089) circle (0.055);
+\fill (6.987,-5.025) circle (0.055);
+\fill (7.321,-4.268) circle (0.055);
+\fill (7.199,-4.381) circle (0.055);
+\fill (6.879,-4.737) circle (0.055);
+\node[font=\scriptsize] at (7.2,-5.87) {$5$};
+\draw[thick] (9.6,-4.7) circle (0.95);
+\draw[gray] (9.51,-4.7) -- (9.69,-4.7); \draw[gray] (9.6,-4.79) -- (9.6,-4.61);
+\fill (9.054,-4.601) circle (0.055);
+\fill (9.904,-5.205) circle (0.055);
+\fill (9.842,-4.294) circle (0.055);
+\node[font=\scriptsize] at (9.6,-5.87) {$3$};
+\node[font=\scriptsize] at (0,-5.87) {$6$};
+\node[anchor=east] at (-1.25,0) {$\eta\in\mathcal{E}_k$};
+\node[anchor=east] at (-1.25,-2.35) {$\iota=1$};
+\node[anchor=east] at (-1.25,-4.7) {$\iota=-1$};
+\node at (0,1.25) {$\Delta$};
+\node at (2.4,1.25) {$\Delta^k_{0}\ (+)$};
+\node at (4.8,1.25) {$\Delta^k_{1}\ (-)$};
+\node at (7.2,1.25) {$\Delta^k_{2}\ (-)$};
+\node at (9.6,1.25) {$\Delta^k_{3}\ (+)$};
+\end{tikzpicture}
+\caption{(Moves of the proof of Theorem~\ref{thm:rigidAny}, drawn for
+$p=1$, $d=2$, $q=4$ and $r=6$.) Top: the domain $\D$ (shaded) contains $r$
+points, and the four far away domains $\D^k_l=\theta_{\pi_lku}\D$,
+$\pi_l=1,2,3,4$, contain $q$ points each. Middle and bottom: the moves
+$\iota=1$ and $\iota=-1$ change the numbers of points of the far domains
+by $\iota(1,-1,-1,1)$, and resample them. The sum of the local positions
+in each far domain, relative to its reference point $z_l$ (gray cross,
+drawn here for $o=0$), is the same in the three rows. The configuration
+in $\D$ is not modified: its $r$ points are
+part of the exterior configuration, and enter the energy of the moves
+through the term $-\iota r\,\mathfrak{a}\abs{g(ku)}$.}
+\label{fig:rigidAny}
+\end{figure}
+
+\subsection{Good sets around a configuration of \texorpdfstring{$\D$}{Delta}}
+\label{subs:goodSets}
+
+Fix $\varrho>0$, the ball $\D=B(0,\varrho)$, and an integer
+$q\geq d_p+1$. For a tuple $x=(x_1,\ldots,x_m)$ and $o\in\R^d$, we write
+$x-o=(x_1-o,\ldots,x_m-o)$, and, for a set $U$ of $m$-tuples,
+$\theta_oU=\ens{x:~x-o\in U}$. Let
+\eqn{\cO_q=\ens{x\in\D^q:~x_i\neq x_j\text{ for }i\neq j,\text{ and }(x_2,
+\ldots,x_q)\text{ is regular}}.}
+By Lemma~\ref{lem:Bin}~(i), applied with $N=q-1\geq d_p$, $\cO_q$ is an
+open subset of $\D^q$, whose complement in $\D^q$ is Lebesgue-null.
+
+\begin{lemma}[Good sets]\label{lem:goodSets}
+Let $x\in\cO_q$, $o=x_1$, and $\D'=\theta_{-o}\D=B(-o,\varrho)$, which
+contains $0$. There exist a compact set $K'\subseteq\D'$, $\delta_0>0$, an
+open ball $O_*\subseteq\R^{d_p}$, constants $0<a\leq b$, and open sets
+$U^\iota\subseteq\D'^{q+\iota}$ invariant under permutations,
+$\iota\in\ens{-1,0,1}$, such that the following holds.
+\begin{enumerate}[(i)]
+\item $x-o\in U^0$, that is $x\in\theta_oU^0$.
+\item For every $\iota$ and every $\xi\in U^\iota$, the coordinates of
+$\xi$ belong to $K'$, and are at mutual distance at least $\delta_0$, and
+$\mlp(\xi)\in O_*$.
+\item The three functions $f^{U^\iota}_{\D',q+\iota}$ are bounded,
+$f^{U^0}_{\D',q}\leq b$ on $\R^{d_p}$, and $f^{U^\iota}_{\D',q+\iota}\geq
+a$ on $O_*$ for $\iota\in\ens{-1,1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $x^*=(x_2-o,\ldots,x_q-o)\in\D'^{q-1}$. By Lemma~\ref{lem:Bin}~(i),
+$x^*$ is regular, and its coordinates are pairwise distinct and nonzero.
+Since the monomials of positive degree vanish at $0$, the tuples
+$\xi^{*,0}=(0,x^*)\in\D'^q$ and $\xi^{*,-1}=x^*\in\D'^{q-1}$ have the same
+moments $\mu^*=\mlp(x^*)$, and they are regular, with pairwise distinct
+coordinates. To construct $\xi^{*,1}$, let $r_0>0$ be such that the closed
+balls $\overline{B}(0,r_0)$ and $\overline{B}(x^*_i,r_0)$, $i\leq q-1$, are
+pairwise disjoint and contained in $\D'$, and such that every tuple in
+$\prod_iB(x^*_i,r_0)$ is regular. This is possible since regularity is an
+open condition. Since $\mlp$ is a submersion at $x^*$,
+$\mlp\pr{\prod_iB(x^*_i,r_0)}$ contains a ball $B(\mu^*,r)$, $r>0$. Take
+two distinct points $y_1,y_2\in B(0,r_0)$ such that
+$\abs{\mlp(y_1,y_2)}<r$, and $x'\in\prod_iB(x^*_i,r_0)$ such that
+$\mlp(x')=\mu^*-\mlp(y_1,y_2)$. Then $\xi^{*,1}=(y_1,y_2,x')\in\D'^{q+1}$ is
+regular, has pairwise distinct coordinates, and $\mlp(\xi^{*,1})=\mu^*$.
+
+We apply Lemma~\ref{lem:Bin}~(iii) in $V=\D'$ to the three tuples
+$\xi^{*,\iota}$, which have $q+\iota\geq d_p$ coordinates. There is
+$r'>0$ such that, for every $\iota$, $U_{r'}(\xi^{*,\iota})\subseteq
+\D'^{q+\iota}$, the function $f^{U_{r'}(\xi^{*,\iota})}_{\D',q+\iota}$ is
+bounded, and it is bounded from below by a positive constant on a
+neighbourhood $O^\iota$ of $\mu^*$. Decreasing $r'$, we may assume that
+$4r'$ is smaller than the distances between distinct coordinates of each
+$\xi^{*,\iota}$, and than their distances to $\R^d\setminus\D'$. Let $K'$
+be the union of the closed balls of radius $r'$ centered at the
+coordinates of the three tuples $\xi^{*,\iota}$, let $\delta_0=2r'$, let
+$O_*$ be an open ball centered at $\mu^*$ whose closure is contained in
+$\bigcap_\iota O^\iota$, and let
+\eqn{U^\iota=U_{r'}(\xi^{*,\iota})\cap\mlp^{-1}(O_*),\qquad\iota\in
+\ens{-1,0,1}.}
+Property (ii) holds by construction, and (i) holds since
+$x-o=\xi^{*,0}$ and $\mlp(\xi^{*,0})=\mu^*\in O_*$. By
+Lemma~\ref{lem:Bin}~(ii), $f^{U^\iota}_{\D',q+\iota}=\mathds{1}_{O_*}
+f^{U_{r'}(\xi^{*,\iota})}_{\D',q+\iota}$. Hence the functions
+$f^{U^\iota}_{\D',q+\iota}$ are bounded, $b=\sup f^{U^0}_{\D',q}$ is
+finite and positive, and (iii) holds with
+\eqn{a=\min\pr{b,~\inf_{O_*}f^{U^{-1}}_{\D',q-1},~\inf_{O_*}
+f^{U^1}_{\D',q+1}}>0.}
+\end{proof}
+
+\subsection{Moves and their energy cost}
+\label{subs:rigidAnyEnergy}
+
+In this subsection, we fix $x\in\cO_q$, and we let $o=x_1$, $\D'$, $K'$,
+$\delta_0$, $O_*$, $a$, $b$ and $U^{-1},U^0,U^1$ be given by
+Lemma~\ref{lem:goodSets}. We also fix an integer $q'\geq0$, and let
+$r_\star=\max(q,q')$.
+
+Let $k_0\in\N$ be such that $k_0\abs{u}>2\varrho$ and $g(ku)<0$ for every
+$k\geq k_0$. For $k\geq k_0$ and $0\leq l<L$, let
+\eqn{z_l=\pi_lku+o,\qquad\D^k_l=\theta_{\pi_lku}\D=\theta_{z_l}\D',\qquad
+V_k=\bigcup_{l=0}^{L-1}\D^k_l.}
+Since the integers $\pi_l$ and $\pi_l-\pi_{l'}$, $l\neq l'$, are nonzero,
+the domains $\D,\D^k_0,\ldots,\D^k_{L-1}$ are pairwise disjoint. For a
+configuration $\e$ of $V_k$, we use the notation \eqref{eq:localNotation}
+with the domain $\D'$ and the reference points $z_l$: $n_l(\e)$ is the
+number of points of $\e$ in $\D^k_l$, $\e^{(l)}=\theta_{-z_l}
+\e_{\D^k_l}$ is the local configuration, and $\mu_l(\e)=\mlp(\e^{(l)})$.
+Let
+\aln{\cE_k&=\ens{\g:~\theta_{-z_l}\g_{\D^k_l}\in U^0\text{ for all }l}
+=\bigcap_{l=0}^{L-1}\theta_{\pi_lku}\ens{\g:~\g_\D\in\theta_oU^0},\\
+\cE^\iota_k&=\ens{\g:~\theta_{-z_l}\g_{\D^k_l}\in U^{\iota v_l}\text{ for
+all }l},\qquad\iota\in\ens{-1,1},}
+which belong to $\trib_{V_k}$. On $\cE_k$, every far domain contains $q$
+points.
+
+\paragraph{Moves.} For $\iota\in\ens{-1,1}$ and a configuration $\e$ of
+$V_k$ in $\cE_k$, let $\sfK^\iota_k(\e,\cdot)$ be the law of
+$\sum_l\theta_{z_l}\xi_l$, where the $\xi_l$ are independent with laws
+$\Binom_{\D',q+\iota v_l,\mu_l(\e)}(\cdot~|~U^{\iota v_l})$. These laws are
+well defined, since $\mu_l(\e)\in O_*$ by Lemma~\ref{lem:goodSets}~(ii),
+so that $0<f^{U^{\iota v_l}}_{\D',q+\iota v_l}(\mu_l(\e))<+\infty$ by
+Lemma~\ref{lem:goodSets}~(iii). By \eqref{eq:collinear} and
+\eqref{eq:annihilation}, condition \eqref{eq:Vandermonde} holds for $\bar
+n=(q,\ldots,q)$ and $\bar n'=(q+\iota v_l)_l$, and $\sum_lv_l=0$.
+Moreover, $q+\iota v_l\geq q-1\geq d_p$, and the assumptions on the
+densities in Lemma~\ref{lem:boxes}, with $U_l=U^0$ and
+$U'_l=U^{\iota v_l}$, follow from Lemma~\ref{lem:goodSets}~(ii) and (iii).
+Hence, by Lemma~\ref{lem:boxes}, $\sfK^\iota_k(\e,\cdot)$ is carried by
+configurations $\e'$ of $V_k$ in $\cE^\iota_k$ such that
+$\mu_l(\e')=\mu_l(\e)$ for all $l$, $\sfN_{V_k}(\e')=\sfN_{V_k}(\e)$ and
+$\mlp(\e')=\mlp(\e)$, and, by \ref{hyp:S1} and Remark~\ref{rmk:standing},
+$\sfP$-almost surely,
+\eq{\label{eq:kernelBoundAny}
+\int_{\cE_k}\sfK^\iota_k(\e,\cdot)~\Binom_{V_k,\g}(\dif\e)\leq C_\sfK~
+\Binom_{V_k,\g}(\cdot\cap\cE^\iota_k),\qquad C_\sfK=\pr{\frac{b}{a}}^L
+\max_{\iota=\pm1}~\prod_{l=0}^{L-1}\frac{(q+\iota v_l)!}{q!},}
+where $\Binom_{V_k,\g}=\Binom_{V_k,\sfN_{V_k}(\g),\mlp(\g_{V_k})}$.
+
+\paragraph{Exterior quantities.} Let
+\eqn{\omega_k=\max_{t}\crch{\sup_{\abs{z}\leq4\varrho}\abs{g(tku+z)-
+\abs{t}^\sigma g(ku)}+\sum_{j=1}^p\frac{(2\varrho)^j}{j!}
+\sup_{\abs{z}\leq2\varrho}\norm{D^j\glr(tku+z)}},}
+where the maximum is taken over the finitely many nonzero integers
+\eqn{t\in\ens{-\pi_l:~0\leq l<L}\cup\ens{\pi_l-\pi_{l'}:~l\neq l'},
+\qquad\text{and let}\qquad
+g_\star=\sup\ens{\abs{g(w)}:~\delta_0\leq\abs{w}\leq2\varrho}.}
+By \ref{hyp:S2}, \ref{hyp:G1} and \ref{hyp:G2}, $g_\star<+\infty$ and
+$\omega_k=\mathrm{o}(\abs{g(ku)})$. For $\g\in\G$, $r\in\N$ and
+$0\leq l<L$, let
+\aln{\sfS_k(\g)&=\sum_{y\in\g_{(\D\cup V_k)^c}}~\sum_{l'=0}^{L-1}v_{l'}\,
+g(y-z_{l'}),\qquad\Xi_k(r)=\Xi_k(r)(\g)=q\,\mathfrak{r}+r\,\mathfrak{a}-
+\frac{\sfS_k(\g)}{\abs{g(ku)}},\\
+\sfL_l(\g)&=\sum_{y\in\g_{(\D\cup V_k)^c}}~\sup_{\xi\in K'}\abs{
+\sfw^{(p)}_{y-z_l}(\xi)},}
+where the first series converges absolutely for $\sfP$-almost every $\g$,
+see the proof of Lemma~\ref{lem:anyCost}. Let
+\aln{\cA_k(r)&=\ens{\abs{\Xi_k(r)}\geq\abs{\mathfrak{e}}+2},\qquad
+\iota_k(r)=\mathrm{sign}\pr{\Xi_k(r)}\text{ on }\cA_k(r),\\
+\cC_k&=\ens{\max_l\sfL_l\leq c_\star\abs{g(ku)}},\qquad
+c_\star=\frac{1}{2L(2q+1)}.}
+All these quantities and events only depend on $\g_{(\D\cup V_k)^c}$. In
+particular, they are both $\trib_\Dc$-measurable and
+$\trib_{V_k^c}$-measurable.
+
+\begin{lemma}\label{lem:anyExterior}
+$\sfP(\cC_k^c)\to0$ as $k\to+\infty$.
+\end{lemma}
+
+\begin{proof}
+If $y\notin\D\cup V_k$, then $y\notin\D^k_l=\theta_{z_l}\D'$, that is
+$y-z_l\notin\D'$. Hence $\sfL_l(\g)\leq\sfL_{\D',K'}(\theta_{-z_l}\g)$.
+By stationarity, $\theta_{-z_l}\g$ has law $\sfP$, so that
+$\sfP(\cC_k^c)\leq L~\sfP\pr{\sfL_{\D',K'}>c_\star\abs{g(ku)}}$, which
+tends to $0$, since $\sfL_{\D',K'}$ is almost surely finite by
+\eqref{eq:LBplus}, and $\abs{g(ku)}\to+\infty$.
+\end{proof}
+
+\begin{lemma}[Energy cost of the moves]\label{lem:anyCost}
+There exists $k_1\geq k_0$ such that the following holds for every
+$k\geq k_1$ and every $r\in\ens{0,\ldots,r_\star}$. For $\sfP$-almost
+every $\g\in\cC_k\cap\cA_k(r)\cap\ens{\sfN_\D=r}$, letting
+$\iota=\iota_k(r)(\g)$, for every configuration $\e$ of $V_k$ in $\cE_k$
+and every configuration $\e'$ of $V_k$ in $\cE^\iota_k$ such that
+$\mu_l(\e')=\mu_l(\e)$ for all $l$,
+\eqn{\sfH_{V_k}(\e'|\g)\leq\sfH_{V_k}(\e|\g)-\abs{g(ku)}.}
+In particular, this holds for $\sfK^\iota_k(\e,\cdot)$-almost every $\e'$.
+\end{lemma}
+
+\begin{proof}
+By \ref{hyp:S3} and stationarity, for $\sfP$-almost every $\g$, the
+conclusion of Lemma~\ref{lem:decomp} holds with $V=V_k$, $\D''=\D'$ and
+$z=z_l$, for all $k\geq k_0$ and all $l$. Let $\g$ be such a configuration
+in $\cC_k\cap\cA_k(r)\cap\ens{\sfN_\D=r}$, let $\iota=\iota_k(r)(\g)$, and
+let $\e,\e'$ be as in the statement. Both have $Lq$ points, since
+$\sum_lv_l=0$, and $n_l(\e')=q+\iota v_l$. We write
+\eqn{\sfH_{V_k}(\e'|\g)-\sfH_{V_k}(\e|\g)=\Delta^\times+\Delta^{\mathrm{loc}}
++\Delta^{\mathrm{ext}},\qquad\Delta^{\mathrm{ext}}=\sum_{y\in\e'}
+\sfW^{(p)}_{V_k}(y|\g)-\sum_{y\in\e}\sfW^{(p)}_{V_k}(y|\g),}
+where $\Delta^\times$ is the difference of the interactions between points
+of different far domains, and $\Delta^{\mathrm{loc}}$ the difference of
+the interactions between points of the same far domain.
+
+\textit{Interactions between far domains.} If $y\in\D^k_l$ and
+$y'\in\D^k_{l'}$ with $l\neq l'$, then $y-y'=(\pi_l-\pi_{l'})ku+w$ with
+$\abs{w}<2\varrho$, so that $\abs{g(y-y')-\abs{\pi_l-\pi_{l'}}^\sigma
+g(ku)}\leq\omega_k$. Hence, for a configuration $\xi$ of $V_k$ with $N$
+points, $n_l$ of them in $\D^k_l$,
+\eqn{\abs{\sum_{l<l'}~\sum_{y\in\xi_{\D^k_l},~y'\in\xi_{\D^k_{l'}}}
+g(y-y')-g(ku)\sum_{l<l'}n_ln_{l'}\abs{\pi_l-\pi_{l'}}^\sigma}\leq
+\frac{N^2}{2}\,\omega_k.}
+Since $\iota^2=1$, one has $(q+\iota v_l)(q+\iota v_{l'})-q^2=\iota
+q(v_l+v_{l'})+v_lv_{l'}$, and, by symmetry,
+\aln{\sum_{l<l'}\crch{(q+\iota v_l)(q+\iota v_{l'})-q^2}\abs{\pi_l-
+\pi_{l'}}^\sigma&=\iota q\sum_lv_l\sum_{l'\neq l}\abs{\pi_l-
+\pi_{l'}}^\sigma+\frac12\sum_{l\neq l'}v_lv_{l'}\abs{\pi_l-\pi_{l'}}^\sigma\\
+&=\iota q\,\mathfrak{r}-\mathfrak{e}.}
+Since $g(ku)=-\abs{g(ku)}$, we obtain
+$\Delta^\times\leq\abs{g(ku)}\pr{\mathfrak{e}-\iota q\,\mathfrak{r}}+
+L^2q^2\omega_k$.
+
+\textit{Interactions inside the far domains.} By
+Lemma~\ref{lem:goodSets}~(ii), two points of $\e$, or two points of
+$\e'$, in the same far domain are at distance at least $\delta_0$, and
+less than $2\varrho$. Each far domain contains at most $q+1$ points of
+$\e$ and of $\e'$, so that $\abs{\Delta^{\mathrm{loc}}}\leq
+L(q+1)^2g_\star$.
+
+\textit{Exterior energy.} By Lemma~\ref{lem:decomp}, for every $l$ and
+every $\xi\in\D'$,
+\eqn{\sfW^{(p)}_{V_k}(z_l+\xi|\g)=\sfW_l+\ell_l(\xi)+\sum_{\alpha\in\Ap}
+a_{l,\alpha}\,\xi^\alpha,}
+where $\sfW_l=\sfW^{(p)}_{V_k}(z_l|\g)$ and
+$a_{l,\alpha}=a_{V_k,\alpha}(z_l|\g)$ only depend on $\g_{V_k^c}$, and
+\eqn{\ell_l(\xi)=\sfW^{(p)}_{\theta_{-z_l}V_k}(\xi|\theta_{-z_l}\g)=
+\sum_{y\in\g_{V_k^c}}\sfw^{(p)}_{y-z_l}(\xi).}
+Summing over the points of each far domain as in \eqref{eq:energyBoxes},
+the terms involving the coefficients $a_{l,\alpha}$ cancel, since
+$\mu_l(\e')=\mu_l(\e)$, and, since $n_l(\e')-n_l(\e)=\iota v_l$,
+\eqn{\Delta^{\mathrm{ext}}=\iota\sum_lv_l\sfW_l+\sum_l\crch{\sum_{\xi\in
+\e'^{(l)}}\ell_l(\xi)-\sum_{\xi\in\e^{(l)}}\ell_l(\xi)}.}
+
+For every $y$, $\sum_lv_l\,\sfw^{(p)}_y(z_l)=\sum_lv_l\,g(y-z_l)$. Indeed,
+$\sum_lv_l=0$, and, for $1\leq j\leq p$, the entries of the tensor
+$\sum_lv_l\,z_l^{\otimes j}$ vanish, since they are of the form
+$\sum_lv_lP(\pi_l)$ for polynomials $P$ of degree at most $j$, so that
+$\sum_lv_lP(\pi_l)=0$ by \eqref{eq:annihilation}. By
+Lemma~\ref{lem:decomp}, the series $\sfW_l=\sum_{y\in\g_{V_k^c}}
+\sfw^{(p)}_y(z_l)$ converge absolutely. Hence the series
+$\sum_{y\in\g_{V_k^c}}\sum_lv_l\,g(y-z_l)$ converges absolutely, which
+shows that $\sfS_k(\g)$ is well defined, and
+\eqn{\sum_lv_l\sfW_l=\sfT^\D_k+\sfS_k(\g),\qquad\sfT^\D_k=\sum_{y\in
+\g_\D}~\sum_lv_l\,g(y-z_l).}
+For $y\in\D$, $y-z_l=-\pi_lku+(y-o)$ with $\abs{y-o}<2\varrho$, so that
+$\abs{g(y-z_l)-\abs{\pi_l}^\sigma g(ku)}\leq\omega_k$. Since
+$\sfN_\D(\g)=r$, this implies $\abs{\sfT^\D_k-r\,\mathfrak{a}\,g(ku)}\leq
+rL\omega_k$, and therefore
+\eqn{\iota\sum_lv_l\sfW_l\leq-\iota\,r\,\mathfrak{a}\abs{g(ku)}+\iota\,
+\sfS_k(\g)+rL\omega_k.}
+
+For the local terms, let $\xi\in K'$, so that $\abs{\xi}<2\varrho$. We
+split the sum defining $\ell_l(\xi)$ into the points $y\in\g_\D$ and the
+points $y\in\g_{(\D\cup V_k)^c}$. For $y\in\D$, $y-z_l=-\pi_lku+w$ with
+$\abs{w}<2\varrho$, so that
+\eqn{\abs{\sfw^{(p)}_{y-z_l}(\xi)}\leq\abs{g(y-z_l-\xi)-g(y-z_l)}+
+\sum_{j=1}^p\frac{(2\varrho)^j}{j!}\norm{D^j\glr(y-z_l)}\leq2\omega_k,}
+by comparing both $g(y-z_l-\xi)$ and $g(y-z_l)$ with
+$\abs{\pi_l}^\sigma g(ku)$. The second part is bounded by
+$\sfL_l(\g)\leq c_\star\abs{g(ku)}$, since $\g\in\cC_k$. Hence
+$\abs{\ell_l(\xi)}\leq2r\omega_k+c_\star\abs{g(ku)}$ for $\xi\in K'$. By
+Lemma~\ref{lem:goodSets}~(ii), the local configurations of $\e$ and $\e'$
+lie in $K'$, and $\e^{(l)}$ and $\e'^{(l)}$ have at most $2q+1$ points
+together. Therefore, the local terms are bounded by
+$L(2q+1)\pr{2r\omega_k+c_\star\abs{g(ku)}}=2L(2q+1)r\omega_k+
+\frac12\abs{g(ku)}$.
+
+\textit{Conclusion.} Gathering the estimates, and using $r\leq r_\star$,
+\aln{\sfH_{V_k}(\e'|\g)-\sfH_{V_k}(\e|\g)&\leq\abs{g(ku)}\pr{\mathfrak{e}-
+\iota\,\Xi_k(r)}+\frac12\abs{g(ku)}+R_k,\\
+R_k&=L^2q^2\omega_k+L(q+1)^2g_\star+3L(2q+1)r_\star\omega_k.}
+Since $\iota$ is the sign of $\Xi_k(r)$ and $\abs{\Xi_k(r)}\geq
+\abs{\mathfrak{e}}+2$ on $\cA_k(r)$, we have $\mathfrak{e}-\iota\,
+\Xi_k(r)=\mathfrak{e}-\abs{\Xi_k(r)}\leq-2$. Since
+$\omega_k=\mathrm{o}(\abs{g(ku)})$ and $\abs{g(ku)}\to+\infty$, there is
+$k_1\geq k_0$ such that $R_k\leq\frac12\abs{g(ku)}$ for every $k\geq k_1$,
+which gives the claim.
+\end{proof}
+
+\begin{lemma}[Suppression]\label{lem:anySuppression}
+For every $k\geq k_1$ and every $r\in\ens{0,\ldots,r_\star}$,
+\eqn{\sfP\pr{\cE_k\cap\ens{\sfN_\D=r}\cap\cC_k\cap\cA_k(r)}\leq2C_\sfK\,
+e^{-\beta\abs{g(ku)}}.}
+\end{lemma}
+
+\begin{proof}
+Let $\iota\in\ens{-1,1}$, and
+$\cB=\ens{\sfN_\D=r}\cap\cC_k\cap\cA_k(r)\cap\ens{\iota_k(r)=\iota}$,
+which belongs to $\trib_{V_k^c}$, since $\D\subseteq V_k^c$. By the DLR
+equations \eqref{eq:DLRp} in $V_k$,
+\eqn{\sfP(\cE_k\cap\cB)=\int_{\cB}\frac{\sfP(\dif\g)}{\sfZ_{V_k}(\g)}
+\int_{\cE_k}e^{-\beta\sfH_{V_k}(\e|\g)}~\Binom_{V_k,\g}(\dif\e).}
+For $\sfP$-almost every $\g\in\cB$ and every $\e\in\cE_k$,
+Lemma~\ref{lem:anyCost} gives
+\eqn{e^{-\beta\sfH_{V_k}(\e|\g)}\leq e^{-\beta\abs{g(ku)}}\int
+e^{-\beta\sfH_{V_k}(\e'|\g)}~\sfK^\iota_k(\e,\dif\e').}
+Integrating over $\e\in\cE_k$ and using \eqref{eq:kernelBoundAny},
+\eqn{\int_{\cE_k}e^{-\beta\sfH_{V_k}(\e|\g)}~\Binom_{V_k,\g}(\dif\e)\leq
+C_\sfK\,e^{-\beta\abs{g(ku)}}\int_{\cE^\iota_k}e^{-\beta\sfH_{V_k}(\e|\g)}
+~\Binom_{V_k,\g}(\dif\e).}
+Putting this inequality in the previous identity, and using the DLR
+equations once more, $\sfP(\cE_k\cap\cB)\leq C_\sfK
+e^{-\beta\abs{g(ku)}}\sfP(\cE^\iota_k\cap\cB)\leq
+C_\sfK e^{-\beta\abs{g(ku)}}$. Summing over $\iota\in\ens{-1,1}$
+concludes.
+\end{proof}
+
+\subsection{Pseudo-rigidity, and proofs of Theorem~\ref{thm:rigidAny} and Corollary~\ref{cor:rigidAnyRiesz}}
+\label{subs:rigidAnyProofs}
+
+\begin{proposition}[Pseudo-rigidity]\label{prop:anyPseudo}
+Let $\varrho>0$ and $\D=B(0,\varrho)$, and let $q\geq d_p+1$ and $q'\geq0$
+be integers such that $\abs{q-q'}\geq N_\star$. Then
+\eq{\label{eq:anyPseudo}
+\min\Big(\sfP(\sfN_\D=q|\trib_\Dc),~\sfP(\sfN_\D=q'|\trib_\Dc)\Big)=0,
+\qquad\sfP\text{-almost surely.}}
+Consequently, $\abs{J_\D}\leq\max(d_p+1,N_\star)$ almost surely.
+\end{proposition}
+
+\begin{proof}
+\textit{Step 1: around a fixed configuration.} Fix $x\in\cO_q$, and use
+the notation of Section~\ref{subs:rigidAnyEnergy}. Let
+$\psi=\sfP(\g_\D\in\theta_oU^0|\trib_\Dc)$ and
+$\psi'=\sfP(\sfN_\D=q'|\trib_\Dc)$. We first prove that
+$\min(\psi,\psi')=0$ almost surely.
+
+Since $\Xi_k(q)-\Xi_k(q')=(q-q')\mathfrak{a}$ and
+$\abs{q-q'}\abs{\mathfrak{a}}\geq2(\abs{\mathfrak{e}}+2)$, the numbers
+$\Xi_k(q)$ and $\Xi_k(q')$ cannot both belong to
+$(-\abs{\mathfrak{e}}-2,\abs{\mathfrak{e}}+2)$, that is
+$\cA_k(q)\cup\cA_k(q')=\G$. The events $\cE_k$, $\cC_k$, $\cA_k(q)$ and
+$\cA_k(q')$ belong to $\trib_\Dc$, and $\psi\leq\sfP(\sfN_\D=q|\trib_\Dc)$.
+Hence, by Lemma~\ref{lem:anySuppression}, for $k\geq k_1$,
+\aln{\E_\sfP\crch{\min(\psi,\psi')\mathds{1}_{\cE_k}}&\leq\sfP(\cC_k^c)+
+\E_\sfP\crch{\psi\,\mathds{1}_{\cE_k\cap\cC_k\cap\cA_k(q)}}+\E_\sfP\crch{
+\psi'\,\mathds{1}_{\cE_k\cap\cC_k\cap\cA_k(q')}}\\
+&\leq\sfP(\cC_k^c)+\sfP\pr{\cE_k\cap\ens{\sfN_\D=q}\cap\cC_k\cap\cA_k(q)}
++\sfP\pr{\cE_k\cap\ens{\sfN_\D=q'}\cap\cC_k\cap\cA_k(q')}\\
+&\leq\sfP(\cC_k^c)+4C_\sfK\,e^{-\beta\abs{g(ku)}},}
+which tends to $0$ as $k\to+\infty$, by Lemma~\ref{lem:anyExterior}.
+
+Assume, by contradiction, that $\sfP(\min(\psi,\psi')>0)>0$, and take
+$c_0>0$ such that the event $\Psi=\ens{\psi>c_0,~\psi'>c_0}\in\trib_\Dc$ has
+positive probability. The event $A=\Psi\cap\ens{\g_\D\in\theta_oU^0}$
+satisfies $\sfP(A)=\E_\sfP[\psi\,\mathds{1}_\Psi]\geq c_0\,\sfP(\Psi)>0$.
+Let $P_-=\min(0,\pi_0)$ and $P_+=\pi_{L-1}$, so that
+$\ens{0}\cup\ens{\pi_l:~0\leq l<L}\subseteq\ens{P_-,\ldots,P_+}$. Since
+$\cE_k=\bigcap_l\theta_{\pi_lku}\ens{\g_\D\in\theta_oU^0}$,
+\eqn{\bigcap_{i=P_-}^{P_+}\theta_{iku}A\subseteq A\cap\bigcap_{l=0}^{L-1}
+\theta_{\pi_lku}A\subseteq\Psi\cap\cE_k.}
+By stationarity, the probability of the left-hand side is equal to
+$\sfP\pr{\bigcap_{i=0}^{P_+-P_-}\theta_{iku}A}$. Furstenberg's multiple
+recurrence theorem \eqref{eq:Furstenberg}, with $T\g=\theta_{-u}\g$ and
+$\ell=P_+-P_-$, gives
+\eqn{\varliminf_{n\to+\infty}\frac1n\sum_{k=1}^n\sfP\Big(\bigcap_{i=0}^{
+P_+-P_-}\theta_{iku}A\Big)>0.}
+Since $\min(\psi,\psi')>c_0$ on $\Psi$, we get
+$\E_\sfP[\min(\psi,\psi')\mathds{1}_{\cE_k}]\geq c_0\,\sfP\pr{\bigcap_{i=0}^{
+P_+-P_-}\theta_{iku}A}$, whose Ces\`aro means have a positive lower limit.
+This contradicts the previous display, so that $\min(\psi,\psi')=0$ almost
+surely.
+
+\textit{Step 2: covering.} For $x\in\cO_q$, denote by $U^0(x)$ the set
+$U^0$ given by Lemma~\ref{lem:goodSets}. By Lemma~\ref{lem:goodSets}~(i),
+the open sets $\theta_{x_1}U^0(x)$, $x\in\cO_q$, cover $\cO_q$. They are
+invariant under permutations, so that they also cover the set
+$\cO^{\mathrm{sym}}_q$ of the tuples obtained by permuting the coordinates
+of the elements of $\cO_q$, whose complement in $\D^q$ is
+Lebesgue-null. Since $(\R^d)^q$ is second countable, Lindel\"of's theorem
+provides a sequence $(x^i)_{i\geq1}$ in $\cO_q$ such that
+$\cO^{\mathrm{sym}}_q\subseteq\bigcup_i\theta_{x^i_1}U^0(x^i)$. By
+\ref{hyp:S1}, on the event $\ens{\sfN_\D=q}$, the points of $\g_\D$, in a
+uniformly random order, form a random element of $\D^q$ whose law is
+absolutely continuous with respect to the Lebesgue measure. Hence
+$\mathds{1}_{\sfN_\D=q}\leq\sum_i\mathds{1}_{\g_\D\in\theta_{x^i_1}U^0(x^i)}$
+almost surely, so that, $\sfP$-almost surely,
+\eqn{\sfP(\sfN_\D=q|\trib_\Dc)\leq\sum_{i\geq1}\psi_i,\qquad\psi_i=
+\sfP\pr{\g_\D\in\theta_{x^i_1}U^0(x^i)~\middle|~\trib_\Dc}.}
+By Step~1 applied to each $x^i$, $\sfP(\sfN_\D=q'|\trib_\Dc)=0$ almost
+surely on $\ens{\psi_i>0}$, for every $i$. This proves \eqref{eq:anyPseudo}.
+
+\textit{Step 3: counting.} Let $\Omega_0$ be the almost sure event on which
+\eqref{eq:anyPseudo} holds for all the (countably many) pairs $(q,q')$ of
+integers with $q\geq d_p+1$, $q'\geq0$ and $\abs{q-q'}\geq N_\star$, and
+let $\g\in\Omega_0$. If $J_\D(\g)\subseteq\ens{0,\ldots,d_p}$, then
+$\abs{J_\D(\g)}\leq d_p+1$. Otherwise, let $q_0\in J_\D(\g)$ with
+$q_0\geq d_p+1$. Then $\abs{j-q_0}<N_\star$ for every $j\in J_\D(\g)$, so
+that $J_\D(\g)$ is finite. Its maximum $q^*\geq q_0\geq d_p+1$ has the same
+property, so that $J_\D(\g)\subseteq\ens{q^*-N_\star+1,\ldots,q^*}$ and
+$\abs{J_\D(\g)}\leq N_\star$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidAny}]
+Every bounded Borel set is contained in a ball $B(0,\varrho)$. Hence, by
+Proposition~\ref{prop:anyPseudo} and Lemma~\ref{lem:monotone},
+$\abs{J_{\D'}}\leq\max(d_p+1,N_\star)$ almost surely, for every bounded
+Borel set $\D'$: the process $\sfP$ is pseudo-rigid, with a bound
+depending only on $p$, $d$ and $\sigma$. Since $\sfP$ is stationary, it
+is invariant under $\theta_u$, and \cite[Theorem~6]{DDH} shows that
+$\sfP$ is number-rigid.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rigidAnyRiesz}]
+Let $\Pinf$ be a thermodynamic limit, $\sigma=-s\in(0,2)$, and $p=d+1$,
+so that $s+p+1=s+d+2>d$. We use the decomposition $g=\gsr+\glr$ of
+\cite[Section~6.2]{DDH}, with an overall minus sign and $K$ the first
+integer such that $2K+s>d$. By \cite[Section~6.2]{DDH},
+\cite[(Integrable), (Stability), (Positive)]{DDH} and
+\cite[(Derivative)]{DDH} at order $p$ hold, since $s+p+1>d$, and $\glr$ is
+smooth. By Lemma~\ref{lem:thermo}, $\Pinf$ satisfies \ref{hyp:S1},
+\ref{hyp:S2}, \ref{hyp:S3} and \eqref{eq:LBplus} at order $p$. It
+remains to check \ref{hyp:G1} and \ref{hyp:G2}, with $u=(1,0,\ldots,0)$,
+for which $g(ku)=-k^\sigma\to-\infty$.
+
+\textit{Assumption \ref{hyp:G1}.} Let $t\in\Z\setminus\ens{0}$, $M\geq0$
+and $k\geq4M$. For $\abs{z}\leq M$, the elementary inequalities
+$\abs{\abs{a}^\sigma-\abs{b}^\sigma}\leq\abs{a-b}^\sigma$ if
+$\sigma\leq1$, and $\abs{\abs{a}^\sigma-\abs{b}^\sigma}\leq\sigma
+\max(\abs{a},\abs{b})^{\sigma-1}\abs{a-b}$ if $\sigma>1$, applied to
+$a=tku+z$ and $b=tku$, give
+\eqn{\abs{g(tku+z)-\abs{t}^\sigma g(ku)}\leq\max\pr{M^\sigma,~\sigma M
+(\abs{t}k+M)^{\sigma-1}}=\mathrm{o}(k^\sigma).}
+
+\textit{Assumption \ref{hyp:G2}.} The function $\glr$ is a finite linear
+combination of the functions $x\mapsto(1+\abs{x}^2)^{\gamma'}$ with
+$\gamma'\leq\sigma/2$, whose $j$-th derivatives are bounded by
+$C_j(1+\abs{x})^{2\gamma'-j}$. Hence
+$\norm{D^j\glr(x)}\leq C_j(1+\abs{x})^{\sigma-j}$ for $j\geq1$, and
+$\sup_{\abs{z}\leq M}\norm{D^j\glr(tku+z)}=\mathrm{O}(k^{\sigma-j})=
+\mathrm{o}(k^\sigma)$.
+
+Theorem~\ref{thm:rigidAny} thus applies, and $\Pinf$ is number-rigid.
+\end{proof}
+
+%======================================================================
+\section{Proof of Theorem~\ref{thm:Riesz}}
+\label{subs:proofRiesz}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:Riesz}]
+Item (i) is Corollary~\ref{cor:rigidAnyRiesz}, item (ii) is the last
+statement of Corollary~\ref{cor:nonRigidThermo}, and item (iii) is the
+case $s=0$ of Corollary~\ref{cor:rigidBarRiesz}.
+\end{proof}
+
+Let us compare with \cite[Corollaries~3.5, 3.6 and 3.8]{DDH} and with
+the results recalled in \cite[Section~2.4]{DDH}, some of which concern
+other constructions of Riesz gases. For $s\in(0,d)$, the thermodynamic
+limits of \cite{DDH} are not number-rigid for $\max(0,d-2)<s<d$ by
+\cite[Corollary~3.6]{DDH}, and Corollary~\ref{cor:nonRigidThermo} adds
+the range $s\in(0,d-2]$ when $d\geq3$, which contains the Coulomb gas
+and the interactions of longer range. For $s\in(-2,0)$, number-rigidity
+was known in dimension $d=1$, for the stationarised thermodynamic limits
+when $s\in(-2,-1]$, and for the stationary thermodynamic limits of
+periodic Riesz gases when $s\in(-1,0)$.
+Corollary~\ref{cor:rigidAnyRiesz} gives it for every $s\in(-2,0)$, in
+every dimension, for the thermodynamic limits of \cite{DDH}. For $s=0$ and
+$d=1$, the Sine-$\beta$ process is number-rigid \cite[Corollary~3.8]{DDH},
+and Corollary~\ref{cor:rigidBarRiesz} shows that the thermodynamic limits
+of the log-gas constructed in \cite{DDH}, which are only known to satisfy
+barycentric DLR equations, are number-rigid as well.
+
+\begin{thebibliography}{EW11}
+
+\bibitem[AS99]{AlloucheShallit1999}
+J.-P. Allouche and J. Shallit.
+\newblock The ubiquitous {P}rouhet--{T}hue--{M}orse sequence.
+\newblock In \emph{Sequences and their applications ({S}ingapore, 1998)},
+Springer Ser. Discrete Math. Theor. Comput. Sci., pages 1--16. Springer,
+London, 1999.
+
+\bibitem[DDH]{DDH}
+D. Dereudre, R. Digneaux, and B. Henry.
+\newblock Higher-order {DLR} equations and (non)-number-rigidity for
+long-range {G}ibbs point processes.
+\newblock Main paper, of which this note is a companion.
+
+\bibitem[EG15]{evans2015measure}
+L.~C. Evans and R.~F. Gariepy.
+\newblock \emph{Measure theory and fine properties of functions}.
+\newblock Textbooks in Mathematics. CRC Press, Boca Raton, FL, revised
+edition, 2015.
+
+\bibitem[EW11]{einsiedler2010ergodic}
+M. Einsiedler and T. Ward.
+\newblock \emph{Ergodic theory with a view towards number theory}, volume
+259 of \emph{Graduate Texts in Mathematics}.
+\newblock Springer-Verlag London, 2011.
+
+\bibitem[Fur77]{Furstenberg1977}
+H. Furstenberg.
+\newblock Ergodic behavior of diagonal measures and a theorem of
+{S}zemer\'edi on arithmetic progressions.
+\newblock \emph{J. Analyse Math.}, 31:204--256, 1977.
+
+\bibitem[Kal17]{kallenberg2017random}
+O. Kallenberg.
+\newblock \emph{Random measures, theory and applications}, volume~77 of
+\emph{Probability Theory and Stochastic Modelling}.
+\newblock Springer, Cham, 2017.
+
+\end{thebibliography}
+
+\end{document}
